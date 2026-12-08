@@ -120,7 +120,10 @@ function Streaks() {
       const cy = h * (wide ? 0.5 : 0.62);
       const R = Math.hypot(w, h) * 0.62;
       for (const s of stars) {
-        s.d += s.v * (0.4 + s.d * 2.2) * (0.35 + k * 0.65); // faster near the edge
+        // faster near the edge; on phones the screen is small, so the same
+        // pace covers fewer pixels: they run 1.7x as fast there
+        s.d +=
+          s.v * (0.4 + s.d * 2.2) * (0.35 + k * 0.65) * (wide ? 1 : 1.7);
         if (s.d > 1.1) Object.assign(s, make(false));
         const r0 = R * s.d;
         const r1 = R * Math.max(0, s.d - s.len * (0.3 + s.d));
