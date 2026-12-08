@@ -3,14 +3,16 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Soft volumetric light rays fanning down from just above the top centre
- * of the hero, shimmering and drifting slowly (a small WebGL shader).
+ * Soft light rays sweeping across the stage from just off its top-left
+ * corner, slowly drifting (a small WebGL shader).
  *
- * The rays are bands of light by angle: two layers of smooth noise around
- * the source, each drifting at its own pace, so shafts brighten, fade and
- * slide sideways. They fall off with distance and are confined to a cone,
- * all in one soft colour: a haze the shafts only gently lift, with no
- * white core and no dark gaps between them.
+ * Two light sources sit a little above the stage, near its left edge. Each
+ * casts shafts by angle (two waves drifting against each other), measured
+ * against a sideways reference direction, so the shafts fan across the whole
+ * width. The light never drops fully to dark between shafts (`reach` sets
+ * that floor, which reads as an even haze), weakens with distance from the
+ * source, and fades steadily down the stage until it is gone at about 70% of
+ * its height, melting into the dark ground with no edge.
  *
  * Drawn at half resolution (the light is soft, so nothing is lost), paused
  * offscreen, and drawn once and held still under reduced motion. Without
@@ -23,49 +25,47 @@ void main() { gl_Position = vec4(aPos, 0.0, 1.0); }
 `;
 
 const FRAG = /* glsl */ `
+// full precision where the GPU has it (most phones do)
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
 precision mediump float;
-uniform vec2  uRes;
+#endif
+uniform vec2  uRes;       // the stage, in CSS pixels
+uniform float uScale;     // canvas pixels per CSS pixel
 uniform float uTime;
 uniform vec3  uColor;
-uniform float uSpread;   // the cone's half-angle, radians
-uniform float uStrength;
+uniform float uFloor;     // the least light anywhere in reach (0-0.5)
+uniform float uLift;      // extra light lower down (0-0.5)
+uniform float uFreq;      // shaft frequency and pace
+uniform vec2  uSrc1;      // the two sources, CSS pixels, y down
+uniform vec2  uSrc2;
 
-float hash(float n) { return fract(sin(n) * 43758.5453); }
-float noise(float x) {
-  float i = floor(x);
-  float f = fract(x);
-  f = f * f * (3.0 - 2.0 * f);
-  return mix(hash(i), hash(i + 1.0), f);
+float shafts(vec2 src, vec2 ref, vec2 p, float a, float b, float pace) {
+  vec2 v = p - src;
+  float c = dot(normalize(v), ref);
+  float diag = length(uRes);
+  float waves = (0.45 + 0.15 * sin(c * a + uTime * pace))
+              + (0.30 + 0.20 * cos(-c * b + uTime * pace));
+  return clamp(waves, uFloor, 1.0)
+       * clamp((diag - length(v)) / diag, uFloor, 1.0);
 }
 
 void main() {
-  // pixel position with y pointing down, in units of the stage's height
-  vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) / uRes.y;
-  vec2 src = vec2(0.5 * uRes.x / uRes.y, -0.12);
-  vec2 d = p - src;
-  float dist = length(d);
-  float ang = atan(d.x, d.y);          // 0 = straight down
+  vec2 p = vec2(gl_FragCoord.x, (uRes.y * uScale) - gl_FragCoord.y) / uScale;
+  float f = uFreq;
+  float s1 = shafts(uSrc1, normalize(vec2(1.0, -0.116)), p,
+                    36.2214 * f, 21.11349 * f, 1.5 * f);
+  float s2 = shafts(uSrc2, normalize(vec2(1.0, 0.241)), p,
+                    22.3991 * f, 18.0234 * f, 1.1 * f);
 
-  // the rays: two layers of noise around the source, drifting apart
-  float a = noise(ang * 6.0 + uTime * 0.12);
-  float b = noise(ang * 13.0 - uTime * 0.17 + 7.3);
-  float c = noise(ang * 2.5 + uTime * 0.05 + 2.1);
-  // mostly a continuous haze; the shafts only lift it gently, so there
-  // are no dark gaps between them
-  float rays = 0.55 + (a - 0.5) * 0.5 + (b - 0.5) * 0.25 + (c - 0.5) * 0.3;
+  // fading steadily down the stage, gone at (0.5 + floor + lift) of it
+  float fall = clamp(uFloor - p.y / uRes.y + 0.5 + uLift, 0.0, 1.0);
 
-  // only inside the cone, softest at its edges
-  float cone = 1.0 - smoothstep(uSpread * 0.2, uSpread, abs(ang));
-  // falling off with distance, and a little dimmer right at the source
-  float fall = exp(-dist * 0.8);
-  // a gentle breathing of the whole light
-  float breathe = 0.88 + 0.12 * sin(uTime * 0.45);
-
-  float I = rays * cone * fall * breathe * uStrength;
-  // one colour throughout, only a touch lighter near the source
-  vec3 col = mix(uColor, uColor * 1.35 + 0.06, clamp(I * 0.8, 0.0, 0.6));
-  float alpha = clamp(I, 0.0, 1.0);
-  gl_FragColor = vec4(col * alpha, alpha);   // premultiplied
+  float a1 = s1 * fall;
+  float a2 = s2 * fall;
+  float alpha = a1 + a2 * (1.0 - a1);
+  gl_FragColor = vec4(uColor * alpha, alpha);   // premultiplied
 }
 `;
 
@@ -74,18 +74,30 @@ function hexToRgb(hex: string): [number, number, number] {
   return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
 }
 
+/** 0-100 → lo-hi */
+const range = (v: number, lo: number, hi: number) => lo + (v / 100) * (hi - lo);
+
 export function HeroRays({
-  color = "#c81e2c",
-  spread = 1.6,
-  strength = 0.95,
+  color = "#b41c26",
+  position = 0,
+  rays = 44,
+  reach = 40,
+  intensity = 0,
+  speed = 1,
   className = "",
 }: {
-  /** the rays' tint away from the source (hex) */
+  /** the light's colour (hex) */
   color?: string;
-  /** the cone's half-angle, in radians */
-  spread?: number;
-  /** overall brightness */
-  strength?: number;
+  /** the sources' place along the top edge, 0 (left) to 100 (right) */
+  position?: number;
+  /** 0-100: more, narrower shafts that drift faster */
+  rays?: number;
+  /** 0-100: the haze between shafts, and how far down the light lasts */
+  reach?: number;
+  /** 0-100: extra light lower down */
+  intensity?: number;
+  /** how fast it drifts, 1 = the default pace */
+  speed?: number;
   className?: string;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -125,19 +137,31 @@ export function HeroRays({
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 
-    const uRes = gl.getUniformLocation(prog, "uRes");
-    const uTime = gl.getUniformLocation(prog, "uTime");
-    gl.uniform3fv(gl.getUniformLocation(prog, "uColor"), hexToRgb(color));
-    gl.uniform1f(gl.getUniformLocation(prog, "uSpread"), spread);
-    gl.uniform1f(gl.getUniformLocation(prog, "uStrength"), strength);
+    const u = (n: string) => gl.getUniformLocation(prog, n);
+    const uRes = u("uRes");
+    const uScale = u("uScale");
+    const uTime = u("uTime");
+    const uSrc1 = u("uSrc1");
+    const uSrc2 = u("uSrc2");
+    gl.uniform3fv(u("uColor"), hexToRgb(color));
+    gl.uniform1f(u("uFloor"), range(reach, 0, 0.5));
+    gl.uniform1f(u("uLift"), range(intensity, 0, 0.5));
+    gl.uniform1f(u("uFreq"), range(rays, 0, 0.3) * 10);
 
     // half resolution: the light is soft, so nothing is lost
     const size = () => {
       const scale = 0.5 * Math.min(2, window.devicePixelRatio || 1);
-      c.width = Math.max(1, Math.round(c.clientWidth * scale));
-      c.height = Math.max(1, Math.round(c.clientHeight * scale));
+      const w = c.clientWidth;
+      const h = c.clientHeight;
+      c.width = Math.max(1, Math.round(w * scale));
+      c.height = Math.max(1, Math.round(h * scale));
       gl.viewport(0, 0, c.width, c.height);
-      gl.uniform2f(uRes, c.width, c.height);
+      gl.uniform2f(uRes, w, h);
+      gl.uniform1f(uScale, c.width / Math.max(1, w));
+      // the sources: just above the stage, the second a touch further right
+      // and higher
+      gl.uniform2f(uSrc1, (position / 100) * w, -0.4 * h);
+      gl.uniform2f(uSrc2, (position / 100 + 0.02) * w, -0.5 * h);
     };
     size();
 
@@ -148,11 +172,14 @@ export function HeroRays({
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
 
+    // start at a random moment, so the shafts don't always open the same way
+    const start = 20 + Math.random() * 200;
+
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      draw(12);
+      draw(start);
       const ro = new ResizeObserver(() => {
         size();
-        draw(12);
+        draw(start);
       });
       ro.observe(c);
       return () => ro.disconnect();
@@ -160,14 +187,20 @@ export function HeroRays({
 
     let raf = 0;
     let running = false;
-    const t0 = performance.now();
+    let t = start;
+    let last = 0;
     const tick = (now: number) => {
-      draw((now - t0) / 1000);
+      if (last) t += ((now - last) / 1000) * speed;
+      last = now;
+      // wrapped so the number stays small enough for the GPU's precision
+      if (t > 600) t -= 400;
+      draw(t);
       raf = requestAnimationFrame(tick);
     };
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting && !running) {
         running = true;
+        last = 0;
         raf = requestAnimationFrame(tick);
       } else if (!e.isIntersecting && running) {
         running = false;
@@ -183,7 +216,7 @@ export function HeroRays({
       io.disconnect();
       ro.disconnect();
     };
-  }, [color, spread, strength]);
+  }, [color, position, rays, reach, intensity, speed]);
 
   return (
     <canvas

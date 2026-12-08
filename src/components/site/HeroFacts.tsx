@@ -27,7 +27,7 @@ export function HeroFacts({
   const dark = tone === "dark";
   return (
     <dl
-      className={`flex items-stretch gap-x-4 text-left sm:gap-x-7 ${className}`}
+      className={`flex items-stretch gap-x-8 text-left sm:gap-x-10 ${className}`}
     >
       {FACTS.map((fact, i) => (
         <div
@@ -36,7 +36,7 @@ export function HeroFacts({
              between them */
           className={
             i > 0
-              ? `border-l pl-4 sm:pl-7 ${dark ? "border-white/10" : "border-black/[0.08]"}`
+              ? `border-l pl-8 sm:pl-10 ${dark ? "border-white/10" : "border-black/[0.08]"}`
               : undefined
           }
         >

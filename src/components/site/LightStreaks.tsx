@@ -9,18 +9,33 @@ import { useEffect, useRef } from "react";
  * `origin(w, h, wide)` gives the point they race out from, in the canvas's
  * own pixels (`wide` = the screen is lg or wider). `level()` (0 → 1, read
  * every frame) scales their strength and speed; nothing is drawn at 0.
+ * `fan` ([direction, half-width], radians, 0 = right, π/2 = down) keeps
+ * them to one wedge, e.g. fanning out from a corner; without it they run
+ * every way. `reach` is how far they run, as a fraction of the diagonal.
  * Under reduced motion nothing is drawn at all.
  */
 export function LightStreaks({
   origin = (w, h) => [w / 2, h / 2],
   level = () => 1,
   strength = 0.55,
+  weight = 1,
+  fan,
+  reach = 0.62,
+  speed = 1,
   className = "",
 }: {
   origin?: (w: number, h: number, wide: boolean) => [number, number];
   level?: () => number;
   /** the brightest a streak's head gets (0 → 1) */
   strength?: number;
+  /** line thickness, as a multiple of the default */
+  weight?: number;
+  /** [direction, half-width] in radians (0 = right, π/2 = down) */
+  fan?: [number, number];
+  /** how far they run, as a fraction of the stage's diagonal */
+  reach?: number;
+  /** how fast they run, as a multiple of the default */
+  speed?: number;
   className?: string;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -44,7 +59,9 @@ export function LightStreaks({
     let h = 0;
     let dpr = 1;
     const make = (fresh: boolean): S => ({
-      a: Math.random() * Math.PI * 2,
+      a: fan
+        ? fan[0] + (Math.random() * 2 - 1) * fan[1]
+        : Math.random() * Math.PI * 2,
       d: fresh ? Math.random() : Math.random() * 0.15,
       v: 0.0022 + Math.random() * 0.005,
       len: 0.06 + Math.random() * 0.16,
@@ -78,11 +95,11 @@ export function LightStreaks({
       ctx.globalAlpha = Math.min(1, k * 1.15);
       const wide = window.innerWidth >= 1024;
       const [cx, cy] = originRef.current(w, h, wide);
-      const R = Math.hypot(w, h) * 0.62;
+      const R = Math.hypot(w, h) * reach;
       for (const s of stars) {
         // faster near the edge; on phones the screen is small, so the same
         // pace covers fewer pixels: they run 1.7x as fast there
-        s.d += s.v * (0.4 + s.d * 2.2) * (0.35 + k * 0.65) * (wide ? 1 : 1.7);
+        s.d += s.v * speed * (0.4 + s.d * 2.2) * (0.35 + k * 0.65) * (wide ? 1 : 1.7);
         if (s.d > 1.1) Object.assign(s, make(false));
         const r0 = R * s.d;
         const r1 = R * Math.max(0, s.d - s.len * (0.3 + s.d));
@@ -97,7 +114,7 @@ export function LightStreaks({
         g.addColorStop(0, "rgba(255,255,255,0)");
         g.addColorStop(1, `rgba(255,226,228,${alpha.toFixed(3)})`);
         ctx.strokeStyle = g;
-        ctx.lineWidth = s.w * (0.5 + s.d);
+        ctx.lineWidth = s.w * (0.5 + s.d) * weight;
         ctx.beginPath();
         ctx.moveTo(x0, y0);
         ctx.lineTo(x1, y1);
@@ -122,7 +139,8 @@ export function LightStreaks({
       io.disconnect();
       ro.disconnect();
     };
-  }, [strength]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [strength, weight, fan?.[0], fan?.[1], reach, speed]);
 
   return (
     <canvas
