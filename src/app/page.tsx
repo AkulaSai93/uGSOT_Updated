@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { Hero } from "@/components/sections/Hero";
+import { CampusFilm } from "@/components/sections/CampusFilm";
 import { AlumniCompanies } from "@/components/sections/AlumniCompanies";
 import { MongoPartner } from "@/components/sections/MongoPartner";
 import { Specializations } from "@/components/sections/Specializations";
@@ -30,6 +31,7 @@ export default function Home() {
       <main className="theme-dark relative z-10 flex-1 bg-canvas">
         <div className="relative bg-[#000000] text-white">
           <Hero />
+          <CampusFilm />
           <AlumniCompanies />
           <MongoPartner />
           <Specializations />

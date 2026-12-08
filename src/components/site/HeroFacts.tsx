@@ -27,7 +27,7 @@ export function HeroFacts({
   const dark = tone === "dark";
   return (
     <dl
-      className={`flex items-stretch gap-x-5 text-left sm:gap-x-7 ${className}`}
+      className={`flex items-stretch gap-x-4 text-left sm:gap-x-7 ${className}`}
     >
       {FACTS.map((fact, i) => (
         <div
@@ -36,17 +36,23 @@ export function HeroFacts({
              between them */
           className={
             i > 0
-              ? `border-l pl-5 sm:pl-7 ${dark ? "border-white/10" : "border-black/[0.08]"}`
+              ? `border-l pl-4 sm:pl-7 ${dark ? "border-white/10" : "border-black/[0.08]"}`
               : undefined
           }
         >
-          <dt className={`whitespace-nowrap text-[11px] font-semibold tracking-[0.12em] ${dark ? "text-white/60" : "text-muted"} lg:text-[10.5px] lg:tracking-[0.14em]`}>
+          <dt
+            className={`whitespace-nowrap text-[9.5px] font-semibold tracking-[0.12em] ${dark ? "text-white/60" : "text-muted"} lg:text-[10.5px] lg:tracking-[0.14em]`}
+          >
             {fact.label}
           </dt>
-          <dd className={`mt-1.5 whitespace-nowrap font-display text-[clamp(16px,5vw,19px)] font-medium leading-none ${dark ? "text-white" : "text-ink"} lg:mt-1 lg:text-[16px]`}>
+          <dd
+            className={`mt-1 whitespace-nowrap font-display text-[15px] font-medium leading-none ${dark ? "text-white" : "text-ink"} lg:mt-1 lg:text-[16px]`}
+          >
             {fact.value}
           </dd>
-          <p className={`mt-1.5 text-[13px] ${dark ? "text-white/60" : "text-muted"} lg:mt-1 lg:text-[11.5px]`}>
+          <p
+            className={`mt-1 text-[11.5px] ${dark ? "text-white/60" : "text-muted"} lg:mt-1 lg:text-[11.5px]`}
+          >
             {fact.note}
           </p>
         </div>

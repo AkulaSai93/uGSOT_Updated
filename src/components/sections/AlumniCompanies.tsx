@@ -291,8 +291,9 @@ export function AlumniCompanies() {
           accent="alumni network"
           intro={
             // one line from md: the box widens equally both sides past the
-            // heading's 640px intro width, so the line stays centred
-            <span className="block md:-mx-40 md:whitespace-nowrap">
+            // heading's 640px intro width, so the line stays centred; on
+            // phones a touch smaller, so it holds to two lines
+            <span className="block max-md:text-[clamp(13px,3.75vw,14px)] md:-mx-40 md:whitespace-nowrap">
               upGrad learners, alumni and mentors build careers at the companies
               shaping technology.
             </span>
@@ -306,7 +307,6 @@ export function AlumniCompanies() {
         <LogoRow logos={LOGOS.slice(0, half)} seconds={46} />
         <LogoRow logos={LOGOS.slice(half)} reverse seconds={46} />
       </Reveal>
-
     </section>
   );
 }

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { LightStreaks } from "@/components/site/LightStreaks";
 import {
   LMS_NAME,
   LMS_SCREENS,
@@ -61,115 +62,20 @@ const KEY_ROWS: number[][] = [
 const CANVAS_W = 1280;
 const CYCLE_MS = 3800;
 
-/** light-speed streaks racing out from the centre (canvas, paused offscreen) */
+/** the streaks follow the section's --open (0 shut, 1 open) and race out
+ * from the laptop: on the right from lg, the middle below it */
 function Streaks() {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const c = canvas.current;
-    if (!c) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const ctx = c.getContext("2d");
-    if (!ctx) return;
-
-    type S = { a: number; d: number; v: number; len: number; w: number };
-    let w = 0;
-    let h = 0;
-    let dpr = 1;
-    const make = (fresh: boolean): S => ({
-      a: Math.random() * Math.PI * 2,
-      d: fresh ? Math.random() : Math.random() * 0.15,
-      v: 0.0022 + Math.random() * 0.005,
-      len: 0.06 + Math.random() * 0.16,
-      w: 0.4 + Math.random() * 0.8,
-    });
-    // fewer on phones, where every one is a gradient stroke each frame
-    const count = window.innerWidth >= 1024 ? 320 : 140;
-    const stars: S[] = Array.from({ length: count }, () => make(true));
-
-    const size = () => {
-      dpr = Math.min(2, window.devicePixelRatio || 1);
-      w = c.clientWidth;
-      h = c.clientHeight;
-      c.width = w * dpr;
-      c.height = h * dpr;
-    };
-    size();
-    const ro = new ResizeObserver(size);
-    ro.observe(c);
-
-    // the streaks only come in as the laptop opens: their strength and
-    // speed follow the section's --open (0 shut, 1 open)
-    const section = c.closest("section");
-    const level = () =>
-      section ? Number(gsap.getProperty(section, "--open")) || 0 : 1;
-
-    let raf = 0;
-    let running = false;
-    const tick = () => {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, w, h);
-      const k = level();
-      if (k <= 0.01) {
-        raf = requestAnimationFrame(tick);
-        return;
-      }
-      ctx.globalAlpha = Math.min(1, k * 1.15);
-      // the laptop's centre: on the right from lg, the middle below it
-      const wide = window.innerWidth >= 1024;
-      const cx = wide ? w * 0.75 : w / 2;
-      const cy = h * (wide ? 0.5 : 0.62);
-      const R = Math.hypot(w, h) * 0.62;
-      for (const s of stars) {
-        // faster near the edge; on phones the screen is small, so the same
-        // pace covers fewer pixels: they run 1.7x as fast there
-        s.d +=
-          s.v * (0.4 + s.d * 2.2) * (0.35 + k * 0.65) * (wide ? 1 : 1.7);
-        if (s.d > 1.1) Object.assign(s, make(false));
-        const r0 = R * s.d;
-        const r1 = R * Math.max(0, s.d - s.len * (0.3 + s.d));
-        const cos = Math.cos(s.a);
-        const sin = Math.sin(s.a);
-        const x0 = cx + cos * r1;
-        const y0 = cy + sin * r1;
-        const x1 = cx + cos * r0;
-        const y1 = cy + sin * r0;
-        const g = ctx.createLinearGradient(x0, y0, x1, y1);
-        const alpha = Math.min(1, s.d * 1.6) * 0.55;
-        g.addColorStop(0, "rgba(255,255,255,0)");
-        g.addColorStop(1, `rgba(255,226,228,${alpha.toFixed(3)})`);
-        ctx.strokeStyle = g;
-        ctx.lineWidth = s.w * (0.5 + s.d);
-        ctx.beginPath();
-        ctx.moveTo(x0, y0);
-        ctx.lineTo(x1, y1);
-        ctx.stroke();
-      }
-      raf = requestAnimationFrame(tick);
-    };
-
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !running) {
-        running = true;
-        raf = requestAnimationFrame(tick);
-      } else if (!e.isIntersecting && running) {
-        running = false;
-        cancelAnimationFrame(raf);
-      }
-    });
-    io.observe(c);
-
-    return () => {
-      cancelAnimationFrame(raf);
-      io.disconnect();
-      ro.disconnect();
-    };
-  }, []);
-
   return (
-    <canvas
-      ref={canvas}
-      aria-hidden
-      className="pointer-events-none absolute inset-0 z-[1] block h-full w-full"
+    <LightStreaks
+      className="z-[1]"
+      origin={(w, h, wide) => [
+        wide ? w * 0.75 : w / 2,
+        h * (wide ? 0.5 : 0.62),
+      ]}
+      level={() => {
+        const section = document.getElementById("lms");
+        return section ? Number(gsap.getProperty(section, "--open")) || 0 : 1;
+      }}
     />
   );
 }
