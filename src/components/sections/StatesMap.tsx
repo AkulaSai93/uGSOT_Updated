@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { gsap } from "gsap";
@@ -28,7 +28,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  *            (centre) and the top six states (right). Every state sends a
  *            fine arc to its nearer campus; the selected one turns red, the
  *            dots round it light up and a spark runs down it to the campus.
- *   chips    every state with its mark, nine to a row; the selected chip
+ *   chips    every state with its mark, thirteen to a row (two rows); the selected chip
  *            is underlined by the autoplay timer in the state's colours
  *
  * It steps through the states on its own until the visitor picks one.
@@ -39,173 +39,80 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  * Drop an image at public/images/states/<code>.png and set `logo` to use it
  * in place of the shape.
  *
- * TODO(data): the `students` figures are PLACEHOLDERS; swap in the real
- * admission numbers. Every stat, rank and share is worked out from them.
+ * Figures: first-year admissions by home state at each campus, SSAHE
+ * (Tumkuru) and ADYPU (Pune). Every stat, rank and share is worked out
+ * from them. Students whose home state isn't recorded (UNRECORDED) count
+ * in the total but have no place on the map.
  */
 type State = {
   code: string;
+  /** as in ./india-states: the outline and the map's dots are found by it */
   name: string;
   region: string;
   /** a point inside the state, [longitude, latitude] */
   at: [number, number];
-  students: number;
+  /** first-years at each campus */
+  tumkuru: number;
+  pune: number;
   /** the state's own colours, light to deep: its mark, chip and map glow */
   color: [string, string];
   /** optional mark image, e.g. "/images/states/ka.png" */
   logo?: string;
 };
 
-const STATES: State[] = [
-  {
-    code: "KA",
-    name: "Karnataka",
-    region: "South India",
-    at: [75.9, 14.9],
-    students: 142,
-    color: ["#FFD60A", "#E7000B"],
-  },
-  {
-    code: "MH",
-    name: "Maharashtra",
-    region: "West India",
-    at: [76.0, 19.6],
-    students: 118,
-    color: ["#FFA62B", "#FF4D00"],
-  },
-  {
-    code: "TG",
-    name: "Telangana",
-    region: "South India",
-    at: [79.0, 17.9],
-    students: 96,
-    color: ["#FF6AD5", "#A21CFF"],
-  },
-  {
-    code: "AP",
-    name: "Andhra Pradesh",
-    region: "South India",
-    at: [79.8, 15.4],
-    students: 74,
-    color: ["#5EF2B0", "#00A86B"],
-  },
-  {
-    code: "TN",
-    name: "Tamil Nadu",
-    region: "South India",
-    at: [78.4, 11.1],
-    students: 61,
-    color: ["#FF7A7A", "#C1121F"],
-  },
-  {
-    code: "UP",
-    name: "Uttar Pradesh",
-    region: "North India",
-    at: [80.9, 26.8],
-    students: 57,
-    color: ["#5FD4FF", "#3A56F0"],
-  },
-  {
-    code: "DL",
-    name: "Delhi",
-    region: "North India",
-    at: [77.1, 28.6],
-    students: 44,
-    color: ["#FF5FA2", "#B5179E"],
-  },
-  {
-    code: "BR",
-    name: "Bihar",
-    region: "East India",
-    at: [85.6, 25.8],
-    students: 41,
-    color: ["#FFC94D", "#F07C00"],
-  },
-  {
-    code: "KL",
-    name: "Kerala",
-    region: "South India",
-    at: [76.4, 10.1],
-    students: 38,
-    color: ["#4BE38F", "#0B8457"],
-  },
-  {
-    code: "MP",
-    name: "Madhya Pradesh",
-    region: "Central India",
-    at: [78.4, 23.4],
-    students: 36,
-    color: ["#B5E550", "#3A9D23"],
-  },
-  {
-    code: "RJ",
-    name: "Rajasthan",
-    region: "North-West India",
-    at: [73.8, 26.6],
-    students: 33,
-    color: ["#FFB37A", "#E2552F"],
-  },
-  {
-    code: "WB",
-    name: "West Bengal",
-    region: "East India",
-    at: [87.7, 23.2],
-    students: 29,
-    color: ["#38D1F5", "#0069B4"],
-  },
-  {
-    code: "GJ",
-    name: "Gujarat",
-    region: "West India",
-    at: [71.6, 22.8],
-    students: 27,
-    color: ["#FFE08A", "#F08A4B"],
-  },
-  {
-    code: "OD",
-    name: "Odisha",
-    region: "East India",
-    at: [84.4, 20.4],
-    students: 22,
-    color: ["#D49BFF", "#7B2CBF"],
-  },
-  {
-    code: "JH",
-    name: "Jharkhand",
-    region: "East India",
-    at: [85.4, 23.6],
-    students: 18,
-    color: ["#2FF0C2", "#0E8AB0"],
-  },
-  {
-    code: "HR",
-    name: "Haryana",
-    region: "North India",
-    at: [76.1, 29.2],
-    students: 16,
-    color: ["#FF8FB8", "#F0325F"],
-  },
-  {
-    code: "PB",
-    name: "Punjab",
-    region: "North India",
-    at: [75.4, 30.9],
-    students: 12,
-    color: ["#FFEB70", "#E8A100"],
-  },
-  {
-    code: "AS",
-    name: "Assam",
-    region: "North-East India",
-    at: [92.8, 26.2],
-    students: 9,
-    color: ["#A6F0FF", "#00A6D6"],
-  },
+// prettier-ignore
+const STATE_DATA: State[] = [
+  { code: "MH", name: "Maharashtra", region: "West India", at: [76.0, 19.6], tumkuru: 19, pune: 61, color: ["#FFA62B", "#FF4D00"] },
+  { code: "BR", name: "Bihar", region: "East India", at: [85.6, 25.8], tumkuru: 59, pune: 9, color: ["#FFC94D", "#F07C00"] },
+  { code: "UP", name: "Uttar Pradesh", region: "North India", at: [80.9, 26.8], tumkuru: 42, pune: 15, color: ["#5FD4FF", "#3A56F0"] },
+  { code: "KA", name: "Karnataka", region: "South India", at: [75.9, 14.9], tumkuru: 26, pune: 2, color: ["#FFD60A", "#E7000B"] },
+  { code: "RJ", name: "Rajasthan", region: "North-West India", at: [73.8, 26.6], tumkuru: 17, pune: 11, color: ["#FFB37A", "#E2552F"] },
+  { code: "WB", name: "West Bengal", region: "East India", at: [87.7, 23.2], tumkuru: 20, pune: 7, color: ["#38D1F5", "#0069B4"] },
+  { code: "MP", name: "Madhya Pradesh", region: "Central India", at: [78.4, 23.4], tumkuru: 11, pune: 15, color: ["#B5E550", "#3A9D23"] },
+  { code: "GJ", name: "Gujarat", region: "West India", at: [71.6, 22.8], tumkuru: 11, pune: 6, color: ["#FFE08A", "#F08A4B"] },
+  { code: "HR", name: "Haryana", region: "North India", at: [76.1, 29.2], tumkuru: 9, pune: 4, color: ["#FF8FB8", "#F0325F"] },
+  { code: "TG", name: "Telangana", region: "South India", at: [79.0, 17.9], tumkuru: 10, pune: 0, color: ["#FF6AD5", "#A21CFF"] },
+  { code: "JH", name: "Jharkhand", region: "East India", at: [85.4, 23.6], tumkuru: 9, pune: 1, color: ["#2FF0C2", "#0E8AB0"] },
+  { code: "CT", name: "Chhattisgarh", region: "Central India", at: [81.9, 21.3], tumkuru: 7, pune: 3, color: ["#7CF29A", "#1E9E4A"] },
+  { code: "DL", name: "Delhi", region: "North India", at: [77.1, 28.6], tumkuru: 5, pune: 2, color: ["#FF5FA2", "#B5179E"] },
+  { code: "OD", name: "Odisha", region: "East India", at: [84.4, 20.4], tumkuru: 4, pune: 2, color: ["#D49BFF", "#7B2CBF"] },
+  { code: "AP", name: "Andhra Pradesh", region: "South India", at: [79.8, 15.4], tumkuru: 5, pune: 0, color: ["#5EF2B0", "#00A86B"] },
+  { code: "PB", name: "Punjab", region: "North India", at: [75.4, 30.9], tumkuru: 3, pune: 2, color: ["#FFEB70", "#E8A100"] },
+  { code: "JK", name: "Jammu and Kashmir", region: "North India", at: [75.0, 33.5], tumkuru: 2, pune: 1, color: ["#FFD1A1", "#E8590C"] },
+  { code: "AS", name: "Assam", region: "North-East India", at: [92.8, 26.2], tumkuru: 3, pune: 0, color: ["#A6F0FF", "#00A6D6"] },
+  { code: "TR", name: "Tripura", region: "North-East India", at: [91.7, 23.8], tumkuru: 3, pune: 0, color: ["#FFA3D1", "#D6336C"] },
+  { code: "HP", name: "Himachal Pradesh", region: "North India", at: [77.2, 31.9], tumkuru: 3, pune: 0, color: ["#C4F27A", "#4D9E1A"] },
+  { code: "UK", name: "Uttarakhand", region: "North India", at: [79.0, 30.1], tumkuru: 0, pune: 2, color: ["#9FD8FF", "#2563EB"] },
+  { code: "KL", name: "Kerala", region: "South India", at: [76.4, 10.1], tumkuru: 1, pune: 0, color: ["#4BE38F", "#0B8457"] },
+  { code: "AN", name: "Andaman and Nicobar Islands", region: "Islands", at: [92.8, 12.3], tumkuru: 1, pune: 0, color: ["#99E9F2", "#1098AD"] },
+  { code: "SK", name: "Sikkim", region: "North-East India", at: [88.5, 27.5], tumkuru: 1, pune: 0, color: ["#9AF0E0", "#0CA678"] },
+  { code: "CH", name: "Chandigarh", region: "North India", at: [76.78, 30.73], tumkuru: 1, pune: 0, color: ["#FFE3E3", "#FA5252"] },
+  { code: "NL", name: "Nagaland", region: "North-East India", at: [94.4, 26.1], tumkuru: 1, pune: 0, color: ["#B9A6FF", "#5F3DC4"] },
 ];
 
+/** home state not recorded: SSAHE 118, ADYPU 82 */
+const UNRECORDED = 118 + 82;
+
+/** biggest first: the order of the chips, the autoplay and the ranking */
+const STATES = STATE_DATA.map((st) => ({
+  ...st,
+  students: st.tumkuru + st.pune,
+})).sort((a, b) => b.students - a.students);
+
 const CAMPUSES = [
-  { key: "tumkuru", name: "Tumkuru", at: [77.1, 13.34] as [number, number] },
-  { key: "pune", name: "Pune", at: [73.86, 18.52] as [number, number] },
-];
+  {
+    key: "tumkuru",
+    name: "Tumkuru",
+    uni: "SSAHE",
+    at: [77.1, 13.34] as [number, number],
+  },
+  {
+    key: "pune",
+    name: "Pune",
+    uni: "ADYPU",
+    at: [73.86, 18.52] as [number, number],
+  },
+] as const;
 
 /* ---------- the map: real state outlines, as a grid of dots ---------- */
 
@@ -228,28 +135,27 @@ const DOTS = Array.from({ length: MAP_DOTS.length / 3 }, (_, i) => ({
   state: STATE_NAMES[MAP_DOTS[i * 3 + 2]] as string,
 }));
 
-/** a gentle arc from a state to its nearer campus */
-function arcFor(s: State) {
-  const p = project(s.at);
-  const near = CAMPUSES.map((c) => ({ c, q: project(c.at) })).sort(
-    (a, b) =>
-      Math.hypot(a.q.x - p.x, a.q.y - p.y) -
-      Math.hypot(b.q.x - p.x, b.q.y - p.y),
-  )[0];
-  const { q } = near;
-  const dx = q.x - p.x;
-  const dy = q.y - p.y;
-  const len = Math.hypot(dx, dy) || 1;
-  const bow = Math.min(90, len * 0.3);
-  const cx = (p.x + q.x) / 2 + (dy / len) * bow;
-  const cy = (p.y + q.y) / 2 - (dx / len) * bow;
-  return {
-    p,
-    q,
-    campus: near.c.name,
-    d: `M${p.x},${p.y} Q${cx.toFixed(1)},${cy.toFixed(1)} ${q.x},${q.y}`,
-  };
-}
+/** each state's pin */
+const PINS = STATES.map((st) => project(st.at));
+
+/** a gentle arc from a state to each campus that has students from it */
+const ARCS = STATES.flatMap((st, i) =>
+  CAMPUSES.filter((c) => st[c.key] > 0).map((c) => {
+    const p = PINS[i];
+    const q = project(c.at);
+    const dx = q.x - p.x;
+    const dy = q.y - p.y;
+    const len = Math.hypot(dx, dy) || 1;
+    const bow = Math.min(90, len * 0.3);
+    const cx = (p.x + q.x) / 2 + (dy / len) * bow;
+    const cy = (p.y + q.y) / 2 - (dx / len) * bow;
+    return {
+      state: i,
+      key: `${st.code}-${c.key}`,
+      d: `M${p.x},${p.y} Q${cx.toFixed(1)},${cy.toFixed(1)} ${q.x},${q.y}`,
+    };
+  }),
+);
 
 /** a state's mark: its own image if it has one, else its real shape,
  *  filled with its colours and lit from the top left */
@@ -338,11 +244,11 @@ export function StatesMap() {
     });
   }, [active]);
 
-  const arcs = useMemo(() => STATES.map(arcFor), []);
-  const total = STATES.reduce((n, s) => n + s.students, 0);
+  const mapped = STATES.reduce((n, s) => n + s.students, 0);
+  const total = mapped + UNRECORDED;
   const top = RANKED[0];
   const s = STATES[active];
-  const a = arcs[active];
+  const pin = PINS[active];
   const share = Math.round((s.students / total) * 100);
   const rank = RANKED.indexOf(s) + 1;
 
@@ -418,11 +324,12 @@ export function StatesMap() {
   );
 
   const stats = [
-    { value: `${STATES.length}+`, label: "states & UTs" },
-    { value: `${total}+`, label: "students admitted" },
+    { value: `${STATES.length}`, label: "states & UTs" },
+    { value: `${total}`, label: "students admitted" },
     { value: `${CAMPUSES.length}`, label: "campuses" },
     {
-      value: `${Math.round((1 - top.students / total) * 100)}%`,
+      // of the students whose home state is known
+      value: `${Math.round((1 - top.students / mapped) * 100)}%`,
       label: `from outside ${top.name}`,
     },
   ];
@@ -545,21 +452,20 @@ export function StatesMap() {
               </span>
             </p>
 
-            <dl className="mt-7 grid grid-cols-2 border-t border-line pt-4 text-[13px]">
-              <div>
-                <dt className="text-[11px] uppercase tracking-[0.14em] text-muted">
-                  Share of batch
-                </dt>
-                <dd className="mt-1 font-semibold tabular-nums text-ink">
-                  {share}%
-                </dd>
-              </div>
-              <div className="border-l border-line pl-4">
-                <dt className="text-[11px] uppercase tracking-[0.14em] text-muted">
-                  Nearest campus
-                </dt>
-                <dd className="mt-1 font-semibold text-ink">{a.campus}</dd>
-              </div>
+            <dl className="mt-7 grid grid-cols-3 border-t border-line pt-4 text-[13px]">
+              {[
+                ["Share", `${share}%`],
+                ...CAMPUSES.map((c) => [c.name, `${s[c.key]}`]),
+              ].map(([t, v], i) => (
+                <div key={t} className={i ? "border-l border-line pl-4" : ""}>
+                  <dt className="text-[11px] uppercase tracking-[0.14em] text-muted">
+                    {t}
+                  </dt>
+                  <dd className="mt-1 font-semibold tabular-nums text-ink">
+                    {v}
+                  </dd>
+                </div>
+              ))}
             </dl>
 
             <div className="mt-6 flex items-center gap-3">
@@ -627,11 +533,11 @@ export function StatesMap() {
               </div>
             </div>
 
-            <div className="mt-4 grid grid-cols-3 border-t border-line pt-3 text-[12px]">
+            <div className="mt-4 grid grid-cols-4 border-t border-line pt-3 text-[12px]">
               {[
                 ["Rank", `#${rank}`],
                 ["Share", `${share}%`],
-                ["Campus", a.campus],
+                ...CAMPUSES.map((c) => [c.name, `${s[c.key]}`]),
               ].map(([t, v], i) => (
                 <div key={t} className={i ? "border-l border-line pl-3" : ""}>
                   <p className="text-[10px] uppercase tracking-[0.14em] text-muted">
@@ -728,28 +634,36 @@ export function StatesMap() {
               />
 
               {/* every state's arc in red; the selected one brighter and bolder */}
-              {arcs.map((arc, i) => (
+              {ARCS.map((arc) => (
                 <path
-                  key={STATES[i].code}
+                  key={arc.key}
                   data-arc
                   d={arc.d}
                   pathLength={1}
                   strokeDasharray="1"
                   fill="none"
-                  stroke={i === active ? "#ff2a33" : "rgb(255 59 67 / 0.7)"}
-                  strokeWidth={i === active ? 2.2 : 1.2}
+                  stroke={
+                    arc.state === active ? "#ff2a33" : "rgb(255 59 67 / 0.55)"
+                  }
+                  strokeWidth={arc.state === active ? 2.2 : 1.1}
                   strokeLinecap="round"
                   className="transition-[stroke,stroke-width] duration-500"
                 />
               ))}
 
-              {/* a spark running down the selected arc to the campus */}
-              <circle key={`spark-${active}`} r={3.5 * k} fill="#fff">
-                <animateMotion dur="1.6s" repeatCount="indefinite" path={a.d} />
-              </circle>
+              {/* a spark running down each of the selected state's arcs */}
+              {ARCS.filter((arc) => arc.state === active).map((arc) => (
+                <circle key={`spark-${arc.key}`} r={3.5 * k} fill="#fff">
+                  <animateMotion
+                    dur="1.6s"
+                    repeatCount="indefinite"
+                    path={arc.d}
+                  />
+                </circle>
+              ))}
 
               {/* state pins with their codes */}
-              {arcs.map((arc, i) => {
+              {PINS.map((p, i) => {
                 const on = i === active;
                 return (
                   <g
@@ -766,16 +680,11 @@ export function StatesMap() {
                     }}
                     className="group cursor-pointer outline-none"
                   >
-                    <circle
-                      cx={arc.p.x}
-                      cy={arc.p.y}
-                      r={16 * k}
-                      fill="transparent"
-                    />
+                    <circle cx={p.x} cy={p.y} r={16 * k} fill="transparent" />
                     {on && (
                       <circle
-                        cx={arc.p.x}
-                        cy={arc.p.y}
+                        cx={p.x}
+                        cy={p.y}
                         r={6}
                         fill="none"
                         stroke="#ff2a33"
@@ -785,8 +694,8 @@ export function StatesMap() {
                     )}
                     <circle
                       data-pin
-                      cx={arc.p.x}
-                      cy={arc.p.y}
+                      cx={p.x}
+                      cy={p.y}
                       r={(on ? 6 : 4.2) * (phone ? 1.4 : 1)}
                       fill={on ? "#fff" : "#ff3b43"}
                       stroke={on ? "#e7000b" : "#000000"}
@@ -795,8 +704,8 @@ export function StatesMap() {
                     />
                     {!on && !phone && (
                       <text
-                        x={arc.p.x + 8}
-                        y={arc.p.y + 3.5}
+                        x={p.x + 8}
+                        y={p.y + 3.5}
                         className="pointer-events-none fill-white/45 text-[10px] font-semibold tracking-[0.1em]"
                       >
                         {STATES[i].code}
@@ -854,7 +763,7 @@ export function StatesMap() {
                           strokeWidth: 4,
                         }}
                       >
-                        uGSOT campus
+                        {c.uni} Campus
                       </text>
                     )}
                   </g>
@@ -864,16 +773,16 @@ export function StatesMap() {
               {/* the selected state's name tag */}
               <g className="pointer-events-none">
                 <rect
-                  x={a.p.x - ((s.name.length * 7.6 + 20) * k) / 2}
-                  y={a.p.y - 34 * k}
+                  x={pin.x - ((s.name.length * 7.6 + 20) * k) / 2}
+                  y={pin.y - 34 * k}
                   width={(s.name.length * 7.6 + 20) * k}
                   height={22 * k}
                   rx={11 * k}
                   fill="#e7000b"
                 />
                 <text
-                  x={a.p.x}
-                  y={a.p.y - 19 * k}
+                  x={pin.x}
+                  y={pin.y - 19 * k}
                   textAnchor="middle"
                   fontSize={11.5 * k}
                   className="fill-white font-bold uppercase tracking-[0.08em]"
@@ -936,7 +845,7 @@ export function StatesMap() {
           ref={chips}
           role="tablist"
           aria-label="States"
-          className="-mx-5 mt-5 flex gap-2 overflow-x-auto px-5 pb-2 [scrollbar-width:none] lg:mx-0 lg:mt-10 lg:grid lg:grid-cols-9 lg:gap-2.5 lg:overflow-visible lg:px-0 lg:pb-0"
+          className="-mx-5 mt-5 flex gap-2 overflow-x-auto px-5 pb-2 [scrollbar-width:none] lg:mx-0 lg:mt-10 lg:grid lg:grid-cols-[repeat(13,minmax(0,1fr))] lg:gap-2 lg:overflow-visible lg:px-0 lg:pb-0"
         >
           {STATES.map((st, i) => {
             const on = i === active;
@@ -950,7 +859,7 @@ export function StatesMap() {
                 title={st.name}
                 onClick={() => pick(i)}
                 style={on ? { borderColor: st.color[0] } : undefined}
-                className={`group relative flex h-9 shrink-0 items-center justify-center gap-2 overflow-hidden rounded-[3px] border px-3 text-[12px] lg:h-10 lg:text-[12.5px] font-bold uppercase tracking-[0.1em] transition-[border-color,background-color,color] duration-300 lg:px-2 ${
+                className={`group relative flex h-9 shrink-0 items-center justify-center gap-2 overflow-hidden rounded-[3px] border px-3 text-[12px] font-bold uppercase tracking-[0.1em] transition-[border-color,background-color,color] duration-300 lg:h-10 lg:gap-1.5 lg:px-1 xl:gap-2 xl:px-2 xl:text-[12.5px] ${
                   on
                     ? "bg-white/[0.07] text-white"
                     : "border-white/[0.06] bg-surface text-white/70 hover:border-white/20 hover:text-white"
@@ -958,7 +867,7 @@ export function StatesMap() {
               >
                 <StateMark
                   state={st}
-                  className="h-5 w-5 shrink-0 transition-transform lg:h-6 lg:w-6 duration-300 group-hover:scale-110"
+                  className="h-5 w-5 shrink-0 transition-transform duration-300 group-hover:scale-110 xl:h-6 xl:w-6"
                 />
                 {st.code}
                 <span
