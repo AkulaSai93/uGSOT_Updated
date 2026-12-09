@@ -225,20 +225,20 @@ export function CampusAbout({ campus }: { campus: Campus }) {
             )}
           </div>
 
-          <ul className="max-lg:order-3">
+          <ul className="max-lg:order-3 max-lg:-mt-3">
             {LINKS.map((l, i) => (
               <li key={l.href}>
                 <a
                   href={l.href}
-                  className={`group flex items-center justify-between gap-4 py-5 text-[15.5px] font-semibold text-[var(--ab-fg)] transition-colors hover:text-accent ${
+                  className={`group flex items-center justify-between gap-4 py-3 text-[15px] lg:py-5 lg:text-[15.5px] font-semibold text-[var(--ab-fg)] transition-colors hover:text-accent ${
                     i < LINKS.length - 1
                       ? "border-b border-[var(--ab-line)]"
                       : ""
                   }`}
                 >
                   {l.label}
-                  <span className="grid size-11 shrink-0 place-items-center rounded-[6px] border border-[var(--ab-line)] transition-colors duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-white">
-                    <ArrowUpRight size={18} strokeWidth={2} aria-hidden />
+                  <span className="grid size-8 shrink-0 place-items-center rounded-[6px] lg:size-11 border border-[var(--ab-line)] transition-colors duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-white">
+                    <ArrowUpRight strokeWidth={2} aria-hidden className="size-4 lg:size-[18px]" />
                   </span>
                 </a>
               </li>

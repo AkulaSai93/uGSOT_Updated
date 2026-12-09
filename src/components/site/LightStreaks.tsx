@@ -22,6 +22,7 @@ export function LightStreaks({
   fan,
   reach = 0.62,
   speed = 1,
+  phoneBoost = 1.7,
   className = "",
 }: {
   origin?: (w: number, h: number, wide: boolean) => [number, number];
@@ -36,6 +37,8 @@ export function LightStreaks({
   reach?: number;
   /** how fast they run, as a multiple of the default */
   speed?: number;
+  /** extra pace below lg, where the same pace covers fewer pixels */
+  phoneBoost?: number;
   className?: string;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -99,7 +102,7 @@ export function LightStreaks({
       for (const s of stars) {
         // faster near the edge; on phones the screen is small, so the same
         // pace covers fewer pixels: they run 1.7x as fast there
-        s.d += s.v * speed * (0.4 + s.d * 2.2) * (0.35 + k * 0.65) * (wide ? 1 : 1.7);
+        s.d += s.v * speed * (0.4 + s.d * 2.2) * (0.35 + k * 0.65) * (wide ? 1 : phoneBoost);
         if (s.d > 1.1) Object.assign(s, make(false));
         const r0 = R * s.d;
         const r1 = R * Math.max(0, s.d - s.len * (0.3 + s.d));
@@ -140,7 +143,7 @@ export function LightStreaks({
       ro.disconnect();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [strength, weight, fan?.[0], fan?.[1], reach, speed]);
+  }, [strength, weight, fan?.[0], fan?.[1], reach, speed, phoneBoost]);
 
   return (
     <canvas

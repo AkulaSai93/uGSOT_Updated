@@ -148,11 +148,14 @@ export function HeroRays({
     gl.uniform1f(u("uLift"), range(intensity, 0, 0.5));
     gl.uniform1f(u("uFreq"), range(rays, 0, 0.3) * 10);
 
-    // half resolution: the light is soft, so nothing is lost
+    // under screen resolution: the light is soft, so nothing is lost
     const size = () => {
-      const scale = 0.5 * Math.min(2, window.devicePixelRatio || 1);
       const w = c.clientWidth;
       const h = c.clientHeight;
+      // half on desktop, a third on phones (fewer pixels for a phone's GPU
+      // to shade every frame)
+      const scale =
+        (w < 768 ? 0.34 : 0.5) * Math.min(2, window.devicePixelRatio || 1);
       c.width = Math.max(1, Math.round(w * scale));
       c.height = Math.max(1, Math.round(h * scale));
       gl.viewport(0, 0, c.width, c.height);

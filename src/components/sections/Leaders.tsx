@@ -194,7 +194,7 @@ export function Leaders() {
                 <span data-title-line className="block">
                   Built by{" "}
                   <span className="relative ml-[0.22em] inline-block">
-                    Leaders
+                    <span className="font-accent">Leaders</span>
                     {/* one continuous oval round the word, drawn in on scroll;
                         the extra left margin keeps it clear of "by" */}
                     <svg

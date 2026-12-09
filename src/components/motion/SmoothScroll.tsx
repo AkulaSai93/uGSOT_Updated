@@ -38,14 +38,12 @@ export function SmoothScroll() {
       // laggy)
       lerp: 0.1,
       wheelMultiplier: 1,
-      // touch screens are eased too, so phones glide like the desktop and
-      // the scroll-driven scenes (the LMS laptop, the pathways' tracks)
-      // move on the same smoothed clock: a touch snappier than Lenis's
-      // default (0.075) and a little less fling (default 35), so a flick
-      // still feels light rather than heavy
-      syncTouch: true,
-      syncTouchLerp: 0.09,
-      touchInertiaMultiplier: 30,
+      // touch screens keep the phone's own scrolling and momentum: easing
+      // touch through JS lags behind the finger and stutters on slower
+      // phones, while the native scroll runs off the main thread. The
+      // scroll-driven scenes still follow it (ScrollTrigger reads the
+      // native scroll position).
+      syncTouch: false,
       // links to a #section land just under the fixed header
       anchors: { offset: -128 },
       autoRaf: false,

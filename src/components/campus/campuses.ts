@@ -29,6 +29,8 @@ export type Campus = {
   /** the hero film's opening, cut short and served from this site so it
       plays at once (the full tour stays on Vimeo, in the about section) */
   heroVideo?: string;
+  /** a lighter cut of the same film (480p) for phones and tablets */
+  heroVideoPhone?: string;
   facts: { label: string; value: string; note: string }[];
   /** the university in two sentences, for the about section's intro */
   summary: string;
@@ -108,6 +110,7 @@ export const CAMPUSES: Campus[] = [
     poster: "/images/campuses/ssahe.webp",
     filmPoster: "/images/campuses/ssahe/film-start.jpg",
     heroVideo: "/videos/campuses/ssahe-hero.mp4",
+    heroVideoPhone: "/videos/campuses/ssahe-hero-480.mp4",
     facts: [
       { label: "Duration", value: "4 Years", note: "8 semesters" },
       { label: "Campus", value: "70+ acres", note: "Green campus, Tumkuru" },

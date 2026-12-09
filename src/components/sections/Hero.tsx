@@ -6,6 +6,7 @@ import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ArrowRight, Download } from "lucide-react";
 import { MaskWord } from "@/components/motion/MaskWord";
+import { TypeWord } from "@/components/motion/TypeWord";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { CompanyLogos } from "@/components/site/CompanyLogos";
 import { GlowButton } from "@/components/site/GlowButton";
@@ -14,6 +15,10 @@ import { LightStreaks } from "@/components/site/LightStreaks";
 import { HeroRays } from "@/components/sections/HeroRays";
 
 gsap.registerPlugin(useGSAP);
+
+/** the words "The school of …" cycles through (none wider than the first,
+ *  so the line never outgrows the phone layout) */
+const HERO_WORDS = ["tomorrow.", "builders.", "AI.", "makers."];
 
 /**
  * Hero — light rays on a plain black ground and the copy over it, one
@@ -80,12 +85,12 @@ export function Hero() {
       className="relative bg-transparent text-white"
     >
       <div className="relative isolate h-[calc(100svh-var(--top-h))] min-h-[640px] overflow-clip">
-        {/* the ground: near-black, with soft light rays falling from just
+        {/* the ground: the page's pure black, with soft light rays falling from just
             above the top-left corner, drifting and gently pulsing, and
             melting into the dark toward the foot */}
         <div
           aria-hidden
-          className="hero-bg-wrap absolute inset-0 -z-10 bg-[#0a0a0a]"
+          className="hero-bg-wrap absolute inset-0 -z-10 bg-black"
         >
           <HeroRays />
         </div>
@@ -103,7 +108,9 @@ export function Hero() {
             origin={(w, h) => [w * 0.01, -h * 0.45]}
             fan={[0.9, 0.68]}
             reach={1.5}
-            speed={0.45}
+            // desktop a touch quicker; phones keep their pace (0.65 x 1.7)
+            speed={0.95}
+            phoneBoost={1.16}
           />
         </div>
 
@@ -127,8 +134,12 @@ export function Hero() {
                   <MaskWord attr="hero">The</MaskWord>{" "}
                   <MaskWord attr="hero">school</MaskWord>{" "}
                   <MaskWord attr="hero">of</MaskWord>{" "}
+                  {/* the last word types itself out and changes, round
+                      and round */}
                   <span className="font-accent text-accent">
-                    <MaskWord attr="hero">tomorrow.</MaskWord>
+                    <MaskWord attr="hero">
+                      <TypeWord words={HERO_WORDS} />
+                    </MaskWord>
                   </span>
                 </span>
               </h1>
@@ -209,10 +220,11 @@ export function Hero() {
                 <CompanyLogos
                   tone="dark"
                   compact
-                  markHeight={30}
+                  markHeight={20}
                   trackWidth="w-full"
                   repeat={2}
-                  className="[&>p]:text-white/65 [&>p]:max-w-none [&>p]:whitespace-nowrap [&>p]:text-[clamp(10.5px,3.2vw,13px)] [&>div:nth-of-type(2)]:hidden [&_.marquee-track]:[animation-play-state:running]!"
+                  // smaller marks, closer together: more of them in view
+                  className="[&_.marquee-track>ul]:gap-x-6 [&_.marquee-track>ul]:pr-6 [&>p]:text-white/65 [&>p]:max-w-none [&>p]:whitespace-nowrap [&>p]:text-[clamp(10.5px,3.2vw,13px)] [&>div:nth-of-type(2)]:hidden [&_.marquee-track]:[animation-play-state:running]!"
                 />
               </div>
             </div>

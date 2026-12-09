@@ -217,10 +217,10 @@ export function Scholarships() {
                     100
                   </span>
                 </span>
-                <span className="text-accent">%</span>
+                <span>%</span>
               </span>
-              <span className="pb-[0.12em] font-display text-[clamp(1.75rem,3.6vw,3.25rem)] font-medium leading-none tracking-[-0.03em] max-lg:basis-full">
-                Scholarship
+              <span className="pb-[0.12em] text-[clamp(1.75rem,3.6vw,3.25rem)] leading-none max-lg:basis-full">
+                <span className="font-accent text-accent">Scholarship</span>
               </span>
             </span>
           </h2>

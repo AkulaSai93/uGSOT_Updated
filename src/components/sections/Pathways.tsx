@@ -5,22 +5,20 @@ import { useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { Briefcase, GraduationCap, Rocket, Users } from "lucide-react";
 import { CountUp } from "@/components/motion/CountUp";
 import { LOGOS, LogoMark } from "@/components/sections/AlumniCompanies";
+import { StatArtwork, type StatArt } from "@/components/sections/PathwayVisuals";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-/** the little animated pictures on the figures' tiles (see StatIcon) */
-type IconKind = "briefcase" | "users" | "rocket" | "globe" | "cap";
-
-/** a figure under a pathway's copy: an icon, a small label over a bold value */
+/** a figure under a pathway's copy: a card, a small label over a bold value */
 type Stat = {
   value: string;
   label: string;
-  icon: IconKind;
   /** a number to count up to ("3000+") rather than words */
   count?: boolean;
+  /** the little picture in its card, under the value */
+  art?: StatArt;
 };
 
 const PATHS: {
@@ -41,7 +39,6 @@ const PATHS: {
       {
         value: "3000+",
         label: "Hiring partners",
-        icon: "briefcase",
         count: true,
       },
     ],
@@ -53,8 +50,12 @@ const PATHS: {
     title: "Founder",
     body: "Validate an idea, build a team and get incubation and seed funding for your startup while you’re still a student.",
     stats: [
-      { value: "Mentorship", label: "From day one", icon: "users" },
-      { value: "Seed funding", label: "When you’re ready", icon: "rocket" },
+      { value: "Mentorship", label: "From day one", art: "chat" },
+      {
+        value: "Seed funding",
+        label: "When you’re ready",
+        art: "spark",
+      },
     ],
   },
   {
@@ -66,10 +67,10 @@ const PATHS: {
       {
         value: "300+",
         label: "Global universities",
-        icon: "globe",
         count: true,
+        art: "globe",
       },
-      { value: "GRE & IELTS", label: "Test prep", icon: "cap" },
+      { value: "GRE & IELTS", label: "Test prep", art: "bars" },
     ],
   },
 ];
@@ -94,10 +95,10 @@ const NUMERAL =
  * "Three pathways for tomorrow": a centred heading, then the three pathways
  * as a numbered list down the left, a screen and a half tall, each a third
  * of it. Each has a giant numeral in red, a track running down from it to
- * the next, its name, a line of copy and its figures under it, each with an
- * icon on a red-lit tile (Industry's with a strip of hiring partners'
- * logos); the current one's photo sits on the right beside it, its top
- * level with the title.
+ * the next, its name, a line of copy and its figures under it, each a card
+ * with a little picture (Industry's a strip of hiring partners' logos);
+ * the current one's photo sits on the right beside it, its top level with
+ * the title.
  *
  * The motion (desktop): the page scrolls on as normal; each track fills red
  * as it passes a line just under mid-screen, scrubbed to the scroll. The
@@ -248,7 +249,7 @@ export function Pathways() {
                     it, its top level with the title, shown while it is
                     current */}
                 <div
-                  className={`mt-6 transition-opacity duration-500 lg:pointer-events-none lg:absolute lg:right-0 lg:top-0 lg:mt-0 lg:w-1/2 ${on ? "lg:opacity-100" : "lg:opacity-0"}`}
+                  className={`mt-2.5 sm:mt-3 transition-opacity duration-500 lg:pointer-events-none lg:absolute lg:right-0 lg:top-0 lg:mt-0 lg:w-1/2 ${on ? "lg:opacity-100" : "lg:opacity-0"}`}
                 >
                   <Photo p={p} />
                 </div>
@@ -261,144 +262,56 @@ export function Pathways() {
   );
 }
 
-/** a pathway's figures under its copy, side by side: each a small label
- *  over a bold value beside an icon on a red-lit tile; Industry's has its
- *  hiring partners' logos drifting past under it, fading out at both ends */
+/** a pathway's figures under its copy: side-by-side cards, each a small
+ *  label over a bold value and a little picture under it (Industry's, its
+ *  hiring partners' logos drifting past) */
 function Figures({ p }: { p: (typeof PATHS)[number] }) {
   return (
-    <div className="mt-5 lg:mt-6">
-      <ul className="flex flex-wrap gap-x-5 gap-y-4 lg:gap-x-7">
-        {p.stats.map((s, i) => (
-          <li key={s.label} className="flex items-center gap-2.5 lg:gap-3">
-            <StatTile kind={s.icon} delay={i * -2.2} />
-            <div className="flex flex-col-reverse">
-              <span className="block whitespace-nowrap text-[17px] font-semibold leading-tight tracking-[-0.02em] text-white lg:text-[20px]">
-                {s.count ? <CountUp value={s.value} /> : s.value}
-              </span>
-              <span className="block mb-0.5 whitespace-nowrap text-[12px] text-white/55 lg:text-[13px]">
-                {s.label}
-              </span>
-            </div>
-          </li>
-        ))}
-      </ul>
-      {p.logos && (
-        <div className="marquee-mask mt-4 max-w-[400px] [--logo-h:20px] lg:mt-5 lg:[--logo-h:22px]">
-          <ul className="marquee-track" style={{ animationDuration: "24s" }}>
-            {[0, 1].map((copy) =>
-              PARTNERS.map((logo) => (
-                <li
-                  key={`${copy}-${logo.name}`}
-                  aria-hidden={copy === 1 || undefined}
-                  className="flex h-10 shrink-0 items-center pr-9"
-                >
-                  <LogoMark logo={logo} onDark />
-                </li>
-              )),
-            )}
-          </ul>
-        </div>
-      )}
-    </div>
-  );
-}
-
-/**
- * A figure's tile: a dark square lit red from its top corner, a spark of red
- * light running round its edge (a conic gradient spinning behind a 1px
- * inset, as on the CTAs; `delay` staggers it so tiles side by side run
- * apart), and the picture inside it moving on its own loop.
- */
-function StatTile({ kind, delay }: { kind: IconKind; delay: number }) {
-  return (
-    <span
-      aria-hidden
-      className="pw-anim relative grid size-9 shrink-0 overflow-hidden rounded-[10px] lg:size-10 bg-white/10 p-px shadow-[0_10px_30px_-12px_rgb(231_0_11/0.65)]"
+    <ul
+      className={`mt-5 grid max-w-[460px] gap-2.5 sm:gap-3 lg:mt-6 ${p.stats.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}
     >
-      <span
-        className="pw-edge absolute left-1/2 top-1/2 size-[220%] bg-[conic-gradient(from_0deg,transparent_0%,transparent_62%,rgb(255_90_60/0.15)_74%,#ff5a3c_86%,transparent_92%)]"
-        style={{ animationDelay: `${delay}s` }}
-      />
-      <span className="relative grid place-items-center overflow-hidden rounded-[9px] bg-[#0a0203] bg-[linear-gradient(140deg,rgb(231_0_11/0.3)_0%,rgb(231_0_11/0.07)_55%,rgb(255_255_255/0.02)_100%)] text-[#ff5a3c] shadow-[inset_0_1px_0_rgb(255_255_255/0.08)]">
-        <StatIcon kind={kind} />
-      </span>
-    </span>
+      {p.stats.map((s) => (
+        <li
+          key={s.label}
+          className="flex min-w-0 flex-col rounded-[4px] border border-white/10 bg-white/[0.02] px-3 py-2 lg:px-3.5 lg:py-2.5"
+        >
+          <span className="text-[11.5px] leading-tight text-white/55 lg:text-[12.5px]">
+            {s.label}
+          </span>
+          <span className="mt-0.5 whitespace-nowrap text-[16px] font-semibold leading-tight tracking-[-0.02em] text-white lg:text-[19px]">
+            {s.count ? <CountUp value={s.value} /> : s.value}
+          </span>
+          {s.art && <StatArtwork art={s.art} />}
+          {p.logos && (
+            <div className="marquee-mask mt-1 [--logo-h:18px] lg:[--logo-h:20px]">
+              <ul
+                className="marquee-track"
+                style={{ animationDuration: "24s" }}
+              >
+                {[0, 1].map((copy) =>
+                  PARTNERS.map((logo) => (
+                    <li
+                      key={`${copy}-${logo.name}`}
+                      aria-hidden={copy === 1 || undefined}
+                      className="flex h-7 shrink-0 items-center pr-9"
+                    >
+                      <LogoMark logo={logo} onDark />
+                    </li>
+                  )),
+                )}
+              </ul>
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
   );
-}
-
-/**
- * The pictures: the briefcase bobs with a ring pulsing out behind it; a ring
- * pulses out from the mentors; the rocket shakes on its thrust, puffs of
- * exhaust trailing off behind it; the globe turns, two meridians sweeping
- * across it; the cap is tossed up and settles. Still under reduced motion.
- */
-function StatIcon({ kind }: { kind: IconKind }) {
-  const ring = (
-    <span className="pw-ping absolute left-1/2 top-1/2 size-5 rounded-full border border-[#ff5a3c]/70" />
-  );
-  switch (kind) {
-    case "briefcase":
-      return (
-        <>
-          {ring}
-          <Briefcase
-            className="pw-float relative size-4 lg:size-[18px]"
-            strokeWidth={1.75}
-          />
-        </>
-      );
-    case "users":
-      return (
-        <>
-          {ring}
-          <Users
-            className="relative size-4 lg:size-[18px]"
-            strokeWidth={1.75}
-          />
-        </>
-      );
-    case "rocket":
-      return (
-        <>
-          {[0, 0.4, 0.8].map((d) => (
-            <span
-              key={d}
-              className="pw-exhaust absolute left-[34%] top-[62%] size-[3px] rounded-full bg-[#ff5a3c]"
-              style={{ animationDelay: `${d}s` }}
-            />
-          ))}
-          <Rocket
-            className="pw-launch relative size-4 lg:size-[18px]"
-            strokeWidth={1.75}
-          />
-        </>
-      );
-    case "globe":
-      return (
-        <span className="relative size-4 rounded-full border-[1.5px] lg:size-[18px] border-current">
-          {/* the equator, and two meridians turning half a turn apart */}
-          <span className="absolute inset-x-0 top-1/2 h-[1.5px] -translate-y-1/2 bg-current" />
-          <span className="pw-meridian absolute inset-y-0 left-1/2 w-[70%] rounded-[50%] border-[1.5px] border-current" />
-          <span
-            className="pw-meridian absolute inset-y-0 left-1/2 w-[70%] rounded-[50%] border-[1.5px] border-current"
-            style={{ animationDelay: "-1.6s" }}
-          />
-        </span>
-      );
-    case "cap":
-      return (
-        <GraduationCap
-          className="pw-toss size-4 lg:size-[18px]"
-          strokeWidth={1.75}
-        />
-      );
-  }
 }
 
 /** a pathway's photo */
 function Photo({ p }: { p: (typeof PATHS)[number] }) {
   return (
-    <figure className="relative aspect-[16/9] overflow-hidden rounded-[8px] border border-white/10 bg-[#0d0d0f]">
+    <figure className="relative aspect-[16/9] overflow-hidden rounded-[4px] border border-white/10 bg-[#0d0d0f]">
       <Image
         src={p.image}
         alt=""

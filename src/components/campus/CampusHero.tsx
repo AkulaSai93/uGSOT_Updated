@@ -109,11 +109,11 @@ export function CampusHero({ campus }: { campus: Campus }) {
           className="pointer-events-none absolute inset-0 -z-20"
         >
           {campus.heroVideo ? (
-            // the film's opening, served from this site: a 30-second, 4 MB
-            // loop that starts playing as soon as its first frames arrive,
-            // on its own first frame until then
+            // the film's opening, served from this site: a 30-second loop
+            // (720p, 4 MB; 480p, 2 MB on phones and tablets) that starts
+            // playing as soon as its first frames arrive, on its own first
+            // frame until then
             <video
-              src={campus.heroVideo}
               poster={campus.filmPoster}
               autoPlay
               muted
@@ -122,7 +122,16 @@ export function CampusHero({ campus }: { campus: Campus }) {
               preload="auto"
               tabIndex={-1}
               className="absolute inset-0 size-full object-cover"
-            />
+            >
+              {campus.heroVideoPhone && (
+                <source
+                  media="(max-width: 1023px)"
+                  src={campus.heroVideoPhone}
+                  type="video/mp4"
+                />
+              )}
+              <source src={campus.heroVideo} type="video/mp4" />
+            </video>
           ) : (
             <Image
               src={campus.poster}
@@ -140,22 +149,22 @@ export function CampusHero({ campus }: { campus: Campus }) {
             headline) */}
         <div
           aria-hidden
-          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,0.4)_0%,rgba(0,0,0,0.38)_45%,rgba(0,0,0,0.7)_80%,#000000_100%)]"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,0.5)_0%,rgba(0,0,0,0.55)_40%,rgba(0,0,0,0.8)_75%,#000000_100%)]"
         />
         <div
           aria-hidden
-          className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(0,0,0,0.45)_0%,rgba(0,0,0,0.1)_55%,rgba(0,0,0,0.25)_100%)]"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(0,0,0,0.6)_0%,rgba(0,0,0,0.25)_55%,rgba(0,0,0,0.35)_100%)]"
         />
 
         {/* the copy, low in the hero, as on Scaler's: the programme, its
             tracks, the calls and the approvals on the left; the university
             and who builds the programme, with the logos running, on the
-            right. Stacked and centred below lg */}
+            right. Stacked and left-aligned below lg */}
         <div
           data-hero-copy
           className="container-page grid w-full items-end gap-7 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-center lg:gap-16"
         >
-          <div className="text-center lg:text-left">
+          <div className="text-left">
             <h1
               id="campus-title"
               data-hero-line
@@ -163,20 +172,39 @@ export function CampusHero({ campus }: { campus: Campus }) {
             >
               {/* always two even lines, each kept whole; the size scales
                   with the screen so both fit */}
-              {twoLines(
-                [campus.programme.lead, campus.programme.accent, campus.programme.tail]
-                  .filter(Boolean)
-                  .join(" "),
-              ).map((line) => (
-                <span key={line} className="block whitespace-nowrap">
-                  {line}
-                </span>
-              ))}
+              {(() => {
+                // the specialisation ("(AI)", "(AI & ML)") in the secondary
+                // font, as the home hero's "tomorrow."
+                const { lead, accent, tail } = campus.programme;
+                const from = (lead + " " + accent).split(" ").length;
+                const to = from + (tail ? tail.split(" ").length : 0);
+                let n = 0;
+                return twoLines([lead, accent, tail].filter(Boolean).join(" ")).map(
+                  (line) => (
+                    <span key={line} className="block whitespace-nowrap">
+                      {line.split(" ").map((w, i) => {
+                        const k = n++;
+                        const on = k >= from && k < to;
+                        return (
+                          <span key={i}>
+                            {i > 0 && " "}
+                            {on ? (
+                              <span className="font-accent text-[#ff5a3c]">{w}</span>
+                            ) : (
+                              w
+                            )}
+                          </span>
+                        );
+                      })}
+                    </span>
+                  ),
+                );
+              })()}
             </h1>
 
             <p
               data-hero-line
-              className="mx-auto mt-4 max-w-[36rem] text-[15px] lg:mx-0 leading-relaxed text-white/75 lg:text-[16px]"
+              className="mt-4 max-w-[36rem] text-[15px] leading-relaxed text-white/75 lg:text-[16px]"
             >
               {campus.tracks.join(" | ")}
             </p>
@@ -186,12 +214,12 @@ export function CampusHero({ campus }: { campus: Campus }) {
                 leaning toward the pointer (Magnetic) */}
             <div
               data-hero-line
-              className="mt-7 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center"
+              className="mt-6 flex w-full flex-row items-stretch gap-2.5 max-sm:[&>span]:min-w-0 max-sm:[&>span]:flex-1 sm:mt-7 sm:w-auto sm:items-center sm:gap-3"
             >
               <Magnetic>
                 <GlowButton
                   href="/apply"
-                  className="[&>span:last-child]:py-[11px] max-sm:w-full max-sm:[&>span:last-child]:w-full max-sm:[&>span:last-child]:justify-center max-sm:[&>span:last-child]:py-3 max-sm:[&>span:last-child]:text-[16px]"
+                  className="[&>span:last-child]:py-[11px] max-sm:w-full max-sm:[&>span:last-child]:w-full max-sm:[&>span:last-child]:justify-center max-sm:[&>span:last-child]:gap-1.5 max-sm:[&>span:last-child]:px-2 max-sm:[&>span:last-child]:py-3 max-sm:[&>span:last-child]:text-[clamp(12px,3.5vw,14px)]"
                 >
                   Apply Now
                   <ArrowRight
@@ -205,7 +233,7 @@ export function CampusHero({ campus }: { campus: Campus }) {
               <Magnetic strength={0.25}>
                 <Link
                   href="#brochure"
-                  className="inline-flex items-center justify-center gap-2.5 rounded-[6px] border border-white/25 bg-white/[0.08] px-6 py-[11.5px] text-[15px] font-semibold text-white backdrop-blur-md transition-colors hover:border-white/50 hover:bg-white/[0.14] max-sm:w-full max-sm:py-[12.5px] max-sm:text-[16px]"
+                  className="inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-[6px] border border-white/25 bg-white/[0.08] px-6 py-[11.5px] text-[15px] font-semibold text-white backdrop-blur-md transition-colors hover:border-white/50 hover:bg-white/[0.14] max-sm:w-full max-sm:gap-1.5 max-sm:px-2 max-sm:py-[12.5px] max-sm:text-[clamp(12px,3.5vw,14px)] [&>svg]:shrink-0 max-[359px]:[&>svg]:hidden"
                 >
                   <Download size={16} strokeWidth={2} aria-hidden />
                   Download Brochure
@@ -217,7 +245,7 @@ export function CampusHero({ campus }: { campus: Campus }) {
                 under the calls */}
             <ul
               data-hero-line
-              className="mt-4 flex flex-wrap justify-center gap-x-4 lg:justify-start gap-y-1.5 text-[13.5px] font-medium text-white/80"
+              className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-[13.5px] font-medium text-white/80"
             >
               {campus.approvals.slice(0, 2).map((a) => (
                 <li key={a} className="inline-flex items-center gap-1.5">
@@ -234,7 +262,7 @@ export function CampusHero({ campus }: { campus: Campus }) {
           </div>
 
           {/* the university, then who builds the programme, logos running */}
-          <div data-hero-line className="w-full min-w-0 lg:justify-self-end text-center lg:max-w-[520px] lg:text-right">
+          <div data-hero-line className="w-full min-w-0 text-left lg:max-w-[520px] lg:justify-self-end lg:text-right">
             <p className="text-[15px] font-medium leading-snug text-white lg:text-[17px]">
               At {campus.name}
             </p>
@@ -243,7 +271,9 @@ export function CampusHero({ campus }: { campus: Campus }) {
               compact
               markHeight={36}
               trackWidth="lg:w-full"
-              className="mt-1 [&>p]:text-[15px] [&>p]:font-medium [&>p]:text-white [&>p]:text-center lg:[&>p]:text-right lg:[&>p]:text-[17px] [&>div]:mt-4"
+              // phones, as on the home hero: the label on one line, smaller
+              // marks closer together, one running row
+              className="mt-1 [&>p]:text-[15px] [&>p]:font-medium [&>p]:text-white [&>p]:text-left lg:[&>p]:text-right lg:[&>p]:text-[17px] [&>div]:mt-4 max-lg:[&>p]:max-w-none max-lg:[&>p]:whitespace-nowrap max-lg:[&>p]:text-[clamp(10.5px,3.2vw,13px)] max-lg:[&>p]:text-white/65 max-lg:[&>div]:mt-3 max-lg:[&_img]:!h-[20px] max-lg:[&_.marquee-track>ul]:gap-x-6 max-lg:[&_.marquee-track>ul]:pr-6 max-lg:[&>div:nth-of-type(2)]:hidden"
             />
           </div>
         </div>
