@@ -247,24 +247,24 @@ export function Leaders() {
         {/* leaders as three quiet text columns, split by hairlines */}
         <div
           data-cols
-          className="mt-16 grid gap-10 md:grid-cols-3 md:gap-0 lg:mt-24"
+          className="mt-10 grid gap-6 md:mt-16 md:grid-cols-3 md:gap-0 lg:mt-24"
         >
           {LEADERS.map((l, i) => (
             <article
               key={l.name}
               data-col
-              className="border-t border-[color:var(--ld-line)] pt-6 md:border-l md:border-t-0 md:px-8 md:pt-0 md:first:border-l-0 md:first:pl-0 md:last:pr-0 lg:px-10"
+              className="border-t border-[color:var(--ld-line)] pt-5 md:border-l md:border-t-0 md:px-8 md:pt-0 md:first:border-l-0 md:first:pl-0 md:last:pr-0 lg:px-10"
             >
               <span className="font-mono text-[12px] text-[color:var(--ld-soft)]">
                 0{i + 1}
               </span>
-              <h3 className="mt-4 font-display text-[clamp(1.375rem,1.9vw,1.625rem)] font-semibold leading-tight tracking-[-0.02em]">
+              <h3 className="mt-2 font-display text-[clamp(1.375rem,1.9vw,1.625rem)] md:mt-4 font-semibold leading-tight tracking-[-0.02em]">
                 {l.name}
               </h3>
               <p className="mt-1.5 text-[13.5px] font-medium leading-snug text-accent">
                 {l.role}
               </p>
-              <p className="mt-4 max-w-[360px] text-[14.5px] leading-relaxed text-[color:var(--ld-muted)]">
+              <p className="mt-2.5 max-w-[360px] text-[14.5px] leading-relaxed md:mt-4 text-[color:var(--ld-muted)]">
                 {l.bio}
               </p>
             </article>
