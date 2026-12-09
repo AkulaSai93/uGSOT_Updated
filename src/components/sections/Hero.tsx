@@ -220,7 +220,7 @@ export function Hero() {
                 <CompanyLogos
                   tone="dark"
                   compact
-                  markHeight={20}
+                  markHeight={24}
                   trackWidth="w-full"
                   repeat={2}
                   // smaller marks, closer together: more of them in view

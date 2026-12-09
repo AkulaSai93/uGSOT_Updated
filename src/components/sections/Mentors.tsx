@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/motion/Reveal";
 
 /**
@@ -249,7 +250,15 @@ function GlassRibs() {
   );
 }
 
-function MentorCard({ p, hidden }: { p: Person; hidden: boolean }) {
+function MentorCard({
+  p,
+  hidden,
+  near,
+}: {
+  p: Person;
+  hidden: boolean;
+  near: boolean;
+}) {
   const logos = COMPANIES[p.img] ?? ["upgradsot"];
   return (
     <li
@@ -267,9 +276,11 @@ function MentorCard({ p, hidden }: { p: Person; hidden: boolean }) {
         width={500}
         height={500}
         sizes="230px"
-        // eager (the wall drifts sideways, where lazy loading would pop them
-        // in late) but low priority, so they never hold up the hero
-        loading="eager"
+        // nothing loads until the wall is a screen or so away (so the
+        // portraits never compete with the top of the page); then all at
+        // once, as the wall drifts sideways, where lazy loading card by card
+        // would pop them in late
+        loading={near ? "eager" : "lazy"}
         fetchPriority="low"
         className="absolute bottom-0 left-1/2 h-auto w-[110%] max-w-none -translate-x-1/2"
       />
@@ -324,8 +335,27 @@ const DARK = {
 };
 
 export function Mentors() {
+  const root = useRef<HTMLElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setNear(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "900px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <section
+      ref={root}
       id="mentors"
       aria-label="Our mentors"
       className="relative overflow-hidden bg-[var(--mt-bg)] py-8 lg:py-16"
@@ -368,6 +398,7 @@ export function Mentors() {
                   key={`${p.img}-${i}`}
                   p={p}
                   hidden={i >= row.length}
+                  near={near}
                 />
               ))}
             </ul>

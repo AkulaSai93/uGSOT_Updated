@@ -100,7 +100,7 @@ export function CampusHero({ campus }: { campus: Campus }) {
     >
       {/* the first screen, edge to edge (on phones, the screen under the
           announcement strip and ticker, so the logos end above the fold) */}
-      <div className="relative isolate flex min-h-[calc(100svh-var(--top-h))] flex-col justify-end overflow-hidden lg:min-h-[100svh] bg-[#000000] pb-8 pt-[132px] lg:pb-[calc(var(--half,52px)+56px)]">
+      <div className="relative isolate flex min-h-[calc(100svh-var(--top-h))] flex-col justify-end overflow-hidden lg:min-h-[100svh] bg-[#000000] pb-3 pt-[132px] lg:pb-[calc(var(--half,52px)+56px)]">
         {/* behind everything, the film or the campus photo, covering the
             hero from its top edge, behind the see-through nav bar */}
         <div
@@ -273,7 +273,7 @@ export function CampusHero({ campus }: { campus: Campus }) {
               trackWidth="lg:w-full"
               // phones, as on the home hero: the label on one line, smaller
               // marks closer together, one running row
-              className="mt-1 [&>p]:text-[15px] [&>p]:font-medium [&>p]:text-white [&>p]:text-left lg:[&>p]:text-right lg:[&>p]:text-[17px] [&>div]:mt-4 max-lg:[&>p]:max-w-none max-lg:[&>p]:whitespace-nowrap max-lg:[&>p]:text-[clamp(10.5px,3.2vw,13px)] max-lg:[&>p]:text-white/65 max-lg:[&>div]:mt-3 max-lg:[&_img]:!h-[20px] max-lg:[&_.marquee-track>ul]:gap-x-6 max-lg:[&_.marquee-track>ul]:pr-6 max-lg:[&>div:nth-of-type(2)]:hidden"
+              className="mt-1 [&>p]:text-[15px] [&>p]:font-medium [&>p]:text-white [&>p]:text-left lg:[&>p]:text-right lg:[&>p]:text-[17px] [&>div]:mt-4 max-lg:[&>p]:max-w-none max-lg:[&>p]:whitespace-nowrap max-lg:[&>p]:text-[clamp(10.5px,3.2vw,13px)] max-lg:[&>p]:text-white/65 max-lg:[&>div]:mt-3 max-lg:[&_img]:!h-[24px] max-lg:[&_.marquee-track>ul]:gap-x-6 max-lg:[&_.marquee-track>ul]:pr-6 max-lg:[&>div:nth-of-type(2)]:hidden"
             />
           </div>
         </div>
@@ -281,7 +281,7 @@ export function CampusHero({ campus }: { campus: Campus }) {
 
       {/* the facts, as a strip at the hero's foot, on the page's own
           near-black, pulled up a little into the hero */}
-      <div className="container-page relative z-10 mt-6 lg:mt-[calc(var(--half,52px)*-1-28px)]">
+      <div className="container-page relative z-10 mt-3 lg:mt-[calc(var(--half,52px)*-1-28px)]">
         <dl
           data-facts
           data-hero-late

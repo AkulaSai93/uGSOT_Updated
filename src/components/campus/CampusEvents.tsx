@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -197,10 +197,11 @@ const EVENTS: Record<string, Media[]> = { adypu: ADYPU, ssahe: SSAHE };
 /** deal the items into n lanes, round-robin, so each lane mixes kinds */
 function lanes(items: Media[], n: number) {
   const out: Media[][] = Array.from({ length: n }, () => []);
-  // a short list is repeated so every lane holds at least five cards
-  // (each pass shifted by one, so a lane never shows the same order twice)
+  // a short list is repeated so every lane holds at least four cards
+  // (each pass shifted by one, so a lane never shows the same order twice);
+  // no more than that, as every card is a picture or a film to load
   const pool = [...items];
-  for (let k = 1; pool.length < n * 5; k++)
+  for (let k = 1; pool.length < n * 4; k++)
     pool.push(...items.slice(k % items.length), ...items.slice(0, k % items.length));
   pool.forEach((m, i) => out[i % n].push(m));
   return out;
@@ -246,10 +247,13 @@ function Card({
   m,
   className,
   sizes,
+  near,
 }: {
   m: Media;
   className: string;
   sizes: string;
+  /** the section is a screen or so away: load every photo now */
+  near: boolean;
 }) {
   return (
     <figure
@@ -263,6 +267,9 @@ function Card({
           alt={m.title}
           fill
           sizes={sizes}
+          // the cards drift, so photos load together once the section is
+          // near (one by one as each drifts in, they would show up blank)
+          loading={near ? "eager" : "lazy"}
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         />
       )}
@@ -282,6 +289,22 @@ function Card({
 
 export function CampusEvents({ campus }: { campus: Campus }) {
   const root = useRef<HTMLElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setNear(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "900px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   const items = EVENTS[campus.slug] ?? ADYPU;
   const cols = lanes(items, 3);
   const rows = lanes(items, 2);
@@ -392,6 +415,7 @@ export function CampusEvents({ campus }: { campus: Campus }) {
                     <div key={`${copy}-${j}`} className="pb-4" aria-hidden={copy === 1 || undefined}>
                       <Card
                         m={m}
+                        near={near}
                         sizes="(min-width: 1024px) 20vw, 1px"
                         className={m.tall ? "aspect-[4/5]" : "aspect-[16/10]"}
                       />
@@ -417,6 +441,7 @@ export function CampusEvents({ campus }: { campus: Campus }) {
                   <div key={`${copy}-${j}`} className="pr-3" aria-hidden={copy === 1 || undefined}>
                     <Card
                       m={m}
+                      near={near}
                       sizes="(max-width: 1023px) 300px, 1px"
                       className={`h-[clamp(150px,42vw,220px)] ${m.tall ? "aspect-[4/5]" : "aspect-[16/10]"}`}
                     />
