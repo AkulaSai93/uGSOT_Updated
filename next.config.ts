@@ -3,19 +3,12 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   images: {
-    // 75 is Next's default; 90 for the few hero images that need to stay crisp
-    qualities: [75, 90],
-    // WebP only: AVIF is a fifth smaller but far slower to encode, and the
-    // first visit to a page with many pictures (the mentors' wall, the
-    // events gallery) queued enough AVIF encodes to time out, showing as
-    // broken images
-    formats: ["image/webp"],
-    // a converted picture is kept a week before it is checked again
-    minimumCacheTTL: 60 * 60 * 24 * 7,
-  },
-  experimental: {
-    // a conversion waiting behind others gets 20s, not 7s, before it fails
-    imgOptTimeoutInSeconds: 20,
+    // Serve the files in /public as they are. The Vercel account's free
+    // image-optimisation quota ran out and every resized image came back
+    // 402 (OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED), so nothing showed.
+    // The source files are pre-sized instead (at most 2000px, portraits
+    // compressed), so they're light enough to send directly.
+    unoptimized: true,
   },
   partialPrefetching: true,
   turbopack: {
