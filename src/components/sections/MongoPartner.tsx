@@ -10,7 +10,8 @@ import { Reveal } from "@/components/motion/Reveal";
  * short line; then the two partners' logos, a × between, above a glowing red handshake rising from a
  * floor of light (public/images/partners/handshake-red.jpg: made with Figma
  * AI, cropped to the hands and recoloured from green to the site's red).
- * On phones the tiles sit closer and the handshake stays at the foot.
+ * On phones the handshake is drawn smaller and the text and logos sit
+ * above it, on plain black, not over the hands.
  *
  * The copy only says what the school has stated: that it has partnered with
  * MongoDB. The MongoDB logo is the official one (Wikimedia Commons,
@@ -37,8 +38,8 @@ export function MongoPartner() {
           alt=""
           width={1536}
           height={415}
-          sizes="(min-width: 640px) 1280px, 360vw"
-          className="h-auto w-full max-w-[1280px] max-sm:w-[360%] max-sm:max-w-none"
+          sizes="(min-width: 640px) 1280px, 205vw"
+          className="h-auto w-full max-w-[1280px] max-sm:w-[205%] max-sm:max-w-none"
         />
       </div>
       <div
@@ -47,10 +48,14 @@ export function MongoPartner() {
       />
       <div
         aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-[130px] -z-10 h-[90px] bg-[linear-gradient(180deg,#000000_0%,rgba(0,0,0,0)_100%)] sm:hidden"
+      />
+      <div
+        aria-hidden
         className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,#000000_0%,rgba(0,0,0,0)_22%,rgba(0,0,0,0)_78%,#000000_100%)]"
       />
 
-      <Reveal className="container-page flex flex-col items-center pb-[205px] pt-10 text-center sm:pb-[min(26vw,330px)] lg:pt-14">
+      <Reveal className="container-page flex flex-col items-center pb-[275px] pt-10 text-center sm:pb-[min(26vw,330px)] lg:pt-14">
         <h2
           id="mongodb-title"
           data-reveal-item

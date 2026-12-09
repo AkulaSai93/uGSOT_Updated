@@ -193,7 +193,7 @@ export function AdmissionHero() {
       {/* ------------------------------------------------------ the copy */}
       <div
         data-hero-copy
-        className="container-page relative -mt-6 flex h-full flex-col items-center justify-center gap-8 text-center lg:mt-0 lg:items-start lg:pb-12 lg:text-left"
+        className="container-page relative -mt-6 flex h-full flex-col items-start justify-center gap-8 text-left lg:mt-0 lg:pb-12"
       >
         <div>
           <h1
@@ -201,16 +201,18 @@ export function AdmissionHero() {
             data-hero-line
             className="font-display text-[clamp(2.25rem,10vw,3.75rem)] font-medium leading-[0.95] tracking-[-0.045em] text-white lg:text-[min(6vw,11.5vh)]"
           >
-            Admissions <br className="hidden lg:block" />
-            Open
+            {/* two lines at every size: "Admissions", then "Open for 2026" */}
+            Admissions
             <br />
-            <span className="font-accent text-accent">for 2026</span>
+            <span className="whitespace-nowrap">
+              Open <span className="font-accent text-accent">for 2026</span>
+            </span>
           </h1>
 
           {/* the eligibility, right under the heading */}
           <ul
             data-hero-line
-            className="mt-6 flex flex-col items-center gap-2 text-[14px] text-white/75 lg:items-start"
+            className="mt-6 flex flex-col items-start gap-2 text-[14px] text-white/75"
           >
             {ELIGIBILITY.map((t) => (
               <li key={t} className="flex items-start gap-2 text-left">
@@ -235,18 +237,18 @@ export function AdmissionHero() {
             </p>
             <div
               data-hero-line
-              className="mt-6 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center sm:justify-center lg:justify-start"
+              className="mt-6 flex w-full flex-row items-stretch gap-2.5 max-sm:[&>*]:min-w-0 max-sm:[&>*]:flex-1 sm:w-auto sm:items-center sm:gap-3"
             >
               <GlowButton
                 href="#process"
-                className="[&>span:last-child]:py-[10.5px] max-sm:w-full max-sm:[&>span:last-child]:w-full max-sm:[&>span:last-child]:justify-center max-sm:[&>span:last-child]:py-3 max-sm:[&>span:last-child]:text-[16px]"
+                className="[&>span:last-child]:py-[10.5px] max-sm:w-full max-sm:[&>span:last-child]:w-full max-sm:[&>span:last-child]:justify-center max-sm:[&>span:last-child]:gap-1.5 max-sm:[&>span:last-child]:px-2 max-sm:[&>span:last-child]:py-3 max-sm:[&>span:last-child]:text-[clamp(12px,3.5vw,14px)]"
               >
                 Apply Now
                 <ArrowRight size={16} strokeWidth={2.2} aria-hidden />
               </GlowButton>
               <a
                 href={PHONE.href}
-                className="inline-flex items-center justify-center gap-2.5 rounded-[6px] border border-white/25 bg-white/[0.08] px-6 py-[11px] text-[15px] font-semibold text-white backdrop-blur-md transition-colors hover:border-white/50 hover:bg-white/[0.14] max-sm:w-full max-sm:py-[12.5px] max-sm:text-[16px]"
+                className="inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-[6px] border border-white/25 bg-white/[0.08] px-6 py-[11px] text-[15px] font-semibold text-white backdrop-blur-md transition-colors hover:border-white/50 hover:bg-white/[0.14] max-sm:w-full max-sm:gap-1.5 max-sm:px-2 max-sm:py-[12.5px] max-sm:text-[clamp(12px,3.5vw,14px)] [&>svg]:shrink-0 max-[359px]:[&>svg]:hidden"
               >
                 <Phone size={16} strokeWidth={2} aria-hidden />
                 Call {PHONE.label}
