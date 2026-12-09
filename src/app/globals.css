@@ -168,6 +168,16 @@ html {
   }
 }
 
+/* the uGNET hero's beams of light: a slow sway from their top ends */
+@keyframes beam {
+  from {
+    transform: scaleY(0.9);
+  }
+  to {
+    transform: translateX(28px) scaleY(1.06);
+  }
+}
+
 @keyframes rise {
   from {
     opacity: 0;

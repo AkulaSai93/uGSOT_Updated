@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { UgnetHero } from "@/components/ugnet/UgnetHero";
+import { UgnetTracks } from "@/components/ugnet/UgnetTracks";
 import { UgnetWho } from "@/components/ugnet/UgnetWho";
-import { UgnetAssess } from "@/components/ugnet/UgnetAssess";
 import { UgnetPattern } from "@/components/ugnet/UgnetPattern";
 import { Admission } from "@/components/sections/Admission";
 import { Scholarships } from "@/components/sections/Scholarships";
@@ -23,8 +23,8 @@ export default function UgnetPage() {
       {/* the page sits above the footer and slides up off it, as on the home page */}
       <main className="relative z-10 min-h-svh flex-1 bg-canvas">
         <UgnetHero />
+        <UgnetTracks />
         <UgnetWho />
-        <UgnetAssess />
         <UgnetPattern />
         {/* the home page's admission process design, with uGNET's own four
             steps (sot.upgrad.com/uGNET); its id is the target of the page's

@@ -103,11 +103,7 @@ export function UgnetAssess() {
                     on ? "bg-white text-[#0b0d12]" : "text-body hover:text-ink"
                   }`}
                 >
-                  <ar.Icon
-                    size={15}
-                    aria-hidden
-                    className="text-accent"
-                  />
+                  <ar.Icon size={15} aria-hidden className="text-accent" />
                   {/* on phones the first word, so all three fit */}
                   <span className="sm:hidden">{ar.name.split(" ")[0]}</span>
                   <span className="max-sm:hidden">{ar.name}</span>
