@@ -46,8 +46,8 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  *
  * Under reduced motion the laptop sits open and still, without streaks.
  *
- * TODO(content): the screens are coded stand-ins (lms/LmsScreens.tsx) until
- * real LMS screenshots are in.
+ * The screens are real LMS screenshots (public/images/lms); the coded
+ * stand-ins in lms/LmsScreens.tsx remain available but are not in the cycle.
  */
 /** each screen: a real LMS screenshot filling the whole display, or a coded
  * stand-in (lms/LmsScreens.tsx) in the app window */
@@ -56,14 +56,45 @@ type Screen =
   | { key: ScreenKey; image?: never };
 const SCREENS: Screen[] = [
   {
+    key: "agents",
+    image: "/images/lms/agents.webp",
+    alt: "uGSOT LMS agent playground: build an AI agent from blocks, with your agents and tools listed below",
+  },
+  {
+    key: "agent-builder",
+    image: "/images/lms/agent-builder.webp",
+    alt: "uGSOT LMS agent builder: the Exam Buddy agent wired to its rules, notes, memory, voice and tools",
+  },
+  {
     key: "lecture",
     image: "/images/lms/lecture.webp",
     alt: "uGSOT LMS lecture page: a recorded DSA class on linked lists, its chapters, and the AI tutor",
   },
-  { key: "home" },
-  { key: "live" },
-  { key: "code" },
-  { key: "progress" },
+  {
+    key: "coding-lab",
+    image: "/images/lms/coding-lab.webp",
+    alt: "uGSOT LMS Coding Lab: practice problems, the daily challenge, progress and streak",
+  },
+  {
+    key: "career-city",
+    image: "/images/lms/career-city.webp",
+    alt: "uGSOT LMS Career City: a 3D city of companies with open internships and missions",
+  },
+  {
+    key: "agent-playground",
+    image: "/images/lms/agent-playground.webp",
+    alt: "uGSOT LMS agent editor: Exam Buddy's blocks beside a live chat to try it out",
+  },
+  {
+    key: "arena",
+    image: "/images/lms/arena.webp",
+    alt: "uGSOT LMS Today's Arena: daily logic games, a cohort leaderboard and streak",
+  },
+  {
+    key: "editor",
+    image: "/images/lms/editor.webp",
+    alt: "uGSOT LMS code editor: a Python spam-detector project, its tests in the terminal, and the AI tutor",
+  },
 ];
 
 /** the keyboard: rows of key widths (flex weights), like a laptop's */
@@ -76,7 +107,7 @@ const KEY_ROWS: number[][] = [
   [1, 1, 1.2, 1.4, 5.6, 1.4, 1.2, 1, 1, 1],
 ];
 const CANVAS_W = 1280;
-const CYCLE_MS = 3800;
+const CYCLE_MS = 1800;
 
 /** the streaks follow the section's --open (0 shut, 1 open) and race out
  * from the laptop: on the right from lg, the middle below it */
@@ -128,15 +159,16 @@ export function LmsShowcase() {
     return () => ro.disconnect();
   }, []);
 
-  // once open, step through the screens
+  // once open, step through the screens; keyed on the active screen, so a
+  // click on a taskbar square restarts the wait from that screen
   useEffect(() => {
     if (!open) return;
-    const t = window.setInterval(
+    const t = window.setTimeout(
       () => setActive((i) => (i + 1) % SCREENS.length),
       CYCLE_MS,
     );
-    return () => window.clearInterval(t);
-  }, [open]);
+    return () => window.clearTimeout(t);
+  }, [open, active]);
 
   useGSAP(
     () => {
@@ -313,13 +345,13 @@ export function LmsShowcase() {
                 <span className="absolute left-1/2 top-[1.9%] size-[0.55%] -translate-x-1/2 rounded-full bg-white/25" />
                 <div className="absolute inset-x-[1.95%] bottom-[4.3%] top-[4.5%] overflow-hidden rounded-[0.5cqw] bg-black opacity-[var(--screen)]">
                   {/* desktop wallpaper */}
-                  <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_120%,#5a0a0f_0%,#1a0507_45%,#0a0a0c_75%)]" />
-                  <div className="absolute -bottom-[38%] left-1/2 h-[70%] w-[120%] -translate-x-1/2 rounded-[50%] border-t border-[#ff3b43]/25 bg-[#e7000b]/[0.06]" />
+                  <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_120%,#5a0a0f_0%,#1a0507_45%,#0a0a0c_75%)]" />
+                  <div className="pointer-events-none absolute -bottom-[38%] left-1/2 h-[70%] w-[120%] -translate-x-1/2 rounded-[50%] border-t border-[#ff3b43]/25 bg-[#e7000b]/[0.06]" />
 
                   {/* the LMS, in an app window (the coded screens) */}
                   <div
                     ref={win}
-                    className={`absolute left-1/2 top-[8%] aspect-[16/10] w-[70%] -translate-x-1/2 overflow-hidden rounded-[0.6cqw] shadow-[0_1.5cqw_4cqw_rgb(0_0_0/0.6),0_0_0_1px_rgb(255_255_255/0.1)] transition-opacity duration-700 ${SCREENS[active].image ? "opacity-0" : "opacity-100"}`}
+                    className={`pointer-events-none absolute left-1/2 top-[8%] aspect-[16/10] w-[70%] -translate-x-1/2 overflow-hidden rounded-[0.6cqw] shadow-[0_1.5cqw_4cqw_rgb(0_0_0/0.6),0_0_0_1px_rgb(255_255_255/0.1)] transition-opacity duration-700 ${SCREENS[active].image ? "opacity-0" : "opacity-100"}`}
                   >
                     {SCREENS.map((s, i) => {
                       if (s.image) return null;
@@ -347,20 +379,30 @@ export function LmsShowcase() {
                         fill
                         sizes="(min-width: 1024px) 1000px, 100vw"
                         aria-hidden={i !== active}
-                        className={`object-cover object-top transition-opacity duration-700 ${i === active ? "opacity-100" : "opacity-0"}`}
+                        className={`pointer-events-none object-cover object-top transition-opacity duration-300 ${i === active ? "opacity-100" : "opacity-0"}`}
                       />
                     ) : null,
                   )}
 
                   {/* taskbar */}
-                  <div className="absolute inset-x-0 bottom-0 flex h-[6%] items-center justify-between bg-black/45 px-[1.6%] text-[1.05cqw] text-white/55">
+                  <div className="absolute inset-x-0 bottom-0 z-[2] flex h-[6%] items-center justify-between bg-black/45 px-[1.6%] text-[1.05cqw] text-white/55">
                     <span>{LMS_NAME}</span>
-                    <span className="flex gap-[0.6cqw]">
+                    {/* each square jumps to its screen; the button is wider
+                        and taller than the square, so it is easy to hit */}
+                    <span className="relative z-[1] flex rounded-full bg-black/55 px-[0.5cqw] ring-1 ring-white/15">
                       {SCREENS.map((s, i) => (
-                        <span
+                        <button
                           key={s.key}
-                          className={`size-[1.1cqw] rounded-[0.25cqw] transition-colors duration-500 ${i === active ? "bg-[#ff3b43]" : "bg-white/20"}`}
-                        />
+                          type="button"
+                          onClick={() => setActive(i)}
+                          aria-label={`Show screen ${i + 1} of ${SCREENS.length}`}
+                          aria-current={i === active || undefined}
+                          className="group/dot -my-[1.2cqw] grid min-h-[24px] min-w-[12px] cursor-pointer place-items-center px-[0.3cqw] py-[1.2cqw] max-lg:-my-[10px]"
+                        >
+                          <span
+                            className={`block h-[1.5cqw] min-h-[6px] rounded-full transition-all duration-300 ${i === active ? "w-[3.2cqw] min-w-[14px] bg-[#ff3b43] shadow-[0_0_1cqw_rgb(255_59_67/0.8)]" : "w-[1.5cqw] min-w-[6px] bg-white/60 group-hover/dot:bg-white"}`}
+                          />
+                        </button>
                       ))}
                     </span>
                     <span className="tabular-nums">20:30</span>
