@@ -7,14 +7,13 @@ import { Quote } from "lucide-react";
 /**
  * The photo side of /apply: a run of slides, each on its own background,
  * after the mix of stories Scaler's school page cycles through: the
- * campus, a student's words, the first batch's early wins, another
- * student. Every slide has a photo that fades in and slowly settles (a
+ * headline, a student's words, another student. Every slide has a photo that fades in and slowly settles (a
  * gentle zoom out) while its copy rises in; the dots below jump to any
  * slide. They turn every few seconds, and hold on the first under
  * prefers-reduced-motion.
  *
  * Copy is the site's own: the students' words are from the home page's
- * testimonials, the wins from its "Early Wins from Our First Batch". The
+ * testimonials. The
  * backgrounds are the home page's own photos of students at work and in
  * class (no campus shots).
  */
@@ -26,12 +25,6 @@ type Slide =
       quote: string;
       name: string;
       photo: string;
-    }
-  | {
-      kind: "stats";
-      bg: string;
-      title: string;
-      stats: { value: string; label: string }[];
     };
 
 const SLIDES: Slide[] = [
@@ -48,16 +41,6 @@ const SLIDES: Slide[] = [
       "I was confused between BITS, VIT, SRM, Manipal and state exams. uGNET introduced me to a more modern, AI-focused B.Tech and gave me clarity on what to choose.",
     name: "Sanskriti Singh",
     photo: "/images/students/Sanskriti.png",
-  },
-  {
-    kind: "stats",
-    bg: "/images/specializations/v11/cybersecurity.jpg",
-    title: "Early wins from our first batch.",
-    stats: [
-      { value: "2", label: "ICPC regional qualifications" },
-      { value: "1 month", label: "From first class to ICPC Prelims" },
-      { value: "2", label: "Google Student Ambassadors" },
-    ],
   },
   {
     kind: "quote",
@@ -116,71 +99,45 @@ function SlideBody({ slide }: { slide: Slide }) {
   if (slide.kind === "headline") {
     return (
       <>
-        <h2 className="max-w-[520px] font-display text-[clamp(1.75rem,3vw,2.5rem)] font-medium leading-[1.1] tracking-[-0.03em] text-white">
+        <h2 className="max-w-[520px] font-display text-[clamp(1.5rem,6.6vw,1.875rem)] font-medium leading-[1.1] tracking-[-0.03em] text-white lg:text-[clamp(1.75rem,3vw,2.5rem)]">
           {slide.title}
         </h2>
-        <p className="mt-3 max-w-[440px] text-[14.5px] leading-[1.55] text-white/75">
+        <p className="mt-2 max-w-[440px] text-[14px] leading-[1.5] text-white/75 lg:mt-3 lg:text-[14.5px] lg:leading-[1.55]">
           {slide.body}
         </p>
       </>
     );
   }
 
-  if (slide.kind === "quote") {
-    return (
-      <figure className="max-w-[540px]">
-        <Quote
-          size={28}
-          className="fill-accent text-accent"
-          strokeWidth={0}
-          aria-hidden
-        />
-        <blockquote className="mt-3 font-display text-[clamp(1.15rem,1.8vw,1.5rem)] font-medium leading-[1.35] tracking-[-0.015em] text-white">
-          {slide.quote}
-        </blockquote>
-        <figcaption className="mt-5 flex items-center gap-3">
-          <Image
-            src={slide.photo}
-            alt=""
-            width={44}
-            height={44}
-            className="size-11 rounded-full object-cover object-top ring-2 ring-white/30"
-          />
-          <span>
-            <span className="block text-[14.5px] font-semibold text-white">
-              {slide.name}
-            </span>
-            <span className="block text-[12.5px] text-white/65">
-              uGSOT student
-            </span>
-          </span>
-        </figcaption>
-      </figure>
-    );
-  }
-
   return (
-    <>
-      <h2 className="max-w-[520px] font-display text-[clamp(1.75rem,3vw,2.5rem)] font-medium leading-[1.1] tracking-[-0.03em] text-white">
-        {slide.title}
-      </h2>
-      <dl className="mt-5 grid max-w-[560px] grid-cols-3 gap-2 sm:mt-6 sm:gap-3">
-        {slide.stats.map((s) => (
-          <div
-            key={s.label}
-            className="rounded-[8px] border border-white/15 bg-white/[0.08] p-3 backdrop-blur-md sm:p-4"
-          >
-            <dt className="sr-only">{s.label}</dt>
-            <dd className="font-display text-[clamp(1.4rem,2.2vw,1.9rem)] font-medium leading-none tracking-[-0.02em] text-white">
-              {s.value}
-            </dd>
-            <dd className="mt-2 text-[11.5px] leading-[1.4] text-white/70 sm:text-[12.5px]">
-              {s.label}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </>
+    <figure className="max-w-[540px]">
+      <Quote
+        size={28}
+        className="size-5 fill-accent text-accent lg:size-7"
+        strokeWidth={0}
+        aria-hidden
+      />
+      <blockquote className="mt-2 font-display text-[15px] font-medium leading-[1.4] tracking-[-0.01em] text-white lg:mt-3 lg:text-[clamp(1.15rem,1.8vw,1.5rem)] lg:leading-[1.35] lg:tracking-[-0.015em]">
+        {slide.quote}
+      </blockquote>
+      <figcaption className="mt-3 flex items-center gap-3 lg:mt-5">
+        <Image
+          src={slide.photo}
+          alt=""
+          width={44}
+          height={44}
+          className="size-9 rounded-full object-cover object-top ring-2 ring-white/30 lg:size-11"
+        />
+        <span>
+          <span className="block text-[14.5px] font-semibold text-white">
+            {slide.name}
+          </span>
+          <span className="block text-[12.5px] text-white/65">
+            uGSOT student
+          </span>
+        </span>
+      </figcaption>
+    </figure>
   );
 }
 
@@ -209,7 +166,7 @@ export function ShowcaseSlides({
           </div>
         ))}
       </div>
-      <div className="mt-6 flex gap-1.5">
+      <div className="mt-4 flex gap-1.5 lg:mt-6">
         {SLIDES.map((_, i) => (
           <button
             key={i}
@@ -218,7 +175,9 @@ export function ShowcaseSlides({
             aria-current={i === index}
             onClick={() => go(i)}
             className={`h-1 rounded-full transition-all duration-500 ${
-              i === index ? "w-6 bg-surface" : "w-2 bg-white/40 hover:bg-surface/70"
+              i === index
+                ? "w-6 bg-surface"
+                : "w-2 bg-white/40 hover:bg-surface/70"
             }`}
           />
         ))}

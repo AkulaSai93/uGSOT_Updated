@@ -76,7 +76,7 @@ function ApplyForm() {
 
   if (step === "details") {
     return (
-      <form onSubmit={sendOtp} noValidate className="grid gap-5">
+      <form onSubmit={sendOtp} noValidate className="grid gap-4 sm:gap-5">
         <div className="grid gap-2">
           <label
             htmlFor="apply-phone"
@@ -220,14 +220,14 @@ export function ApplyView() {
           phones it is a band at the top, its photos behind it (running on
           under the card's rounded corners); on desktop the photos fill the
           whole page, the card floating over them */}
-      <section className="relative flex flex-col px-5 pb-10 pt-5 sm:px-8 lg:static lg:flex-1 lg:px-12 lg:py-10">
+      <section className="relative flex flex-1 flex-col px-5 pb-6 pt-5 sm:px-8 sm:pb-10 lg:static lg:flex-1 lg:px-12 lg:py-10">
         {/* the slides' photos, under a dark wash so the white copy reads */}
         <div
           aria-hidden
           className="absolute inset-x-0 -bottom-6 top-0 overflow-hidden lg:inset-0"
         >
           <ShowcaseBackdrop index={index} />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,13,18,0.6)_0%,rgba(11,13,18,0.55)_35%,rgba(11,13,18,0.9)_100%)] lg:bg-[linear-gradient(180deg,rgba(11,13,18,0.7)_0%,rgba(11,13,18,0.5)_40%,rgba(11,13,18,0.94)_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,13,18,0.72)_0%,rgba(11,13,18,0.78)_35%,rgba(11,13,18,0.95)_100%)] lg:bg-[linear-gradient(180deg,rgba(11,13,18,0.78)_0%,rgba(11,13,18,0.7)_40%,rgba(11,13,18,0.96)_100%)]" />
         </div>
 
         <div className="relative flex items-center justify-between gap-4">
@@ -241,19 +241,21 @@ export function ApplyView() {
           </Link>
         </div>
 
-        <div className="relative mt-10 lg:mt-auto">
+        {/* the slides, sitting on the card on phones (the band takes any
+            spare height so the card hugs the form); the logos on desktop */}
+        <div className="relative mt-auto pt-4 lg:pt-0">
           <ShowcaseSlides index={index} go={go} />
           <CompanyLogos
             compact
             markHeight={28}
             trackWidth="lg:w-[560px]"
-            className="mt-6 lg:mt-10 lg:[&_img]:!h-[30px]"
+            className="mt-10 hidden lg:block [&_img]:!h-[30px]"
           />
         </div>
       </section>
 
       {/* the card */}
-      <section className="relative z-10 flex-1 rounded-t-[14px] bg-surface px-5 pb-10 pt-8 sm:px-8 lg:flex lg:flex-none lg:w-[min(560px,44vw)] lg:shrink-0 lg:flex-col lg:justify-center lg:rounded-[10px] lg:px-14 lg:py-12">
+      <section className="relative z-10 rounded-t-[14px] bg-surface px-5 pb-6 pt-5 sm:px-8 sm:pt-8 lg:flex lg:flex-none lg:w-[min(560px,44vw)] lg:shrink-0 lg:flex-col lg:justify-center lg:rounded-[10px] lg:px-14 lg:py-12">
         <div className="mx-auto w-full max-w-[420px]">
           <h1 className="font-display text-[clamp(1.75rem,2.6vw,2.25rem)] font-medium leading-tight tracking-[-0.03em] text-ink">
             Step Into Your Future
@@ -263,7 +265,7 @@ export function ApplyView() {
             number to log back in.
           </p>
 
-          <div className="mt-8">
+          <div className="mt-5 sm:mt-8">
             <ApplyForm />
           </div>
         </div>
