@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -48,7 +49,22 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  * TODO(content): the screens are coded stand-ins (lms/LmsScreens.tsx) until
  * real LMS screenshots are in.
  */
-const SCREENS: ScreenKey[] = ["home", "live", "code", "progress"];
+/** each screen: a real LMS screenshot filling the whole display, or a coded
+ * stand-in (lms/LmsScreens.tsx) in the app window */
+type Screen =
+  | { key: string; image: string; alt: string }
+  | { key: ScreenKey; image?: never };
+const SCREENS: Screen[] = [
+  {
+    key: "lecture",
+    image: "/images/lms/lecture.webp",
+    alt: "uGSOT LMS lecture page: a recorded DSA class on linked lists, its chapters, and the AI tutor",
+  },
+  { key: "home" },
+  { key: "live" },
+  { key: "code" },
+  { key: "progress" },
+];
 
 /** the keyboard: rows of key widths (flex weights), like a laptop's */
 const KEY_ROWS: number[][] = [
@@ -300,16 +316,17 @@ export function LmsShowcase() {
                   <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_120%,#5a0a0f_0%,#1a0507_45%,#0a0a0c_75%)]" />
                   <div className="absolute -bottom-[38%] left-1/2 h-[70%] w-[120%] -translate-x-1/2 rounded-[50%] border-t border-[#ff3b43]/25 bg-[#e7000b]/[0.06]" />
 
-                  {/* the LMS, in an app window */}
+                  {/* the LMS, in an app window (the coded screens) */}
                   <div
                     ref={win}
-                    className="absolute left-1/2 top-[8%] aspect-[16/10] w-[70%] -translate-x-1/2 overflow-hidden rounded-[0.6cqw] shadow-[0_1.5cqw_4cqw_rgb(0_0_0/0.6),0_0_0_1px_rgb(255_255_255/0.1)]"
+                    className={`absolute left-1/2 top-[8%] aspect-[16/10] w-[70%] -translate-x-1/2 overflow-hidden rounded-[0.6cqw] shadow-[0_1.5cqw_4cqw_rgb(0_0_0/0.6),0_0_0_1px_rgb(255_255_255/0.1)] transition-opacity duration-700 ${SCREENS[active].image ? "opacity-0" : "opacity-100"}`}
                   >
-                    {SCREENS.map((k, i) => {
-                      const Screen = LMS_SCREENS[k];
+                    {SCREENS.map((s, i) => {
+                      if (s.image) return null;
+                      const Screen = LMS_SCREENS[s.key as ScreenKey];
                       return (
                         <div
-                          key={k}
+                          key={s.key}
                           aria-hidden={i !== active}
                           className={`absolute left-0 top-0 origin-top-left transition-opacity duration-700 ${i === active ? "opacity-100" : "opacity-0"}`}
                           style={{ transform: `scale(${scale})` }}
@@ -320,13 +337,28 @@ export function LmsShowcase() {
                     })}
                   </div>
 
+                  {/* the real screenshots, filling the whole display */}
+                  {SCREENS.map((s, i) =>
+                    s.image ? (
+                      <Image
+                        key={s.key}
+                        src={s.image}
+                        alt={s.alt}
+                        fill
+                        sizes="(min-width: 1024px) 1000px, 100vw"
+                        aria-hidden={i !== active}
+                        className={`object-cover object-top transition-opacity duration-700 ${i === active ? "opacity-100" : "opacity-0"}`}
+                      />
+                    ) : null,
+                  )}
+
                   {/* taskbar */}
                   <div className="absolute inset-x-0 bottom-0 flex h-[6%] items-center justify-between bg-black/45 px-[1.6%] text-[1.05cqw] text-white/55">
                     <span>{LMS_NAME}</span>
                     <span className="flex gap-[0.6cqw]">
-                      {SCREENS.map((k, i) => (
+                      {SCREENS.map((s, i) => (
                         <span
-                          key={k}
+                          key={s.key}
                           className={`size-[1.1cqw] rounded-[0.25cqw] transition-colors duration-500 ${i === active ? "bg-[#ff3b43]" : "bg-white/20"}`}
                         />
                       ))}
