@@ -92,6 +92,10 @@ const FACULTY: Person[] = [
     img: "shivam-pandey",
   },
   { name: "Yash Gautam", role: "SDE + Instructor", img: "yash-gautam" },
+  { name: "Arpit Jain", role: "SDE + Instructor", img: "arpit-jain" },
+  { name: "Karishma Mandal", role: "SDE + SME", img: "karishma-mandal" },
+  { name: "Souvik Roy", role: "SDE + SME", img: "souvik-roy" },
+  { name: "Mohd Shaikh", role: "SDE + Instructor", img: "mohd-shaikh" },
 ];
 
 const ROWS = [FACULTY.slice(0, 11), FACULTY.slice(11)];
@@ -162,6 +166,12 @@ const LOGOS = {
     w: 128,
     h: 128,
   },
+  tcs: {
+    src: "/images/mentors/logos/tcs.webp",
+    alt: "Tata Consultancy Services",
+    w: 743,
+    h: 177,
+  },
 } as const;
 type LogoKey = keyof typeof LOGOS;
 const COMPANIES: Record<string, LogoKey[]> = {
@@ -178,6 +188,7 @@ const COMPANIES: Record<string, LogoKey[]> = {
   "gladden-rumao": ["upgradsot", "barclays"],
   "mithun-s": ["upgradsot", "cisco", "ineuron"],
   "akash-tiwari": ["upgradsot", "krmangalam"],
+  "arpit-jain": ["upgradsot", "tcs"],
 };
 
 /* card size, gap and speed measured from the sheryians.com "Placements" wall
@@ -218,8 +229,6 @@ function CardGlow() {
       aria-hidden
       className="absolute inset-0 [mask-image:radial-gradient(ellipse_65%_85%_at_50%_70%,#000_45%,transparent_100%)]"
     >
-      {/* a soft grey bloom behind the columns */}
-      <span className="absolute inset-0 bg-[radial-gradient(ellipse_70%_45%_at_50%_72%,rgba(150,150,158,0.22)_0%,rgba(90,90,96,0.08)_55%,rgba(90,90,96,0)_85%)]" />
       <span className="absolute inset-0 flex items-end">
         {COLUMNS.map((c, i) => (
           <span
@@ -271,7 +280,7 @@ function MentorCard({
 
       {/* the cut-out portrait */}
       <Image
-        src={`/images/faculty/${p.img}.png`}
+        src={`/images/faculty/${p.img}.webp`}
         alt={hidden ? "" : `${p.name}, ${p.role}`}
         width={500}
         height={500}
