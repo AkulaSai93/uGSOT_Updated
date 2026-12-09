@@ -1,8 +1,8 @@
 # upGrad School of Technology website
 
 The marketing site for upGrad School of Technology (uGSOT): the home page,
-admissions, uGNET, the partner campuses, the ResumeCraft playground, blogs,
-FAQs, contact and the legal pages.
+admissions, the application and applicant dashboard, uGNET, the partner
+campuses, blogs, FAQs, contact and the legal pages.
 
 ## Stack
 
@@ -10,6 +10,8 @@ FAQs, contact and the legal pages.
 - **Tailwind CSS v4**, with the design tokens in `src/app/globals.css`
 - **GSAP** (`gsap`, `@gsap/react`, ScrollTrigger) for motion, **Lenis** for
   smooth scrolling
+- **three.js** for the WebGL particle scenes (the home hero's bubbles and
+  the footer's name)
 - **lucide-react** for icons
 - Plus Jakarta Sans, medium weight, throughout
 
@@ -38,12 +40,13 @@ src/
   app/                    routes (one folder per page)
     page.tsx              home
     admission/            admissions
+    apply/                the application form
+    dashboard/            the applicant's dashboard and its steps
     ugnet/                the uGNET entrance test
     university/[slug]/    the partner campuses
-    playground/resumecraft/
     blogs/, blogs/[slug]/
     faqs/, contact/
-    privacy-policy/, terms-and-conditions/
+    privacy-policy/, terms-and-conditions/ (and its admission-policy/)
     globals.css           tokens, base styles and shared keyframes
     layout.tsx            fonts, metadata, smooth scroll
   components/
@@ -52,13 +55,13 @@ src/
                           shared data (contact.ts, socials.ts, channel.ts)
     motion/               reusable motion: Reveal, MaskWord, CountUp,
                           Magnetic, SmoothScroll
+    scene/                the three.js particle scenes (SceneStage,
+                          FooterWordmark) and their shaders
     sections/             the home page's sections, in page order in
                           app/page.tsx (some are reused on other pages)
-    admission/, ugnet/, campus/, playground/, blogs/, faqs/, contact/,
-    legal/                each page's own sections and data
+    admission/, apply/, dashboard/, ugnet/, campus/, blogs/, faqs/,
+    contact/, legal/      each page's own sections and data
 public/images/            images, one folder per section
-scripts/                  one-off generators for the campus and faculty
-                          poster images (Python + headless Chrome)
 ```
 
 ## Conventions

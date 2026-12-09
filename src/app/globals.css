@@ -272,11 +272,6 @@ html {
   .animate-rise {
     animation: none;
   }
-  .reveal-item {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
   .cta-glow {
     animation: none;
   }

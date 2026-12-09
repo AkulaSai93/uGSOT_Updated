@@ -6,11 +6,6 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { LightStreaks } from "@/components/site/LightStreaks";
-import {
-  LMS_NAME,
-  LMS_SCREENS,
-  type ScreenKey,
-} from "@/components/sections/lms/LmsScreens";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -46,15 +41,12 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  *
  * Under reduced motion the laptop sits open and still, without streaks.
  *
- * The screens are real LMS screenshots (public/images/lms); the coded
- * stand-ins in lms/LmsScreens.tsx remain available but are not in the cycle.
+ * The screens are real LMS screenshots (public/images/lms).
  */
-/** each screen: a real LMS screenshot filling the whole display, or a coded
- * stand-in (lms/LmsScreens.tsx) in the app window */
-type Screen =
-  | { key: string; image: string; alt: string }
-  | { key: ScreenKey; image?: never };
-const SCREENS: Screen[] = [
+const LMS_NAME = "uGSOT LMS";
+
+/** each screen: a real LMS screenshot filling the whole display */
+const SCREENS: { key: string; image: string; alt: string }[] = [
   {
     key: "agents",
     image: "/images/lms/agents.webp",
@@ -106,7 +98,6 @@ const KEY_ROWS: number[][] = [
   [2.4, ...Array(10).fill(1), 2.4],
   [1, 1, 1.2, 1.4, 5.6, 1.4, 1.2, 1, 1, 1],
 ];
-const CANVAS_W = 1280;
 const CYCLE_MS = 1800;
 
 /** the streaks follow the section's --open (0 shut, 1 open) and race out
@@ -129,10 +120,8 @@ function Streaks() {
 
 export function LmsShowcase() {
   const root = useRef<HTMLElement>(null);
-  const win = useRef<HTMLDivElement>(null);
   const words = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  const [scale, setScale] = useState(0.4);
   const [open, setOpen] = useState(false);
 
   // below lg the words and the laptop are centred on the stage as one
@@ -143,17 +132,6 @@ export function LmsShowcase() {
     if (!el || !section) return;
     const ro = new ResizeObserver(([e]) =>
       section.style.setProperty("--wh", `${e.contentRect.height}px`),
-    );
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
-  // fit the 1280 x 800 LMS canvas to the app window on the laptop's screen
-  useEffect(() => {
-    const el = win.current;
-    if (!el) return;
-    const ro = new ResizeObserver(([e]) =>
-      setScale(e.contentRect.width / CANVAS_W),
     );
     ro.observe(el);
     return () => ro.disconnect();
@@ -348,41 +326,18 @@ export function LmsShowcase() {
                   <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_120%,#5a0a0f_0%,#1a0507_45%,#0a0a0c_75%)]" />
                   <div className="pointer-events-none absolute -bottom-[38%] left-1/2 h-[70%] w-[120%] -translate-x-1/2 rounded-[50%] border-t border-[#ff3b43]/25 bg-[#e7000b]/[0.06]" />
 
-                  {/* the LMS, in an app window (the coded screens) */}
-                  <div
-                    ref={win}
-                    className={`pointer-events-none absolute left-1/2 top-[8%] aspect-[16/10] w-[70%] -translate-x-1/2 overflow-hidden rounded-[0.6cqw] shadow-[0_1.5cqw_4cqw_rgb(0_0_0/0.6),0_0_0_1px_rgb(255_255_255/0.1)] transition-opacity duration-700 ${SCREENS[active].image ? "opacity-0" : "opacity-100"}`}
-                  >
-                    {SCREENS.map((s, i) => {
-                      if (s.image) return null;
-                      const Screen = LMS_SCREENS[s.key as ScreenKey];
-                      return (
-                        <div
-                          key={s.key}
-                          aria-hidden={i !== active}
-                          className={`absolute left-0 top-0 origin-top-left transition-opacity duration-700 ${i === active ? "opacity-100" : "opacity-0"}`}
-                          style={{ transform: `scale(${scale})` }}
-                        >
-                          <Screen />
-                        </div>
-                      );
-                    })}
-                  </div>
-
                   {/* the real screenshots, filling the whole display */}
-                  {SCREENS.map((s, i) =>
-                    s.image ? (
-                      <Image
-                        key={s.key}
-                        src={s.image}
-                        alt={s.alt}
-                        fill
-                        sizes="(min-width: 1024px) 1000px, 100vw"
-                        aria-hidden={i !== active}
-                        className={`pointer-events-none object-cover object-top transition-opacity duration-300 ${i === active ? "opacity-100" : "opacity-0"}`}
-                      />
-                    ) : null,
-                  )}
+                  {SCREENS.map((s, i) => (
+                    <Image
+                      key={s.key}
+                      src={s.image}
+                      alt={s.alt}
+                      fill
+                      sizes="(min-width: 1024px) 1000px, 100vw"
+                      aria-hidden={i !== active}
+                      className={`pointer-events-none object-cover object-top transition-opacity duration-300 ${i === active ? "opacity-100" : "opacity-0"}`}
+                    />
+                  ))}
 
                   {/* taskbar */}
                   <div className="absolute inset-x-0 bottom-0 z-[2] flex h-[6%] items-center justify-between bg-black/45 px-[1.6%] text-[1.05cqw] text-white/55">
