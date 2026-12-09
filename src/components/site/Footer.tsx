@@ -1,17 +1,24 @@
 "use client";
 
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import { useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowUpRight, Mail, MessageCircle, Phone } from "lucide-react";
 import { SOCIAL } from "./socials";
-import { FooterSpecimen } from "./FooterSpecimen";
 import { EMAIL, PHONE, SOT_URL, WHATSAPP } from "@/components/site/contact";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
+/* WebGL, client only, loaded after first paint */
+const FooterWordmark = dynamic(
+  () => import("@/components/scene/FooterWordmark"),
+  {
+    ssr: false,
+  },
+);
 
 /**
  * Footer
@@ -26,14 +33,15 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  * (with the hero CTA's sweeping glow) and the ways to reach us — then the
  * foot (logo, quick links, profiles, the disclaimer and the fine print), and
  * at the very bottom the school's name, "upGradSOT", across the full width in
- * a type specimen (FooterSpecimen): guides, dashed outlines filling in,
- * and a selection box stepping across the letters, redrawing each in red.
+ * the hero bubble's dots (FooterWordmark), cycling through the hero ring's
+ * colours, a light of the same colour rising under it and its lower half
+ * smeared into soft horizontal streaks.
  *
  * It follows the FAQs in the page's normal flow (no reveal from beneath),
  * one screen tall on desktop.
  *
  * Motion (GSAP, scrubbed by the scroll): as the footer is uncovered the
- * words rise in; the name is drawn the first time it shows.
+ * words rise in; the name gathers out of rising dots the first time it shows.
  */
 const CONTACT = "/contact";
 
@@ -103,7 +111,7 @@ export function Footer() {
       id="site-footer"
       className="theme-dark relative overflow-hidden bg-[#000000] text-ink lg:flex lg:h-[100svh] lg:min-h-[680px] lg:flex-col"
     >
-      <div className="container-page relative flex flex-1 flex-col pt-10 lg:pt-28">
+      <div className="container-page relative flex flex-1 flex-col pt-28">
         {/* the closing call, on the left, with how to reach us under it */}
         <div className="flex flex-1 flex-col justify-center">
           <div>
@@ -112,7 +120,7 @@ export function Footer() {
                 data-rise
                 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-medium leading-[1.1] tracking-[-0.04em] text-white"
               >
-                Let&rsquo;s <span className="font-accent text-accent">Connect</span>
+                Let&rsquo;s <span className="text-accent">Connect</span>
               </h2>
               <p
                 data-rise
@@ -245,14 +253,30 @@ export function Footer() {
         </div>
       </div>
 
-      {/* the name, drawn like a type specimen (FooterSpecimen) */}
+      {/* the name, in the bubble's dots: a light of its colour rising under
+          it, and its lower half smeared into soft horizontal streaks */}
       <div
         aria-hidden
-        className="relative mt-6 h-[clamp(6rem,19vw,14rem)] shrink-0 pb-4 lg:h-[min(19vw,30svh)] lg:pb-6"
+        data-wm-band
+        className="relative mt-6 h-[clamp(6rem,19vw,14rem)] shrink-0 [--wm-glow:127_135_242] lg:h-[min(19vw,30svh)]"
       >
+        {/* a horizontal-only blur for the smeared half of the name */}
+        <svg width="0" height="0" className="absolute">
+          <filter id="wm-smear" x="-10%" y="-10%" width="120%" height="120%">
+            <feGaussianBlur stdDeviation="22 1.2" />
+          </filter>
+        </svg>
+        {/* the light rising under the name, in its colour */}
+        <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[150%] bg-[radial-gradient(75%_70%_at_50%_100%,rgb(var(--wm-glow)/0.85),rgb(var(--wm-glow)/0.25)_45%,transparent_78%)]" />
+        <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[40%] bg-[linear-gradient(to_top,rgb(var(--wm-glow)/0.55),transparent)]" />
+        {/* the name spans the page's content width, as every section does */}
         <div className="container-page relative h-full">
-          <FooterSpecimen />
+          <div className="relative h-full">
+            <FooterWordmark />
+          </div>
         </div>
+        {/* fine horizontal scan lines over the smear */}
+        <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-[repeating-linear-gradient(0deg,rgba(255,255,255,0.07)_0_1px,transparent_1px_4px)] [mask-image:linear-gradient(to_top,#000_30%,transparent)]" />
       </div>
     </footer>
   );

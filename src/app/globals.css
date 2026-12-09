@@ -406,3 +406,15 @@ html:not(.js) .route-veil {
   }
 }
 
+
+/* The home hero's grid: a few of its cells glow softly on and off */
+@keyframes hero-cell {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+.hero-cell {
+  animation: hero-cell 4.5s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-cell { animation: none; }
+}

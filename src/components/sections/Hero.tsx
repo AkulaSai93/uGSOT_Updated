@@ -11,8 +11,8 @@ import { Magnetic } from "@/components/motion/Magnetic";
 import { CompanyLogos } from "@/components/site/CompanyLogos";
 import { GlowButton } from "@/components/site/GlowButton";
 import { HeroFacts } from "@/components/site/HeroFacts";
-import { LightStreaks } from "@/components/site/LightStreaks";
-import { HeroRays } from "@/components/sections/HeroRays";
+import { SceneLayer } from "@/components/scene/SceneLayer";
+import { sceneState } from "@/lib/sceneState";
 
 gsap.registerPlugin(useGSAP);
 
@@ -20,19 +20,37 @@ gsap.registerPlugin(useGSAP);
  *  so the line never outgrows the phone layout) */
 const HERO_WORDS = ["tomorrow.", "builders.", "AI.", "makers."];
 
+/** how far the particle scene opens from its ring toward its sphere: about
+ *  halfway, where it reads as a big, loose, swirling cloud of bubbles */
+const CLOUD = 0.505;
+/** desktop: the cloud nudged right, as a share of the screen's width */
+const SHIFT = 0.12;
+
+/** a few grid cells lit up, as (column, row) on the 72px grid */
+const LIT = [
+  [9, 2],
+  [10, 2],
+  [12, 3],
+  [14, 1],
+  [11, 5],
+  [15, 4],
+  [8, 6],
+  [13, 7],
+];
+
 /**
- * Hero — light rays on a plain black ground and the copy over it, one
+ * Hero — a cloud of bubbles on a gridded black ground and the copy over it, one
  * screen tall. The campus film follows in its own section (CampusFilm).
  *
  * The screen: "The school of tech. / The school of tomorrow.",
  * the description, uGNET and the facts, the two calls and the company logos.
- * Behind it: near-black, with soft light rays falling from just above the
- * top-left corner and melting into the dark lower down (HeroRays), and
- * white light streaks racing out from the same point (LightStreaks).
+ * Behind it: near-black, a faint square grid with a few cells glowing, and
+ * the particle scene (SceneStage) held as a swirling cloud of bubbles on
+ * the right ([data-orbit-anchor]; above the copy on phones).
  * Desktop layout:
- * the headline and the description bottom-left, uGNET, the facts and the
- * calls bottom-right, the company logos under the description; on
- * phones one centred column with the logos under the copy.
+ * one column on the left: the headline, the description, uGNET and the
+ * facts, the calls, and the company logos last; phones the same, with
+ * the logos under the copy.
  *
  * Reduced motion: everything shown at once, no intro.
  */
@@ -43,6 +61,11 @@ export function Hero() {
     () => {
       const q = gsap.utils.selector(root);
       const mm = gsap.matchMedia();
+
+      // the bubbles open from their ring into the swirling cloud as the page
+      // opens (on desktop, nudged right, clear of the copy)
+      sceneState.morph = CLOUD;
+      sceneState.shift = window.innerWidth >= 1024 ? SHIFT : 0;
 
       mm.add("(prefers-reduced-motion: reduce)", () => {
         gsap.set(q("[data-reveal]"), { autoAlpha: 1 });
@@ -71,7 +94,11 @@ export function Hero() {
           );
       });
 
-      return () => mm.revert();
+      return () => {
+        mm.revert();
+        sceneState.morph = 0;
+        sceneState.shift = 0;
+      };
     },
     { scope: root },
   );
@@ -85,43 +112,48 @@ export function Hero() {
       className="relative bg-transparent text-white"
     >
       <div className="relative isolate h-[calc(100svh-var(--top-h))] min-h-[640px] overflow-clip">
-        {/* the ground: the page's pure black, with soft light rays falling from just
-            above the top-left corner, drifting and gently pulsing, and
-            melting into the dark toward the foot */}
-        <div
-          aria-hidden
-          className="hero-bg-wrap absolute inset-0 -z-10 bg-black"
-        >
-          <HeroRays />
+        {/* the bubbles: the particle scene (SceneStage), behind everything,
+            held as a swirling cloud on the right on desktop, above the copy
+            on phones */}
+        <div className="absolute inset-0 -z-10 bg-black">
+          <SceneLayer />
         </div>
 
-        {/* white light streaks racing out from the same point as the light,
-            over the whole stage down to its foot; full strength at the top,
-            dimmed where the copy sits so the words stay clear */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(180deg,#000_0%,#000_22%,rgba(0,0,0,0.3)_45%,rgba(0,0,0,0.18)_100%)] lg:[mask-image:linear-gradient(180deg,#000_0%,#000_30%,rgba(0,0,0,0.3)_55%,rgba(0,0,0,0.18)_100%)]"
-        >
-          <LightStreaks
-            strength={0.55}
-            weight={1.15}
-            origin={(w, h) => [w * 0.01, -h * 0.45]}
-            fan={[0.9, 0.68]}
-            reach={1.5}
-            // desktop a touch quicker; phones keep their pace (0.65 x 1.7)
-            speed={0.95}
-            phoneBoost={1.16}
-          />
+        <div aria-hidden className="hero-bg-wrap absolute inset-0 -z-10">
+          {/* the foot fades the cloud out into the page's black below */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[22%] bg-[linear-gradient(180deg,rgba(0,0,0,0)_0%,rgba(0,0,0,0.85)_70%,#000_100%)]" />
+
+          {/* the grid, a few cells softly glowing on and off */}
+          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.045)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.045)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_75%_70%_at_60%_50%,#000_30%,transparent_85%)]">
+            {LIT.map(([c, r], i) => (
+              <span
+                key={i}
+                className="hero-cell absolute size-[72px] bg-[#87eaf5]/[0.06]"
+                style={{
+                  left: c * 72,
+                  top: r * 72,
+                  animationDelay: `${i * 0.7}s`,
+                }}
+              />
+            ))}
+          </div>
         </div>
 
+        {/* the bubbles centre on this box: right on desktop, the top of the
+            stage on phones */}
+        <div
+          aria-hidden
+          data-orbit-anchor
+          className="pointer-events-none absolute -right-[3%] top-[14%] h-[64%] w-[46%] max-lg:inset-x-0 max-lg:top-0 max-lg:h-[24%] max-lg:w-full"
+        />
 
         {/* ---------------------------------------- the copy
-            desktop: the headline, the description and the logos
-            bottom-left, the details and the calls bottom-right; phones: one
-            centred column */}
-        <div className="container-page relative z-10 flex h-full flex-col justify-end pb-[clamp(20px,4svh,36px)] pt-[clamp(64px,10svh,96px)] lg:justify-end lg:pb-[clamp(40px,7vh,72px)] lg:pt-[88px]">
-          <div className="lg:flex lg:items-end lg:justify-between lg:gap-12">
-            <div className="lg:min-w-0">
+            desktop: one column on the left, bottom-aligned: the
+            headline, the description, uGNET and the facts, the calls and
+            the logos; phones: the same order, the logos last */}
+        <div className="container-page relative z-10 flex h-full flex-col justify-end pb-[clamp(32px,6svh,64px)] pt-[clamp(64px,10svh,96px)] lg:justify-end lg:pb-[clamp(40px,7vh,72px)] lg:pt-[88px]">
+          <div className="lg:flex lg:flex-col lg:items-start">
+            <div className="lg:contents">
               {/* the words are the heading's real text, one mask each */}
               <h1 className="font-display text-[min(calc((100vw-40px)/9.98),8.5vh)] font-medium leading-[1] tracking-[-0.05em] sm:tracking-[-0.04em] sm:text-[min(8.3vw,7.9vh)] lg:text-[min(5.2vw,8.4vh)] lg:leading-[0.98]">
                 <span className="hero-line-1 block">
@@ -155,7 +187,7 @@ export function Hero() {
               {/* desktop: the logos, under the description */}
               <div
                 data-reveal="fade"
-                className="hero-logos mt-[clamp(1.5rem,4vh,2.5rem)] hidden w-[min(620px,46vw)] lg:block"
+                className="hero-logos mt-[clamp(1.5rem,4vh,2.5rem)] hidden w-[min(620px,46vw)] lg:order-last lg:block"
               >
                 <CompanyLogos
                   tone="dark"
@@ -168,10 +200,10 @@ export function Hero() {
               </div>
             </div>
 
-            <div className="hero-bottom mt-[clamp(1.25rem,3vh,1.75rem)] w-full max-w-[640px] lg:mt-0 lg:max-w-[min(400px,31vw)] lg:shrink-0 lg:pb-[0.15em]">
+            <div className="hero-bottom mt-[clamp(1.25rem,3vh,1.75rem)] w-full max-w-[640px] lg:mt-[clamp(1.25rem,3vh,2rem)]">
               <p
                 data-reveal="fade"
-                className="text-[14px] font-medium text-white lg:text-[15px]"
+                className="text-[14px] font-medium text-white max-lg:hidden lg:text-[15px]"
               >
                 Admission starts with uGNET
               </p>
@@ -179,7 +211,7 @@ export function Hero() {
               <div data-reveal="fade">
                 <HeroFacts
                   tone="dark"
-                  className="mt-[clamp(0.75rem,1.8vh,1rem)]"
+                  className="lg:mt-[clamp(0.75rem,1.8vh,1rem)]"
                 />
               </div>
 
@@ -224,7 +256,7 @@ export function Hero() {
                   trackWidth="w-full"
                   repeat={2}
                   // smaller marks, closer together: more of them in view
-                  className="[&_.marquee-track>ul]:gap-x-6 [&_.marquee-track>ul]:pr-6 [&>p]:text-white/65 [&>p]:max-w-none [&>p]:whitespace-nowrap [&>p]:text-[clamp(10.5px,3.2vw,13px)] [&>div:nth-of-type(2)]:hidden [&_.marquee-track]:[animation-play-state:running]!"
+                  className="[&_.marquee-track>ul]:gap-x-6 [&_.marquee-track>ul]:pr-6 [&>p]:text-white/65 [&>p]:max-w-none [&>p]:whitespace-nowrap [&>p]:text-[clamp(10.5px,3.2vw,13px)] [&_.marquee-track]:[animation-play-state:running]!"
                 />
               </div>
             </div>
