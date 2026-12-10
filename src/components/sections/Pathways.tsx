@@ -177,7 +177,7 @@ export function Pathways() {
       id="pathways"
       className="theme-dark relative z-10 bg-[#000000] text-white"
     >
-      <div className="container-page py-16 lg:py-28">
+      <div className="container-page pb-16 pt-12 lg:pb-28 lg:pt-20">
         {/* ---------- heading */}
         <div data-pw-head className="text-center">
           <h2 className="text-[clamp(2rem,3.6vw,3rem)] font-medium leading-[1.1] tracking-[-0.03em]">

@@ -15,6 +15,7 @@ import { Campuses } from "@/components/sections/Campuses";
 import { StatesMap } from "@/components/sections/StatesMap";
 import { Admission } from "@/components/sections/Admission";
 import { Leaders } from "@/components/sections/Leaders";
+import { Team } from "@/components/sections/Team";
 import { Scholarships } from "@/components/sections/Scholarships";
 import { Spotlight } from "@/components/sections/Spotlight";
 import { News } from "@/components/sections/News";
@@ -36,6 +37,7 @@ export default function Home() {
           <MongoPartner />
           <Specializations />
           <Mentors />
+          <Team />
           <Pathways />
           <Curriculum />
           <LmsShowcase />
