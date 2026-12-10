@@ -23,7 +23,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  *
  Short and wide, in three bands:
  *
- *   header   eyebrow, heading and four stats, centred
+ *   header   eyebrow, heading and three stats, centred
  *   stage    the selected state read out large (left), a dot-matrix India
  *            (centre) and the top six states (right). Every state sends a
  *            fine arc to its nearer campus; the selected one turns red, the
@@ -327,11 +327,6 @@ export function StatesMap() {
     { value: `${STATES.length}`, label: "states & UTs" },
     { value: `${total}`, label: "students admitted" },
     { value: `${CAMPUSES.length}`, label: "campuses" },
-    {
-      // of the students whose home state is known
-      value: `${Math.round((1 - top.students / mapped) * 100)}%`,
-      label: `from outside ${top.name}`,
-    },
   ];
 
   const heading = (text: string, accent = false) =>
@@ -359,13 +354,13 @@ export function StatesMap() {
         <div className="mx-auto flex max-w-[980px] flex-col items-center text-center">
           <p
             data-fade
-            className="text-[12px] font-medium uppercase tracking-[0.18em] text-accent"
+            className="text-[10px] font-medium uppercase tracking-[0.16em] sm:text-[12px] sm:tracking-[0.18em] text-accent"
           >
             Admissions across India
           </p>
           <h2
             id="states-title"
-            className="mt-4 font-display text-[clamp(1.375rem,6.2vw,1.75rem)] font-medium leading-[1.15] tracking-[-0.03em] text-ink sm:text-[clamp(1.75rem,3vw,2.5rem)] sm:leading-[1.12]"
+            className="mt-2 font-display text-[clamp(1.375rem,6.2vw,1.75rem)] font-medium leading-[1.15] tracking-[-0.03em] text-ink sm:text-[clamp(1.75rem,3vw,2.5rem)] sm:mt-4 sm:leading-[1.12]"
           >
             {/* two lines at every size: each line kept whole */}
             <span className="whitespace-nowrap">
@@ -377,21 +372,21 @@ export function StatesMap() {
             </span>
           </h2>
 
-          {/* phones: a 2x2 grid of cards; from sm, one row split by rules */}
-          <dl className="mt-8 grid w-full max-w-[860px] grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-0 lg:mt-10">
+          {/* one row of three split by rules, smaller on phones */}
+          <dl className="mt-8 grid w-full max-w-[640px] grid-cols-3 lg:mt-10">
             {stats.map((st, i) => (
               <div
                 key={st.label}
                 data-fade
-                className={`max-sm:rounded-[3px] max-sm:border max-sm:border-line max-sm:bg-surface max-sm:p-5 max-sm:text-left sm:px-4 ${i ? "sm:border-l sm:border-line" : ""}`}
+                className={`px-2 sm:px-4 ${i ? "border-l border-line" : ""}`}
               >
                 <dt className="sr-only">{st.label}</dt>
                 <dd>
                   <CountUp
                     value={st.value}
-                    className="block font-display text-[clamp(1.75rem,2.6vw,2.375rem)] font-medium leading-none tracking-[-0.03em] text-ink"
+                    className="block font-display text-[clamp(1.5rem,2.6vw,2.375rem)] font-medium leading-none tracking-[-0.03em] text-ink"
                   />
-                  <span className="mt-2 block text-[13px] leading-snug text-body sm:whitespace-nowrap sm:text-[12px]">
+                  <span className="mt-1.5 block text-[11px] leading-snug text-body sm:mt-2 sm:whitespace-nowrap sm:text-[12px]">
                     {st.label}
                   </span>
                 </dd>

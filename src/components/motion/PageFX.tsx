@@ -55,6 +55,13 @@ export function PageFX() {
             ),
         );
         heads.forEach((h) => {
+          // React renders `Word{" "}<span>` as "Word", <!-- -->, " ": SplitText
+          // drops a lone space beside the comment and the words run together
+          // ("StudentAchievements"). Merge the text first.
+          [...h.childNodes]
+            .filter((n) => n.nodeType === Node.COMMENT_NODE)
+            .forEach((n) => n.remove());
+          h.normalize();
           SplitText.create(h, {
             type: "lines,words",
             mask: "lines",

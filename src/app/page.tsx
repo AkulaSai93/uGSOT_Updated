@@ -16,6 +16,7 @@ import { StatesMap } from "@/components/sections/StatesMap";
 import { Admission } from "@/components/sections/Admission";
 import { Leaders } from "@/components/sections/Leaders";
 import { Team } from "@/components/sections/Team";
+import { Achievements } from "@/components/sections/Achievements";
 import { Scholarships } from "@/components/sections/Scholarships";
 import { Spotlight } from "@/components/sections/Spotlight";
 import { News } from "@/components/sections/News";
@@ -38,6 +39,7 @@ export default function Home() {
           <Specializations />
           <Mentors />
           <Team />
+          <Achievements />
           <Pathways />
           <Curriculum />
           <LmsShowcase />
