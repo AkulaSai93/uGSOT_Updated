@@ -37,25 +37,11 @@ type Stat = {
 // logo `height` is in cqw: a share of the card's width, as on the reference
 const STATS: Stat[] = [
   {
-    value: "10 M+",
-    title: "Learners",
-    sub: "across upGrad’s learning ecosystem",
-    photo: "learners",
-    logo: { src: "logo-upgrad", alt: "upGrad", w: 242, h: 286, height: 25 },
-  },
-  {
     value: "300+",
     title: "Global Universities",
     sub: "across 70+ countries",
     photo: "universities",
     logo: { src: "logo-abroad", alt: "upGrad Abroad", w: 569, h: 155, height: 15 },
-  },
-  {
-    value: "110K+",
-    title: "Placements",
-    sub: "careers launched by learners",
-    photo: "placements",
-    logo: { src: "logo-knowledgehut", alt: "upGrad KnowledgeHut", w: 256, h: 92, height: 19 },
   },
   {
     value: "600+",
@@ -78,6 +64,20 @@ const STATS: Stat[] = [
     sub: "hiring from the upGrad ecosystem",
     photo: "hiring",
     logo: { src: "logo-rekrut", alt: "upGrad Rekrut", w: 1054, h: 570, height: 25 },
+  },
+  {
+    value: "10 M+",
+    title: "Learners",
+    sub: "across upGrad’s learning ecosystem",
+    photo: "learners",
+    logo: { src: "logo-upgrad", alt: "upGrad", w: 242, h: 286, height: 25 },
+  },
+  {
+    value: "110K+",
+    title: "Placements",
+    sub: "careers launched by learners",
+    photo: "placements",
+    logo: { src: "logo-knowledgehut", alt: "upGrad KnowledgeHut", w: 256, h: 92, height: 19 },
   },
 ];
 
