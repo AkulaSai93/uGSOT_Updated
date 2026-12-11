@@ -578,7 +578,7 @@ export function Curriculum() {
   };
 
   return (
-    <section id="curriculum" className="bg-canvas py-8 lg:py-16">
+    <section id="curriculum" className="bg-canvas pb-8 pt-6 lg:pb-16 lg:pt-12">
       <div className="container-page">
         <SectionHeading
           title="Build Industry Preferred Skills Through"

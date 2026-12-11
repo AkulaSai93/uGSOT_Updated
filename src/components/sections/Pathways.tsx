@@ -177,7 +177,7 @@ export function Pathways() {
       id="pathways"
       className="theme-dark relative z-10 bg-[#000000] text-white"
     >
-      <div className="container-page pb-16 pt-12 lg:pb-28 lg:pt-20">
+      <div className="container-page pb-6 pt-12 lg:pb-8 lg:pt-20">
         {/* ---------- heading */}
         <div data-pw-head className="text-center">
           <h2 className="text-[clamp(2rem,3.6vw,3rem)] font-medium leading-[1.1] tracking-[-0.03em]">
@@ -193,7 +193,7 @@ export function Pathways() {
         </div>
 
         {/* ---------- the pathways: a screen and a half tall on desktop, a third each */}
-        <ol className="relative mt-12 space-y-12 lg:mt-20 lg:h-[150vh] lg:min-h-[1080px] lg:space-y-8">
+        <ol className="relative mt-12 space-y-12 lg:mt-20 lg:h-[128vh] lg:min-h-[1000px] lg:space-y-8">
           {PATHS.map((p, i) => {
             const on = i === active;
             const last = i === PATHS.length - 1;

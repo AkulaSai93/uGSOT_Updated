@@ -1,3 +1,5 @@
+import { BestOfBoth } from "@/components/sections/BestOfBoth";
+import { CampusFestivals } from "@/components/sections/CampusFestivals";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { Hero } from "@/components/sections/Hero";
@@ -36,6 +38,7 @@ export default function Home() {
           <CampusFilm />
           <AlumniCompanies />
           <MongoPartner />
+          <BestOfBoth />
           <Specializations />
           <Mentors />
           <Team />
@@ -51,6 +54,7 @@ export default function Home() {
           <Leaders />
         </div>
         <Scholarships />
+        <CampusFestivals />
         <Spotlight />
         <News />
         <BrochureBook />
