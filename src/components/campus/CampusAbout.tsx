@@ -217,7 +217,6 @@ export function CampusAbout({ campus }: { campus: Campus }) {
                   src={campus.poster}
                   alt={`${campus.name} campus`}
                   fill
-                  quality={90}
                   sizes="(min-width: 1024px) 40vw, 100vw"
                   className="object-cover"
                 />
@@ -301,7 +300,6 @@ export function CampusAbout({ campus }: { campus: Campus }) {
                     src={`/images/campuses/${campus.slug}/${it.img}.webp`}
                     alt={it.title}
                     fill
-                    quality={90}
                     sizes={
                       i === 0
                         ? "(min-width: 1024px) 60vw, 80vw"
@@ -383,7 +381,6 @@ function MainFilm({
         src={campus.poster}
         alt=""
         fill
-        quality={90}
         sizes="(min-width: 1024px) 40vw, 100vw"
         className="object-cover"
       />

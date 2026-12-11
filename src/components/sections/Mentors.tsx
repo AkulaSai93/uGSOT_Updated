@@ -382,7 +382,7 @@ export function Mentors() {
               </span>{" "}
               from
             </h2>
-            <p className="mt-3 text-[15px] leading-[1.6] text-[color:var(--mt-muted)] sm:text-[16px]">
+            <p data-intro className="mt-3 text-[15px] leading-[1.6] text-[color:var(--mt-muted)] sm:text-[16px]">
               Industry experts and innovators who turn real-world experience
               into transformative learning.
             </p>

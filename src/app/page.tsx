@@ -32,7 +32,9 @@ export default function Home() {
       <Navbar links={false} />
       {/* the page sits above the footer and slides up off it; every section
           is on the same flat near-black (#000000, the dark tokens) */}
-      <main className="theme-dark relative z-10 flex-1 bg-canvas">
+      {/* phones: section headings only; descriptions under them (marked
+          data-intro) are hidden on the home page below md */}
+      <main className="theme-dark relative z-10 flex-1 bg-canvas max-md:[&_[data-intro]]:hidden">
         <div className="relative bg-[#000000] text-white">
           <Hero />
           <CampusFilm />

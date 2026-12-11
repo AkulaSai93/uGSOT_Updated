@@ -1,13 +1,21 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { CountUp } from "@/components/motion/CountUp";
 import { LOGOS, LogoMark } from "@/components/sections/AlumniCompanies";
-import { StatArtwork, type StatArt } from "@/components/sections/PathwayVisuals";
+import {
+  StatArtwork,
+  type StatArt,
+} from "@/components/sections/PathwayVisuals";
+import {
+  PathwayDetails,
+  type PathwayDetailId,
+} from "@/components/sections/PathwayDetails";
+import { ArrowRight } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -29,6 +37,17 @@ const PATHS: {
   stats: Stat[];
   /** a strip of hiring partners' logos drifting under the figures */
   logos?: boolean;
+  /** a "Read more" link opening this pathway's details */
+  more?: PathwayDetailId;
+  /** a partner's logo, large, under the figures, with a figure beside it */
+  brand?: {
+    src: string;
+    alt: string;
+    w: number;
+    h: number;
+    value?: string;
+    label?: string;
+  };
 }[] = [
   {
     id: "jobs",
@@ -43,12 +62,21 @@ const PATHS: {
       },
     ],
     logos: true,
+    brand: {
+      src: "/images/pathways/logos/internshala-white.webp",
+      alt: "Internshala",
+      w: 277,
+      h: 72,
+      value: "28L+",
+      label: "enabled for learners",
+    },
   },
   {
     id: "startup",
     image: "/images/pathways/startup.jpg",
     title: "Founder",
     body: "Validate an idea, build a team and get incubation and seed funding for your startup while you’re still a student.",
+    more: "startup",
     stats: [
       { value: "Mentorship", label: "From day one", art: "chat" },
       {
@@ -61,8 +89,17 @@ const PATHS: {
   {
     id: "research",
     image: "/images/pathways/research.jpg",
-    title: "Research & Higher Studies",
+    title: "Study Abroad & Research",
     body: "Build research skills and go on to higher studies with depth in AI, quantum or systems.",
+    more: "research",
+    brand: {
+      src: "/images/legacy/logo-abroad.png",
+      alt: "upGrad Abroad",
+      w: 569,
+      h: 155,
+      value: "300+",
+      label: "across 70+ countries",
+    },
     stats: [
       {
         value: "300+",
@@ -111,6 +148,8 @@ const NUMERAL =
 export function Pathways() {
   const root = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
+  const [open, setOpen] = useState<PathwayDetailId | null>(null);
+  const close = useCallback(() => setOpen(null), []);
 
   useGSAP(
     () => {
@@ -177,7 +216,7 @@ export function Pathways() {
       id="pathways"
       className="theme-dark relative z-10 bg-[#000000] text-white"
     >
-      <div className="container-page pb-6 pt-12 lg:pb-8 lg:pt-20">
+      <div className="container-page pb-8 pt-8 lg:pb-8 lg:pt-20">
         {/* ---------- heading */}
         <div data-pw-head className="text-center">
           <h2 className="text-[clamp(2rem,3.6vw,3rem)] font-medium leading-[1.1] tracking-[-0.03em]">
@@ -186,7 +225,10 @@ export function Pathways() {
               for tomorrow
             </span>
           </h2>
-          <p className="mx-auto mt-3 max-w-[560px] text-balance text-[15px] leading-[1.55] text-white/65 lg:text-[16px]">
+          <p
+            data-intro
+            className="mx-auto mt-3 max-w-[560px] text-balance text-[15px] leading-[1.55] text-white/65 lg:text-[16px]"
+          >
             A successful tech career, your own startup, or higher education:
             choose where your degree takes you.
           </p>
@@ -241,6 +283,22 @@ export function Pathways() {
                     <p className="mt-3 text-[15px] leading-[1.55] text-white/75 lg:text-[17px]">
                       {p.body}
                     </p>
+                    {p.more && (
+                      <button
+                        type="button"
+                        onClick={() => setOpen(p.more!)}
+                        aria-haspopup="dialog"
+                        className="group mt-3 inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-accent transition-colors hover:text-white lg:text-[15.5px]"
+                      >
+                        Read more
+                        <span className="sr-only"> about {p.title}</span>
+                        <ArrowRight
+                          size={16}
+                          strokeWidth={2.25}
+                          className="transition-transform duration-300 group-hover:translate-x-1"
+                        />
+                      </button>
+                    )}
                     <Figures p={p} />
                   </div>
                 </div>
@@ -258,6 +316,7 @@ export function Pathways() {
           })}
         </ol>
       </div>
+      {open && <PathwayDetails id={open} onClose={close} />}
     </section>
   );
 }
@@ -267,44 +326,69 @@ export function Pathways() {
  *  hiring partners' logos drifting past) */
 function Figures({ p }: { p: (typeof PATHS)[number] }) {
   return (
-    <ul
-      className={`mt-5 grid max-w-[460px] gap-2.5 sm:gap-3 lg:mt-6 ${p.stats.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}
-    >
-      {p.stats.map((s) => (
-        <li
-          key={s.label}
-          className="flex min-w-0 flex-col rounded-[4px] border border-white/10 bg-white/[0.02] px-3 py-2 lg:px-3.5 lg:py-2.5"
-        >
-          <span className="text-[11.5px] leading-tight text-white/55 lg:text-[12.5px]">
-            {s.label}
-          </span>
-          <span className="mt-0.5 whitespace-nowrap text-[16px] font-semibold leading-tight tracking-[-0.02em] text-white lg:text-[19px]">
-            {s.count ? <CountUp value={s.value} /> : s.value}
-          </span>
-          {s.art && <StatArtwork art={s.art} />}
-          {p.logos && (
-            <div className="marquee-mask mt-1 [--logo-h:18px] lg:[--logo-h:20px]">
-              <ul
-                className="marquee-track"
-                style={{ animationDuration: "24s" }}
-              >
-                {[0, 1].map((copy) =>
-                  PARTNERS.map((logo) => (
-                    <li
-                      key={`${copy}-${logo.name}`}
-                      aria-hidden={copy === 1 || undefined}
-                      className="flex h-7 shrink-0 items-center pr-9"
-                    >
-                      <LogoMark logo={logo} onDark />
-                    </li>
-                  )),
-                )}
-              </ul>
-            </div>
+    <>
+      <ul
+        className={`mt-5 grid max-w-[460px] gap-2.5 sm:gap-3 lg:mt-6 ${p.stats.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}
+      >
+        {p.stats.map((s) => (
+          <li
+            key={s.label}
+            className="flex min-w-0 flex-col rounded-[4px] border border-white/10 bg-white/[0.02] px-3 py-2 lg:px-3.5 lg:py-2.5"
+          >
+            <span className="text-[11.5px] leading-tight text-white/55 lg:text-[12.5px]">
+              {s.label}
+            </span>
+            <span className="mt-0.5 whitespace-nowrap text-[16px] font-semibold leading-tight tracking-[-0.02em] text-white lg:text-[19px]">
+              {s.count ? <CountUp value={s.value} /> : s.value}
+            </span>
+            {s.art && <StatArtwork art={s.art} />}
+            {p.logos && (
+              <div className="marquee-mask mt-1 [--logo-h:18px] lg:[--logo-h:20px]">
+                <ul
+                  className="marquee-track"
+                  style={{ animationDuration: "24s" }}
+                >
+                  {[0, 1].map((copy) =>
+                    PARTNERS.map((logo) => (
+                      <li
+                        key={`${copy}-${logo.name}`}
+                        aria-hidden={copy === 1 || undefined}
+                        className="flex h-7 shrink-0 items-center pr-9"
+                      >
+                        <LogoMark logo={logo} onDark />
+                      </li>
+                    )),
+                  )}
+                </ul>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+      {/* a partner's logo, large, under the figures (Internshala,
+          upGrad Abroad), with its figure beside it */}
+      {p.brand && (
+        <div className="mb-4 mt-6 flex items-end gap-4 lg:mb-0 lg:mt-8 lg:gap-5">
+          <Image
+            src={p.brand.src}
+            alt={p.brand.alt}
+            width={p.brand.w}
+            height={p.brand.h}
+            className="h-10 w-auto shrink-0 lg:h-12"
+          />
+          {p.brand.value && (
+            <p className="border-l border-white/15 pl-4 leading-none lg:pl-5">
+              <span className="block text-[22px] font-semibold tracking-[-0.02em] text-white lg:text-[26px]">
+                <CountUp value={p.brand.value} />
+              </span>
+              <span className="mt-1.5 block text-[12.5px] text-white/60 lg:text-[13.5px]">
+                {p.brand.label}
+              </span>
+            </p>
           )}
-        </li>
-      ))}
-    </ul>
+        </div>
+      )}
+    </>
   );
 }
 

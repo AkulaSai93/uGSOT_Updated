@@ -158,7 +158,7 @@ const SSAHE: Achievement[] = [
     "Krishna Gupta",
     "Workshop",
     "Best Reel",
-    "Startup Workshop 3",
+    "UpStart Workshop 3",
     "Won Best Reel at the startup workshop.",
   ),
   a(
@@ -186,7 +186,7 @@ const ADYPU: Achievement[] = [
     "Men's Chess",
     "Won the men's chess tournament.",
   ),
-  a("Rudra Ahlawat", "Workshop", "Cash Prize", "Startup Track", CASH),
+  a("Rudra Ahlawat", "Workshop", "Cash Prize", "UpStart Startup Track", CASH),
   a(
     "Raj Ambolikar",
     "Hackathon",
@@ -215,7 +215,7 @@ const ADYPU: Achievement[] = [
     "Women's Chess",
     "Won the women's chess tournament.",
   ),
-  a("Vedika Jain", "Workshop", "Cash Prize", "Startup Track", CASH),
+  a("Vedika Jain", "Workshop", "Cash Prize", "UpStart Startup Track", CASH),
   a(
     "Abraan Solkar",
     "Competition",
@@ -244,7 +244,7 @@ const ADYPU: Achievement[] = [
     "Men's Chess",
     "Placed 2nd in the men's chess tournament.",
   ),
-  a("Manas Dhakulkar", "Workshop", "Cash Prize", "Startup Track", CASH),
+  a("Manas Dhakulkar", "Workshop", "Cash Prize", "UpStart Startup Track", CASH),
   a(
     "Nainsy Mishra",
     "Sports",
@@ -263,10 +263,10 @@ const ADYPU: Achievement[] = [
     "Adhyansh Bhandari",
     "Internship",
     "Internship",
-    "Startup Track",
+    "UpStart Startup Track",
     "Earned an internship with a founder through the workshop.",
   ),
-  a("Huzef Sayyed", "Workshop", "Cash Prize", "Startup Track", CASH),
+  a("Huzef Sayyed", "Workshop", "Cash Prize", "UpStart Startup Track", CASH),
   a(
     "Rishabh Bisure",
     "Hackathon",
@@ -274,7 +274,7 @@ const ADYPU: Achievement[] = [
     "Uselessathon",
     "Won 1st prize at the Uselessathon.",
   ),
-  a("Gungun Jain", "Workshop", "Cash Prize", "Startup Track", CASH),
+  a("Gungun Jain", "Workshop", "Cash Prize", "UpStart Startup Track", CASH),
   a(
     "Deepesh Sharma",
     "Sports",
@@ -289,7 +289,7 @@ const ADYPU: Achievement[] = [
     "ADYPU Ideathon",
     "Won 2nd prize at the Ideathon.",
   ),
-  a("Kshitij Gaikwad", "Workshop", "Cash Prize", "Startup Track", CASH),
+  a("Kshitij Gaikwad", "Workshop", "Cash Prize", "UpStart Startup Track", CASH),
   a(
     "Sahil Dehadray",
     "Hackathon",
@@ -297,7 +297,7 @@ const ADYPU: Achievement[] = [
     "SkillCarnival TechVerse",
     "Placed 3rd at the TechVerse Hackathon.",
   ),
-  a("Samarth G", "Workshop", "Cash Prize", "Startup Track", CASH),
+  a("Samarth G", "Workshop", "Cash Prize", "UpStart Startup Track", CASH),
   a(
     "Aditya Chaudhari",
     "Competition",
@@ -305,7 +305,7 @@ const ADYPU: Achievement[] = [
     "ADYPU Ideathon",
     "Won 2nd prize at the Ideathon.",
   ),
-  a("Arpita Amle", "Workshop", "Cash Prize", "Startup Track", CASH),
+  a("Arpita Amle", "Workshop", "Cash Prize", "UpStart Startup Track", CASH),
 ];
 
 /** seconds each card takes to drift one card-width along */
@@ -370,6 +370,76 @@ const CERTS: Record<string, string> = {
   "Lata Devi": "lata-devi",
 };
 
+/**
+ * Organisers with a logo: the logo stands in for their name on the event
+ * line, and whatever follows the name ("Student Ambassador", "Z Day") stays
+ * as text. Logos: public/images/achievements/logos (official files from each
+ * organiser's site; upStart's is the official file from the team).
+ */
+const LOGOS: {
+  name: string;
+  src: string;
+  w: number;
+  h: number;
+  /** drop the text after the name too (it is in the logo) */
+  all?: boolean;
+  /** height classes, so wide wordmarks and stacked marks read the same size */
+  size?: string;
+}[] = [
+  { name: "ICPC", src: "icpc", w: 197, h: 140, size: "h-9 lg:h-10" },
+  { name: "Hacktoberfest", src: "hacktoberfest", w: 751, h: 72, all: true, size: "h-3 lg:h-[14px]" },
+  { name: "Google", src: "google", w: 291, h: 96 },
+  { name: "MyGov", src: "mygov", w: 210, h: 160, size: "h-9 lg:h-10" },
+  { name: "Internshala", src: "internshala", w: 369, h: 96 },
+  { name: "Smart India Hackathon", src: "sih", w: 199, h: 92, all: true, size: "h-8 lg:h-9" },
+  { name: "IBM", src: "ibm", w: 257, h: 96 },
+  { name: "UpStart", src: "upstart", w: 508, h: 180, size: "h-8 lg:h-9" },
+  { name: "IMUN", src: "imun", w: 158, h: 140, size: "h-9 lg:h-10" },
+  { name: "ADYPU", src: "adypu", w: 332, h: 96, size: "h-7 lg:h-8" },
+];
+
+const label =
+  "text-[11px] font-bold uppercase leading-snug tracking-[0.14em] text-accent";
+
+/** one "·" separated part of the event line: logo, upStart wordmark, or text */
+function EventPart({ part }: { part: string }) {
+  const logo = LOGOS.find((l) => part.startsWith(l.name));
+  if (logo) {
+    const rest = part.slice(logo.name.length).trim();
+    return (
+      <span className="inline-flex items-end gap-2">
+        <Image
+          src={`/images/achievements/logos/${logo.src}.webp`}
+          alt={logo.name}
+          width={logo.w}
+          height={logo.h}
+          className={`w-auto ${logo.size ?? "h-[18px] lg:h-5"}`}
+        />
+        {rest && !logo.all && (
+          <span className={`${label} leading-none`}>{rest}</span>
+        )}
+      </span>
+    );
+  }
+  return <span className={label}>{part}</span>;
+}
+
+function EventLine({ event }: { event: string }) {
+  const parts = event.split(" · ");
+  return (
+    <p className="flex min-h-10 flex-wrap items-end gap-x-2 gap-y-1.5">
+      {parts.map((part, i) => (
+        <span key={part} className="inline-flex items-end gap-2">
+          {i > 0 && (
+            <span className={`${label} leading-none text-black/30`}>·</span>
+          )}
+          <EventPart part={part} />
+        </span>
+      ))}
+    </p>
+  );
+}
+
 function Card({ a }: { a: Achievement }) {
   const photo = PHOTOS[a.name];
   const cert = CERTS[a.name];
@@ -425,9 +495,7 @@ function Card({ a }: { a: Achievement }) {
         </div>
       )}
       <div className="flex flex-1 flex-col py-4">
-        <p className="text-[11px] font-bold uppercase leading-snug tracking-[0.14em] text-accent">
-          {a.event}
-        </p>
+        <EventLine event={a.event} />
         <h3 className="mt-2 text-[16px] lg:text-[17px] font-bold leading-tight text-[#0b0b0b]">
           {a.name}
         </h3>
@@ -485,7 +553,7 @@ export function Achievements() {
   const c = CAMPUSES[active];
 
   return (
-    <section className="relative overflow-clip bg-canvas py-14 lg:py-24">
+    <section className="relative overflow-clip bg-canvas py-8 lg:py-24">
       <div className="container-page">
         {/* data-no-split: keep the heading as set (no per-word reveal) */}
         <div data-no-split className="mx-auto max-w-[820px] text-center">
@@ -495,7 +563,7 @@ export function Achievements() {
               Achievements
             </span>
           </h2>
-          <p className="mx-auto mt-3 max-w-[600px] text-[15px] leading-[1.6] text-white/60 sm:text-[16px]">
+          <p data-intro className="mx-auto mt-3 max-w-[600px] text-[15px] leading-[1.6] text-white/60 sm:text-[16px]">
             Hackathon podiums, ICPC Regionals, chess titles and campus
             ambassador roles: what our B.Tech students have won at both campuses
             in their first year.

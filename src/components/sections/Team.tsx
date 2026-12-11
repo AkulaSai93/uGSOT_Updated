@@ -253,7 +253,8 @@ function place(d: number) {
   };
 }
 
-function LinkedInIcon() {
+/** LinkedIn's "in" mark, in the current text colour (also the Founder popup's) */
+export function LinkedInIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden className="size-[12px] fill-current">
       <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4v15h-4V8zm7.5 0h3.8v2.05h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V23h-4v-7.1c0-1.7-.03-3.88-2.36-3.88-2.36 0-2.72 1.84-2.72 3.75V23h-4V8z" />
@@ -375,7 +376,7 @@ export function Team() {
   return (
     <section
       id="team"
-      className="relative overflow-clip bg-canvas pb-6 pt-14 lg:pb-8 lg:pt-24"
+      className="relative overflow-clip bg-canvas pb-8 pt-8 lg:pb-8 lg:pt-24"
     >
       <div className="container-page">
         <Reveal>
@@ -384,7 +385,10 @@ export function Team() {
             <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-normal leading-[1.25] tracking-[-0.02em] text-white">
               Industry <span className="font-accent text-accent">Bigwigs</span>
             </h2>
-            <p className="mt-3 text-[15px] leading-[1.6] text-white/60 sm:text-[16px]">
+            <p
+              data-intro
+              className="mt-3 text-[15px] leading-[1.6] text-white/60 sm:text-[16px]"
+            >
               Founders, product leaders and data scientists who have built at
               Google, Amazon, Apple and Flipkart join live to share how they
               think, build and grow, and what it takes to get there.

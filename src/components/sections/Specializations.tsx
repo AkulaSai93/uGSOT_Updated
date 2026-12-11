@@ -127,7 +127,7 @@ export function Specializations() {
               What will you{" "}
               <span className="font-accent text-accent">learn</span>
             </h2>
-            <p className="mx-auto mt-4 max-w-[46rem] text-[15px] leading-relaxed sm:text-balance sm:text-[16px] text-white/65 md:text-[18px]">
+            <p data-intro className="mx-auto mt-4 max-w-[46rem] text-[15px] leading-relaxed sm:text-balance sm:text-[16px] text-white/65 md:text-[18px]">
               {/* phones: a shorter line */}
               <span className="sm:hidden">
                 Future-focused domains shaping the next decade: AI / ML, Cloud,

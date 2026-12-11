@@ -170,7 +170,7 @@ export function Spotlight() {
           <h2 className="text-[clamp(1.75rem,3vw,2.5rem)] font-medium leading-[1.1] tracking-[-0.035em] text-white">
             In the <span className="font-accent text-accent">Spotlight</span>
           </h2>
-          <p className="mx-auto mt-3 max-w-[36rem] text-balance text-[15.5px] leading-relaxed text-white/65">
+          <p data-intro className="mx-auto mt-3 max-w-[36rem] text-balance text-[15.5px] leading-relaxed text-white/65">
             Recognised by leading institutions, featured across top media
             platforms, and trusted by industry leaders.
           </p>

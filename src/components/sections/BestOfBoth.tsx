@@ -258,7 +258,7 @@ export function BestOfBoth() {
       ref={root}
       id="best-of-both"
       aria-labelledby="best-of-both-heading"
-      className="relative overflow-hidden bg-[#000000] py-14 lg:py-20"
+      className="relative overflow-hidden bg-[#000000] pb-8 pt-16 lg:py-20"
     >
       <div className="container-page">
         {/* data-no-split: the heading moves on its own (no per-word reveal) */}

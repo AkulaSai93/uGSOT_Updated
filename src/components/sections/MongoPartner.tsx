@@ -55,7 +55,7 @@ export function MongoPartner() {
         className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,#000000_0%,rgba(0,0,0,0)_22%,rgba(0,0,0,0)_78%,#000000_100%)]"
       />
 
-      <Reveal className="container-page flex flex-col items-center pb-[275px] pt-10 text-center sm:pb-[min(26vw,330px)] lg:pt-14">
+      <Reveal className="container-page flex flex-col items-center pb-[275px] pt-16 text-center sm:pb-[min(26vw,330px)] lg:pt-14">
         <h2
           id="mongodb-title"
           data-reveal-item
@@ -64,7 +64,7 @@ export function MongoPartner() {
           Academic Collaboration{" "}
           <span className="font-accent text-accent">with MongoDB</span>
         </h2>
-        <p
+        <p data-intro
           data-reveal-item
           className="mx-auto mt-4 max-w-[36rem] text-[15px] leading-relaxed text-white/65 lg:text-[16px]"
         >

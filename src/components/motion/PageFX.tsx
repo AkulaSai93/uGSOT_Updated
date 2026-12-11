@@ -34,6 +34,8 @@ export function PageFX() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let ctx: gsap.Context | undefined;
+    let retry = 0;
+    let pass: (tries: number) => void = () => {};
     const offs: (() => void)[] = [];
 
     // wait until React has hydrated the page: splitting a heading earlier
@@ -54,7 +56,7 @@ export function PageFX() {
               "[data-rise], [data-heading-word], [data-title-line]",
             ),
         );
-        heads.forEach((h) => {
+        const split = (h: HTMLElement) => {
           // React renders `Word{" "}<span>` as "Word", <!-- -->, " ": SplitText
           // drops a lone space beside the comment and the words run together
           // ("StudentAchievements"). Merge the text first.
@@ -77,7 +79,22 @@ export function PageFX() {
                 scrollTrigger: { trigger: h, start: "top 88%", once: true },
               }),
           });
-        });
+        };
+        // split a heading only once React has hydrated it (a section can
+        // still be hydrating after "load" on a slow first visit, and
+        // splitting it then breaks hydration); look again for a few seconds
+        const hydrated = (h: HTMLElement) =>
+          Object.keys(h).some((k) => k.startsWith("__reactFiber"));
+        let waiting = heads;
+        pass = (tries: number) => {
+          waiting = waiting.filter((h) => {
+            if (!hydrated(h)) return true;
+            ctx?.add(() => split(h));
+            return false;
+          });
+          if (waiting.length && tries > 0)
+            retry = window.setTimeout(() => pass(tries - 1), 250);
+        };
 
         /* pictures: wipe open, settle, then parallax */
         gsap.utils
@@ -121,6 +138,9 @@ export function PageFX() {
             );
           });
       });
+
+      // the headlines, once ctx exists to collect their tweens
+      pass(20);
 
       /* magnetic CTAs (mouse only) */
       const fine = window.matchMedia(
@@ -180,6 +200,7 @@ export function PageFX() {
     return () => {
       window.removeEventListener("load", go);
       window.clearTimeout(timer);
+      window.clearTimeout(retry);
       offs.forEach((f) => f());
       ctx?.revert();
     };

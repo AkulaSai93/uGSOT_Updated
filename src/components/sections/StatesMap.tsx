@@ -347,7 +347,7 @@ export function StatesMap() {
       ref={root}
       id="states"
       aria-labelledby="states-title"
-      className="relative overflow-hidden bg-canvas py-14 lg:py-20"
+      className="relative overflow-hidden bg-canvas py-8 lg:py-20"
     >
       <div className="container-page relative">
         {/* header: eyebrow, heading and stats, centred */}

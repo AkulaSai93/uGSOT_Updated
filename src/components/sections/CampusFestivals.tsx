@@ -14,9 +14,9 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  *
  * Desktop (lg+): the section pins for a while and scrolling down carries the
  * row sideways, one festival after another, with a thin red line under it
- * showing how far along the row you are. Each card: the photo, a red
- * "Event 01 / 06" tag and the campus, and the festival's name, large, at its
- * foot; a hairline frame sits just outside the photo.
+ * showing how far along the row you are. Each card: the photo and the
+ * festival's name, large, at its foot; a hairline frame sits just outside the
+ * photo.
  *
  * Phones and tablets: the same row, swiped by hand and snapping to each card.
  * Reduced motion: no pinning; the row scrolls sideways by hand at every size.
@@ -26,17 +26,15 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  * TODO(content): swap in real campus photos when the campuses send them.
  */
 const EVENTS = [
-  { key: "diwali", name: "Diwali", campus: "ADYPU, Pune" },
-  { key: "ganesh-chaturthi", name: "Ganesh Chaturthi", campus: "ADYPU, Pune" },
-  { key: "holi", name: "Holi", campus: "SSAHE, Tumkuru" },
-  { key: "garba", name: "Navratri & Garba Night", campus: "ADYPU, Pune" },
-  { key: "sankranti", name: "Makar Sankranti", campus: "SSAHE, Tumkuru" },
-  { key: "rajyotsava", name: "Karnataka Rajyotsava", campus: "SSAHE, Tumkuru" },
+  { key: "diwali", name: "Diwali" },
+  { key: "ganesh-chaturthi", name: "Ganesh Chaturthi" },
+  { key: "holi", name: "Holi" },
+  { key: "garba", name: "Navratri & Garba Night" },
+  { key: "sankranti", name: "Makar Sankranti" },
+  { key: "rajyotsava", name: "Karnataka Rajyotsava" },
 ];
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
-function Card({ e, i }: { e: (typeof EVENTS)[number]; i: number }) {
+function Card({ e }: { e: (typeof EVENTS)[number] }) {
   return (
     <li className="relative w-[var(--cw)] shrink-0 snap-center p-2 lg:p-2.5">
       {/* the frame: a hairline just outside the photo */}
@@ -47,7 +45,7 @@ function Card({ e, i }: { e: (typeof EVENTS)[number]; i: number }) {
       <figure className="relative aspect-[4/5] overflow-hidden sm:aspect-[3/2]">
         <Image
           src={`/images/festivals/${e.key}.webp`}
-          alt={`${e.name} at ${e.campus}`}
+          alt={`${e.name} celebrations`}
           fill
           sizes="(min-width: 1024px) 62vw, (min-width: 640px) 64vw, 84vw"
           className="object-cover"
@@ -57,15 +55,7 @@ function Card({ e, i }: { e: (typeof EVENTS)[number]; i: number }) {
           className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0)_45%,rgba(0,0,0,0.75)_100%)]"
         />
         <figcaption className="absolute inset-x-0 bottom-0 p-5 sm:p-7 lg:p-9">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="bg-accent px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-white sm:text-[12px]">
-              Event {pad(i + 1)} / {pad(EVENTS.length)}
-            </span>
-            <span className="border border-white/30 bg-black/40 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm sm:text-[12px]">
-              {e.campus}
-            </span>
-          </div>
-          <p className="mt-3 font-display text-[clamp(1.9rem,4.6vw,4.25rem)] font-medium leading-[1] tracking-[-0.035em] text-white">
+          <p className="font-display text-[clamp(1.9rem,4.6vw,4.25rem)] font-medium leading-[1] tracking-[-0.035em] text-white">
             {e.name}
           </p>
         </figcaption>
@@ -115,7 +105,7 @@ export function CampusFestivals() {
       ref={root}
       id="campus-events"
       aria-labelledby="campus-events-heading"
-      className="relative overflow-hidden bg-canvas py-12 [--cw:84vw] sm:[--cw:64vw] lg:[--cw:min(62vw,980px,calc((100svh-var(--nav-h)-300px)*1.5))] lg:flex lg:h-[100svh] lg:flex-col lg:justify-center lg:pb-6 lg:pt-[var(--nav-h)]"
+      className="relative overflow-hidden bg-canvas py-8 [--cw:84vw] sm:[--cw:64vw] lg:[--cw:min(62vw,980px,calc((100svh-var(--nav-h)-300px)*1.5))] lg:flex lg:h-[100svh] lg:flex-col lg:justify-start lg:pb-6 lg:pt-[calc(var(--nav-h)+28px)]"
     >
       <div data-no-split className="container-page text-center">
         <h2
@@ -125,7 +115,7 @@ export function CampusFestivals() {
           Campus{" "}
           <span className="ml-[0.18em] font-accent text-accent">Events</span>
         </h2>
-        <p className="mx-auto mt-3 max-w-[30rem] text-balance text-[15.5px] leading-relaxed text-white/65">
+        <p data-intro className="mx-auto mt-3 max-w-[30rem] text-balance text-[15.5px] leading-relaxed text-white/65">
           Festivals, fests and nights to remember: there&apos;s always something
           happening on campus.
         </p>
@@ -139,8 +129,8 @@ export function CampusFestivals() {
           data-track
           className="flex w-max snap-x snap-mandatory gap-5 px-[calc((100vw-var(--cw))/2)] py-1 sm:gap-7 lg:gap-10 lg:will-change-transform"
         >
-          {EVENTS.map((e, i) => (
-            <Card key={e.key} e={e} i={i} />
+          {EVENTS.map((e) => (
+            <Card key={e.key} e={e} />
           ))}
         </ul>
       </div>

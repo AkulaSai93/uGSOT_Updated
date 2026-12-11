@@ -284,7 +284,7 @@ export function Legacy() {
       ref={section}
       className="theme-dark relative -mb-px overflow-hidden bg-canvas"
     >
-      <div className="container-page relative z-[1] flex flex-col items-center pb-2 pt-8 lg:pt-16">
+      <div className="container-page relative z-[1] flex flex-col items-center pb-2 pt-16">
         <SectionHeading
           title="Backed by"
           accent="upGrad’s Learning Ecosystem"
