@@ -15,11 +15,11 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 /**
  * The uGNET page's hero, set like the test it introduces: beams of red
  * light falling from above onto a centred headline (the site's sans, then
- * its red italic accent), the line under it, the two calls and the
- * eligibility, and under them the exam portal itself (PortalShowcase): the
- * real portal's screens in a browser window, tilted back
- * as if on a desk and straightening up as the page scrolls, its foot
- * fading into the page.
+ * its red italic accent), the line under it, the two calls, the exam at a
+ * glance (date, time, venue, eligibility), and under them the exam portal
+ * itself (PortalShowcase): the real portal's dashboard in a browser window,
+ * tilted back as if on a desk and straightening up as the page scrolls, its
+ * foot fading into the page.
  *
  * Copy is sot.upgrad.com/uGNET's own (read 16 Nov 2026); the counts are
  * the exam pattern's (90 questions, 160 marks, 120 minutes).
@@ -134,38 +134,25 @@ export function UgnetHero() {
         >
           <GlowButton
             href="#apply"
-            className="[&>span:last-child]:px-7 [&>span:last-child]:py-[13px] [&>span:last-child]:text-[16px] max-sm:w-full max-sm:[&>span:last-child]:w-full max-sm:[&>span:last-child]:justify-center max-sm:[&>span:last-child]:gap-1.5 max-sm:[&>span:last-child]:px-2 max-sm:[&>span:last-child]:py-3 max-sm:[&>span:last-child]:text-[clamp(12px,3.5vw,14px)]"
+            className="[&>span:last-child]:px-5 [&>span:last-child]:py-[10px] [&>span:last-child]:text-[15px] max-sm:w-full max-sm:[&>span:last-child]:w-full max-sm:[&>span:last-child]:justify-center max-sm:[&>span:last-child]:gap-1.5 max-sm:[&>span:last-child]:px-2 max-sm:[&>span:last-child]:py-2.5 max-sm:[&>span:last-child]:text-[clamp(12px,3.5vw,14px)]"
           >
             Apply for uGNET
-            <ArrowRight size={18} strokeWidth={2.2} aria-hidden />
+            <ArrowRight size={17} strokeWidth={2.2} aria-hidden />
           </GlowButton>
           <a
             href={PHONE.href}
-            className="inline-flex items-center justify-center gap-2 rounded-[6px] border border-white/10 bg-white/[0.06] px-6 py-[13px] text-[16px] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/[0.12] max-sm:w-full max-sm:gap-1.5 max-sm:whitespace-nowrap max-sm:px-2 max-sm:py-3 max-sm:text-[clamp(12px,3.5vw,14px)] [&>svg]:shrink-0 max-[359px]:[&>svg]:hidden"
+            className="inline-flex items-center justify-center gap-2 rounded-[6px] border border-white/10 bg-white/[0.06] px-5 py-[10px] text-[15px] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/[0.12] max-sm:w-full max-sm:gap-1.5 max-sm:whitespace-nowrap max-sm:px-2 max-sm:py-2.5 max-sm:text-[clamp(12px,3.5vw,14px)] [&>svg]:shrink-0 max-[359px]:[&>svg]:hidden"
           >
-            <Phone size={17} aria-hidden />
+            <Phone size={16} aria-hidden />
             {PHONE.label}
           </a>
         </div>
-      </div>
 
-      {/* ------------------------------------------------ the portal */}
-      <div
-        data-portal
-        data-hero-late
-        className="relative mx-auto mt-12 max-w-[1080px] [perspective:1600px] lg:mt-[clamp(1.5rem,5vh,3rem)]"
-      >
-        <div
-          data-portal-tilt
-          className="relative origin-bottom [transform-style:preserve-3d]"
+        {/* the exam at a glance, under the calls */}
+        <dl
+          data-hero-line
+          className="relative mt-8 grid w-full grid-cols-2 rounded-[4px] border border-white/[0.1] bg-[#000000] text-left lg:mt-[clamp(1.5rem,4vh,2.5rem)] lg:grid-cols-4"
         >
-          <div className="@container [mask-image:linear-gradient(180deg,#000_82%,transparent_100%)] max-sm:w-[720px]">
-            <PortalShowcase />
-          </div>
-        </div>
-
-        {/* the exam at a glance */}
-        <dl className="relative mx-auto mt-6 grid w-full grid-cols-2 rounded-[4px] border border-white/[0.1] bg-[#000000] text-left sm:mt-8 lg:grid-cols-4">
           {DETAILS.map((f, i) => (
             <div
               key={f.label}
@@ -187,6 +174,22 @@ export function UgnetHero() {
             </div>
           ))}
         </dl>
+      </div>
+
+      {/* ------------------------------------------------ the portal */}
+      <div
+        data-portal
+        data-hero-late
+        className="relative mx-auto mt-12 max-w-[1080px] [perspective:1600px] lg:mt-[clamp(1.5rem,5vh,3rem)]"
+      >
+        <div
+          data-portal-tilt
+          className="relative origin-bottom [transform-style:preserve-3d]"
+        >
+          <div className="@container [mask-image:linear-gradient(180deg,#000_82%,transparent_100%)] max-sm:w-[720px]">
+            <PortalShowcase />
+          </div>
+        </div>
       </div>
     </section>
   );

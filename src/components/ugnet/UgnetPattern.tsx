@@ -1,231 +1,178 @@
 "use client";
 
-import {
-  BookOpenText,
-  Calculator,
-  Clock,
-  FileQuestion,
-  Trophy,
-  Workflow,
-} from "lucide-react";
+import { useState } from "react";
+import { Clock, FileQuestion, ListChecks, Trophy } from "lucide-react";
 import { SectionHeading } from "@/components/site/SectionHeading";
+import { PAPERS, paperFigures } from "@/components/ugnet/papers";
 
 /**
- * "uGNET Exam Pattern"
+ * "uGNET Exam Pattern": the two papers, switched with chips, set out as the
+ * exam pattern sheet does (papers.ts): for each section, each level (easy,
+ * medium, difficult) with its topics, its marks per question, its questions
+ * and its marks. Every question is an MCQ.
  *
- * Figures are sot.upgrad.com/uGNET's exam pattern table (read 16 Nov 2026):
- * per section the easy (1 mark), medium (2 marks) and difficult (4 marks)
- * questions, the total questions, the maximum marks and the duration, and
- * the totals (90 questions, 160 marks, 120 minutes).
- *
- * Layout, as the source page sets it: the heading centred, the three totals
- * as red stat cards, then the table (all square, with the site's corner
- * handles) in the fee table's plain style (a cool
- * grey header, hairlines, the totals row in bold). On phones each section becomes
- * a card: its questions, marks and minutes in a plain row between hairlines,
- * and its easy, medium and difficult split as one line.
+ * Layout: the heading centred, the chips, the paper's totals as red stat
+ * cards, then a block per section: its name, questions and marks, and under
+ * it a row per level (desktop: level | topics | marking | questions | marks;
+ * phones: the level and its figures on one line, the topics under it).
  */
-const ROWS = [
-  {
-    name: "Mathematical Ability",
-    easy: 15,
-    medium: 10,
-    hard: 5,
-    questions: 30,
-    marks: 55,
-    minutes: 40,
-    Icon: Calculator,
-  },
-  {
-    name: "Logical Reasoning",
-    sub: "Pseudocoding + Critical Thinking",
-    easy: 25,
-    medium: 15,
-    hard: 5,
-    questions: 45,
-    marks: 75,
-    minutes: 60,
-    Icon: Workflow,
-  },
-  {
-    name: "Verbal Aptitude",
-    easy: 6,
-    medium: 6,
-    hard: 3,
-    questions: 15,
-    marks: 30,
-    minutes: 20,
-    Icon: BookOpenText,
-  },
-];
-const TOTAL = {
-  easy: 46,
-  medium: 31,
-  hard: 13,
-  questions: 90,
-  marks: 160,
-  minutes: 120,
-};
-
-const COLS = [
-  { key: "easy", label: "Easy", note: "1 mark" },
-  { key: "medium", label: "Medium", note: "2 marks" },
-  { key: "hard", label: "Difficult", note: "4 marks" },
-  { key: "questions", label: "Total Questions" },
-  { key: "marks", label: "Max Marks" },
-  { key: "minutes", label: "Duration" },
+const LEVELS = [
+  { key: "easy", label: "Easy", dot: "bg-[#22c55e]" },
+  { key: "medium", label: "Medium", dot: "bg-[#f59e0b]" },
+  { key: "hard", label: "Difficult", dot: "bg-accent" },
 ] as const;
 
-type Figures = Record<(typeof COLS)[number]["key"], number>;
-const cell = (r: Figures, key: keyof Figures) =>
-  key === "minutes" ? `${r[key]} min` : r[key];
+const marksEach = (n: number) => `${n} mark${n > 1 ? "s" : ""} each`;
 
 export function UgnetPattern() {
+  const [id, setId] = useState(PAPERS[0].id);
+  const paper = PAPERS.find((p) => p.id === id)!;
+  const { sections, total } = paperFigures(paper);
+
   return (
     <section id="pattern" className="bg-canvas py-10 lg:py-14">
       <div className="container-page">
         <SectionHeading title="uGNET" accent="Exam Pattern" />
 
-        {/* the totals */}
-        <ul className="mx-auto mt-8 grid max-w-[1040px] grid-cols-3 gap-3 lg:mt-10 lg:gap-4">
-          {[
-            { k: "Total Questions", v: TOTAL.questions, Icon: FileQuestion },
-            { k: "Total Duration", v: `${TOTAL.minutes} min`, Icon: Clock },
-            { k: "Total Marks", v: TOTAL.marks, Icon: Trophy },
-          ].map(({ k, v, Icon }) => (
-            <li
-              key={k}
-              className="relative flex flex-col items-start gap-3 rounded-[4px] bg-accent p-3 text-white sm:flex-row sm:items-center sm:p-4"
+        {/* the papers */}
+        <div
+          role="tablist"
+          aria-label="uGNET papers"
+          className="mx-auto mt-8 flex w-fit gap-2 lg:mt-10"
+        >
+          {PAPERS.map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              role="tab"
+              id={`pattern-tab-${p.id}`}
+              aria-selected={p.id === id}
+              aria-controls="pattern-panel"
+              onClick={() => setId(p.id)}
+              className={`whitespace-nowrap rounded-[6px] border px-4 py-2 text-[14px] font-medium transition-colors sm:px-5 sm:text-[15px] ${
+                p.id === id
+                  ? "border-accent bg-accent text-white"
+                  : "border-white/15 text-white/70 hover:border-white/30 hover:text-white"
+              }`}
             >
-              <span className="grid size-10 shrink-0 place-items-center rounded-[3px] bg-white/15 text-white ring-1 ring-white/25">
-                <Icon size={19} aria-hidden />
+              {p.label}
+              <span className="ml-1.5 hidden text-[13px] opacity-75 sm:inline">
+                · {p.minutes} min
               </span>
-              <span>
-                <span className="block text-[12px] text-white/85 sm:text-[13px]">
-                  {k}
-                </span>
-                <span className="block font-display text-[20px] font-medium leading-tight sm:text-[24px]">
-                  {v}
-                </span>
-              </span>
-            </li>
+            </button>
           ))}
-        </ul>
-
-        {/* tablet and up: the table */}
-        <div className="relative mx-auto mt-4 hidden max-w-[1040px] overflow-hidden rounded-[4px] border border-white/[0.1] md:block">
-          <table className="w-full text-[14px]">
-            <thead>
-              <tr className="bg-sunken text-left">
-                <th scope="col" className="px-5 py-3.5 font-semibold text-ink">
-                  Section
-                </th>
-                {COLS.map((c) => (
-                  <th
-                    key={c.key}
-                    scope="col"
-                    className="border-l border-white/[0.1] px-4 py-3.5 text-center font-semibold text-ink"
-                  >
-                    {c.label}
-                    {"note" in c && (
-                      <span className="block text-[11.5px] font-medium text-muted">
-                        {c.note}
-                      </span>
-                    )}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {ROWS.map((r) => (
-                <tr key={r.name} className="border-t border-white/[0.1]">
-                  <th
-                    scope="row"
-                    className="px-5 py-4 text-left font-medium text-ink"
-                  >
-                    {r.name}
-                    {r.sub && (
-                      <span className="block text-[12px] font-normal text-muted">
-                        {r.sub}
-                      </span>
-                    )}
-                  </th>
-                  {COLS.map((c) => (
-                    <td
-                      key={c.key}
-                      className="border-l border-white/[0.1] px-4 py-4 text-center tabular-nums text-body"
-                    >
-                      {cell(r, c.key)}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-              <tr className="border-t border-white/[0.1]">
-                <th
-                  scope="row"
-                  className="px-5 py-4 text-left font-semibold text-ink"
-                >
-                  Total
-                </th>
-                {COLS.map((c) => (
-                  <td
-                    key={c.key}
-                    className="border-l border-white/[0.1] px-4 py-4 text-center font-semibold tabular-nums text-ink"
-                  >
-                    {cell(TOTAL, c.key)}
-                  </td>
-                ))}
-              </tr>
-            </tbody>
-          </table>
         </div>
 
-        {/* phones: a card per section */}
-        <ul className="mt-4 grid gap-3 md:hidden">
-          {ROWS.map((r) => (
-            <li
-              key={r.name}
-              className="relative rounded-[4px] border border-white/[0.1] bg-surface p-4"
-            >
-              <div className="flex items-center gap-3">
-                <span className="grid size-9 shrink-0 place-items-center rounded-[3px] bg-accent-soft text-accent">
-                  <r.Icon size={16} aria-hidden />
+        <div
+          id="pattern-panel"
+          role="tabpanel"
+          aria-labelledby={`pattern-tab-${paper.id}`}
+          className="mx-auto max-w-[1040px]"
+        >
+          {/* the totals */}
+          <ul className="mt-5 grid grid-cols-2 gap-3 lg:mt-6 lg:grid-cols-4 lg:gap-4">
+            {[
+              { k: "Questions", v: total.questions, Icon: FileQuestion },
+              { k: "Duration", v: `${paper.minutes} min`, Icon: Clock },
+              { k: "Total marks", v: total.marks, Icon: Trophy },
+              { k: "Question type", v: "MCQs", Icon: ListChecks },
+            ].map(({ k, v, Icon }) => (
+              <li
+                key={k}
+                className="flex items-center gap-3 rounded-[4px] bg-accent p-3 text-white sm:p-4"
+              >
+                <span className="grid size-10 shrink-0 place-items-center rounded-[3px] bg-white/15 ring-1 ring-white/25">
+                  <Icon size={19} aria-hidden />
                 </span>
-                <div>
-                  <p className="font-display text-[16px] font-medium leading-tight text-ink">
-                    {r.name}
-                  </p>
-                  {r.sub && <p className="text-[12px] text-muted">{r.sub}</p>}
-                </div>
-              </div>
-              {/* the three figures that matter, plain, then the
-                  difficulty split as one quiet line */}
-              <dl className="mt-4 grid grid-cols-3 divide-x divide-white/[0.1] border-y border-white/[0.1] py-3 text-center">
-                {(
-                  [
-                    { k: "Questions", v: r.questions },
-                    { k: "Marks", v: r.marks },
-                    { k: "Minutes", v: r.minutes },
-                  ] as const
-                ).map((st) => (
-                  <div key={st.k} className="flex flex-col-reverse">
-                    <dt className="text-[11.5px] text-muted">{st.k}</dt>
-                    <dd className="font-display text-[20px] font-medium leading-tight text-ink">
-                      {st.v}
-                    </dd>
+                <span>
+                  <span className="block text-[12px] text-white/85 sm:text-[13px]">
+                    {k}
+                  </span>
+                  <span className="block font-display text-[20px] font-medium leading-tight sm:text-[24px]">
+                    {v}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          {/* the sections, each level a row */}
+          <div className="mt-4 grid gap-4">
+            {sections.map((s) => (
+              <article
+                key={s.name}
+                className="overflow-hidden rounded-[4px] border border-white/[0.1] bg-surface"
+              >
+                <header className="flex items-center gap-3 border-b border-white/[0.1] bg-sunken px-4 py-3.5 sm:px-5">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-[3px] bg-accent-soft text-accent">
+                    <s.Icon size={17} aria-hidden />
+                  </span>
+                  <div className="min-w-0 flex-1 sm:flex sm:items-center sm:justify-between sm:gap-3">
+                    <h3 className="font-display text-[17px] font-medium leading-tight text-ink sm:text-[18px]">
+                      {s.name}
+                    </h3>
+                    <p className="mt-0.5 text-[13px] tabular-nums text-body sm:mt-0 sm:shrink-0 sm:text-[14px]">
+                      <b className="font-semibold text-ink">{s.questions}</b>{" "}
+                      questions ·{" "}
+                      <b className="font-semibold text-ink">{s.marks}</b> marks
+                    </p>
                   </div>
-                ))}
-              </dl>
-              <p className="mt-3 text-[12.5px] text-body">
-                <span className="font-semibold text-ink">{r.easy}</span> easy ·{" "}
-                <span className="font-semibold text-ink">{r.medium}</span>{" "}
-                medium ·{" "}
-                <span className="font-semibold text-ink">{r.hard}</span>{" "}
-                difficult
-              </p>
-            </li>
-          ))}
-        </ul>
+                </header>
+
+                {/* desktop column heads */}
+                <div className="hidden grid-cols-[130px_1fr_130px_90px_80px] gap-4 px-5 pt-3 text-[11.5px] font-semibold uppercase tracking-[0.08em] text-muted md:grid">
+                  <span>Level</span>
+                  <span>Topics</span>
+                  <span>Marking</span>
+                  <span className="text-right">Questions</span>
+                  <span className="text-right">Marks</span>
+                </div>
+
+                <ul>
+                  {LEVELS.map((l) => {
+                    const q = s[l.key];
+                    const m = paper.marking[l.key];
+                    return (
+                      <li
+                        key={l.key}
+                        className="border-t border-white/[0.06] px-4 py-3.5 first:border-t-0 sm:px-5 md:grid md:grid-cols-[130px_1fr_130px_90px_80px] md:items-start md:gap-4"
+                      >
+                        <div className="flex items-center justify-between md:contents">
+                          <span className="inline-flex items-center gap-2 text-[14px] font-semibold text-ink">
+                            <span
+                              aria-hidden
+                              className={`size-2 rounded-full ${l.dot}`}
+                            />
+                            {l.label}
+                          </span>
+                          {/* phones: the figures beside the level */}
+                          <span className="text-[13px] tabular-nums text-body md:hidden">
+                            {q} Q · {marksEach(m)} ·{" "}
+                            <b className="font-semibold text-ink">
+                              {q * m} marks
+                            </b>
+                          </span>
+                        </div>
+                        <p className="mt-1.5 text-[13.5px] leading-[1.55] text-body md:col-start-2 md:row-start-1 md:mt-0">
+                          {s.levels[l.key].join(" · ")}
+                        </p>
+                        <span className="hidden text-[13.5px] text-body md:block">
+                          {marksEach(m)}
+                        </span>
+                        <span className="hidden text-right text-[14px] tabular-nums text-ink md:block">
+                          {q}
+                        </span>
+                        <span className="hidden text-right text-[14px] font-semibold tabular-nums text-ink md:block">
+                          {q * m}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

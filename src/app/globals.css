@@ -169,17 +169,6 @@ html {
 }
 
 /* the uGNET hero's beams of light: a slow sway from their top ends */
-/* the uGNET portal showcase: the red line under the current tab, filling
-   for as long as that screen stays up */
-@keyframes portal-tab {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
 @keyframes beam {
   from {
     transform: scaleY(0.9);

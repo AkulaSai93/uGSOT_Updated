@@ -3,7 +3,6 @@ import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { UgnetHero } from "@/components/ugnet/UgnetHero";
 import { UgnetTracks } from "@/components/ugnet/UgnetTracks";
-import { UgnetWho } from "@/components/ugnet/UgnetWho";
 import { UgnetPattern } from "@/components/ugnet/UgnetPattern";
 import { Admission } from "@/components/sections/Admission";
 import { Scholarships } from "@/components/sections/Scholarships";
@@ -24,7 +23,6 @@ export default function UgnetPage() {
       <main className="relative z-10 min-h-svh flex-1 bg-canvas">
         <UgnetHero />
         <UgnetTracks />
-        <UgnetWho />
         <UgnetPattern />
         {/* the home page's admission process design, with uGNET's own four
             steps (sot.upgrad.com/uGNET); its id is the target of the page's
