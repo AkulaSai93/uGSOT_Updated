@@ -165,17 +165,27 @@ function Lead({ children }: { children: ReactNode }) {
 
 type LogoRef = { src: string; w: number; h: number; alt: string };
 
-const ml = (file: string, w: number, alt: string): LogoRef => ({
+const ml = (file: string, w: number, alt: string, h = 120): LogoRef => ({
   src: `/images/pathways/mentors/logos/${file}.webp`,
   w,
-  h: 120,
+  h,
   alt,
 });
 /** mentor companies that have no logo in Team.tsx */
 const ML = {
-  mosaic: ml("mosaic-wellness", 435, "Mosaic Wellness"),
+  mpPharma: ml("mp-pharmaceuticals", 180, "MP Pharmaceuticals"),
+  sharkTank: ml("shark-tank-india", 183, "Shark Tank India", 240),
+  mosaic: ml("mosaic-wellness", 450, "Mosaic Wellness"),
+  mesa: ml("mesa", 353, "Mesa School of Business"),
+  ef: ml("entrepreneurs-first", 246, "Entrepreneurs First"),
+  ea: ml("ea", 120, "Electronic Arts"),
   olyv: ml("olyv", 252, "Olyv"),
-  bucketlistt: ml("bucketlistt", 537, "Bucketlistt"),
+  oto: ml("oto", 311, "OTO"),
+  bucketlistt: ml("bucketlistt", 538, "Bucketlistt"),
+  argusoft: ml("argusoft", 456, "Argusoft"),
+  rai: ml("rai", 135, "Rai"),
+  nasscom: ml("nasscom", 851, "nasscom"),
+  stripe: ml("stripe", 288, "Stripe"),
 };
 
 const MENTORS: {
@@ -194,27 +204,28 @@ const MENTORS: {
     url: "https://www.linkedin.com/in/aditya-nema17/",
     photo: "/images/pathways/mentors/aditya-nema.webp",
     square: true,
-    logos: [ML.mosaic],
+    logos: [ML.mpPharma, ML.sharkTank, ML.mosaic],
   },
   {
     name: "Param Jain",
     url: "https://www.linkedin.com/in/param-jain/",
     photo: "/images/pathways/mentors/param-jain.webp",
     square: true,
+    logos: [ML.mesa, ML.ef, ML.ea],
   },
   {
     name: "Anamaya Shah",
     url: "https://www.linkedin.com/in/anamayashah/",
     photo: "/images/pathways/mentors/anamaya-shah.webp",
     square: true,
-    logos: [ML.olyv],
+    logos: [ML.olyv, ML.oto],
   },
   {
     name: "Dhruvil Modi",
     url: "https://www.linkedin.com/in/modi-dhruvil/",
     photo: "/images/pathways/mentors/dhruvil-modi.webp",
     square: true,
-    logos: [ML.bucketlistt],
+    logos: [ML.bucketlistt, ML.argusoft],
   },
   {
     name: "Abhishek Srivastava",
@@ -246,6 +257,7 @@ const MENTORS: {
     url: "https://www.linkedin.com/in/gauravmittal-productstrategy-productledgrowth-productmanagement/",
     photo: "/images/pathways/mentors/gaurav-mittal.webp",
     square: true,
+    logos: [ML.rai, ML.nasscom, ML.stripe],
   },
 ];
 
@@ -351,15 +363,20 @@ function Startup() {
                             alt={c.alt}
                             width={c.w}
                             height={c.h}
-                            className={`${c.w / c.h < 1.6 ? "h-[18px]" : "h-[13px]"} w-auto max-w-[64px] object-contain opacity-80 brightness-0 invert`}
+                            className={`${c.w / c.h < 1 ? "h-[28px]" : c.w / c.h < 1.6 ? "h-[18px]" : c.w / c.h < 2.1 ? "h-[17px]" : "h-[13px]"} w-auto max-w-[64px] object-contain opacity-80 brightness-0 invert`}
                           />
                         ))}
                       </span>
                     )
                   );
                 })()}
-                <span className="mt-auto inline-flex items-center gap-1.5 pt-3 text-[12px] text-white/55 transition-colors group-hover:text-white">
-                  <LinkedInIcon /> LinkedIn
+                {/* LinkedIn's own blue: its brand blue on the mark, and the
+                    lighter blue it uses for links on dark grounds */}
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-3 text-[12px] font-medium text-[#70b5f9] transition-colors group-hover:text-[#a8d4ff]">
+                  <span className="grid size-[16px] place-items-center rounded-[3px] bg-[#0a66c2] text-white [&>svg]:size-[10px]">
+                    <LinkedInIcon />
+                  </span>
+                  LinkedIn
                 </span>
               </a>
             </li>

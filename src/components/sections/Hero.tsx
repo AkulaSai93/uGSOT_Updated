@@ -111,7 +111,9 @@ export function Hero() {
       // transparent, on the page's near-black ground
       className="relative bg-transparent text-white"
     >
-      <div className="relative isolate h-[calc(100svh-var(--top-h))] min-h-[640px] overflow-clip">
+      {/* phones: a shorter hero with a small foot, so the copy sits where it
+          did and the film under it comes up */}
+      <div className="relative isolate h-[calc(100svh-var(--top-h))] min-h-[640px] overflow-clip max-sm:h-[calc(100svh-var(--top-h)-clamp(32px,6svh,64px)-1.25rem)] max-sm:min-h-[600px]">
         {/* the bubbles: the particle scene (SceneStage), behind everything,
             held as a swirling cloud on the right on desktop, above the copy
             on phones */}
@@ -151,7 +153,7 @@ export function Hero() {
             desktop: one column on the left, bottom-aligned: the
             headline, the description, uGNET and the facts, the calls and
             the logos; phones: the same order, the logos last */}
-        <div className="container-page relative z-10 flex h-full flex-col justify-end pb-[clamp(32px,6svh,64px)] pt-[clamp(64px,10svh,96px)] max-sm:pb-[calc(clamp(32px,6svh,64px)+2.75rem)] lg:justify-end lg:pb-[clamp(40px,7vh,72px)] lg:pt-[88px]">
+        <div className="container-page relative z-10 flex h-full flex-col justify-end pb-[clamp(32px,6svh,64px)] pt-[clamp(64px,10svh,96px)] max-sm:pb-6 lg:justify-end lg:pb-[clamp(40px,7vh,72px)] lg:pt-[88px]">
           <div className="lg:flex lg:flex-col lg:items-start">
             <div className="lg:contents">
               {/* the words are the heading's real text, one mask each */}
