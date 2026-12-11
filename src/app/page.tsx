@@ -56,8 +56,8 @@ export default function Home() {
           <Leaders />
         </div>
         <Scholarships />
-        <CampusFestivals />
         <Spotlight />
+        <CampusFestivals />
         <News />
         <BrochureBook />
         <Testimonials />

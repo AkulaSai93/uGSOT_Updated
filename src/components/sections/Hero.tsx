@@ -151,7 +151,7 @@ export function Hero() {
             desktop: one column on the left, bottom-aligned: the
             headline, the description, uGNET and the facts, the calls and
             the logos; phones: the same order, the logos last */}
-        <div className="container-page relative z-10 flex h-full flex-col justify-end pb-[clamp(32px,6svh,64px)] pt-[clamp(64px,10svh,96px)] lg:justify-end lg:pb-[clamp(40px,7vh,72px)] lg:pt-[88px]">
+        <div className="container-page relative z-10 flex h-full flex-col justify-end pb-[clamp(32px,6svh,64px)] pt-[clamp(64px,10svh,96px)] max-sm:pb-[calc(clamp(32px,6svh,64px)+2.75rem)] lg:justify-end lg:pb-[clamp(40px,7vh,72px)] lg:pt-[88px]">
           <div className="lg:flex lg:flex-col lg:items-start">
             <div className="lg:contents">
               {/* the words are the heading's real text, one mask each */}
@@ -217,7 +217,7 @@ export function Hero() {
 
               <div
                 data-reveal="fade"
-                className="mt-[clamp(1.25rem,2.8vh,1.5rem)] flex flex-row items-stretch gap-2.5 max-sm:[&>span]:min-w-0 max-sm:[&>span]:flex-1 sm:items-center sm:gap-3"
+                className="mt-[clamp(1.25rem,2.8vh,1.5rem)] flex flex-row max-sm:mt-4 items-stretch gap-2.5 max-sm:[&>span]:min-w-0 max-sm:[&>span]:flex-1 sm:items-center sm:gap-3"
               >
                 <Magnetic>
                   <GlowButton

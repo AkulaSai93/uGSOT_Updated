@@ -7,7 +7,7 @@ import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { Globe, MonitorPlay, Plane, Route, Users, X } from "lucide-react";
 import { lenis } from "@/components/motion/SmoothScroll";
-import { LinkedInIcon } from "@/components/sections/Team";
+import { LinkedInIcon, companyLogos } from "@/components/sections/Team";
 
 gsap.registerPlugin(useGSAP);
 
@@ -163,18 +163,38 @@ function Lead({ children }: { children: ReactNode }) {
 
 /* ------------------------------------------------------------ Founder */
 
+type LogoRef = { src: string; w: number; h: number; alt: string };
+
+const ml = (file: string, w: number, alt: string): LogoRef => ({
+  src: `/images/pathways/mentors/logos/${file}.webp`,
+  w,
+  h: 120,
+  alt,
+});
+/** mentor companies that have no logo in Team.tsx */
+const ML = {
+  mosaic: ml("mosaic-wellness", 435, "Mosaic Wellness"),
+  olyv: ml("olyv", 252, "Olyv"),
+  bucketlistt: ml("bucketlistt", 537, "Bucketlistt"),
+};
+
 const MENTORS: {
   name: string;
   url: string;
   photo?: string;
   /** a square headshot (not a cut-out): centred, not top-aligned */
   square?: boolean;
+  /** their companies' logos (white, in public/images/pathways/mentors/
+   *  logos), from public mentions (Dec 2026); the Industry Bigwigs among
+   *  them take theirs from Team.tsx instead */
+  logos?: LogoRef[];
 }[] = [
   {
     name: "Aditya Nema",
     url: "https://www.linkedin.com/in/aditya-nema17/",
     photo: "/images/pathways/mentors/aditya-nema.webp",
     square: true,
+    logos: [ML.mosaic],
   },
   {
     name: "Param Jain",
@@ -187,12 +207,14 @@ const MENTORS: {
     url: "https://www.linkedin.com/in/anamayashah/",
     photo: "/images/pathways/mentors/anamaya-shah.webp",
     square: true,
+    logos: [ML.olyv],
   },
   {
     name: "Dhruvil Modi",
     url: "https://www.linkedin.com/in/modi-dhruvil/",
     photo: "/images/pathways/mentors/dhruvil-modi.webp",
     square: true,
+    logos: [ML.bucketlistt],
   },
   {
     name: "Abhishek Srivastava",
@@ -313,7 +335,30 @@ function Startup() {
                 <span className="mt-3 text-[14px] font-semibold leading-tight">
                   {m.name}
                 </span>
-                <span className="mt-2 inline-flex items-center gap-1.5 text-[12px] text-white/55 transition-colors group-hover:text-white">
+                {/* where they have worked: the same white logos as the
+                    Industry Bigwigs cards, current company first */}
+                {(() => {
+                  const logos = companyLogos(m.name).length
+                    ? companyLogos(m.name)
+                    : (m.logos ?? []);
+                  return (
+                    logos.length > 0 && (
+                      <span className="mt-2.5 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5">
+                        {logos.slice(0, 4).map((c) => (
+                          <Image
+                            key={c.src}
+                            src={c.src}
+                            alt={c.alt}
+                            width={c.w}
+                            height={c.h}
+                            className={`${c.w / c.h < 1.6 ? "h-[18px]" : "h-[13px]"} w-auto max-w-[64px] object-contain opacity-80 brightness-0 invert`}
+                          />
+                        ))}
+                      </span>
+                    )
+                  );
+                })()}
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-3 text-[12px] text-white/55 transition-colors group-hover:text-white">
                   <LinkedInIcon /> LinkedIn
                 </span>
               </a>

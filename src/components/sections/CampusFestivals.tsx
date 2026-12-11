@@ -9,7 +9,7 @@ import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /**
- * Campus Events (home page, before In the Spotlight): the festivals our two
+ * Campus Events (home page, after In the Spotlight): the festivals our two
  * campuses celebrate, as one row of large photo cards.
  *
  * Desktop (lg+): the section pins for a while and scrolling down carries the

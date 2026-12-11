@@ -25,38 +25,57 @@ export function HeroFacts({
   tone?: "light" | "dark";
 }) {
   const dark = tone === "dark";
+  const exam = FACTS[1];
   return (
-    <dl
-      className={`flex items-stretch gap-x-8 text-left sm:gap-x-10 ${className}`}
-    >
-      {FACTS.map((fact, i) => (
-        <div
-          key={fact.label}
-          /* the two cells sit side by side at every width, with a rule
-             between them */
-          className={
-            i > 0
-              ? `border-l pl-8 sm:pl-10 ${dark ? "border-white/10" : "border-black/[0.08]"}`
-              : undefined
-          }
+    <>
+      {/* phones: the exam alone, on one line, so the buttons and logos
+          under it sit higher */}
+      <p
+        className={`whitespace-nowrap text-left text-[13px] leading-none sm:hidden ${dark ? "text-white/60" : "text-muted"} ${className}`}
+      >
+        <span className="text-[10px] font-semibold tracking-[0.12em]">
+          {exam.label}
+        </span>
+        {" : "}
+        {/* the date and the mode in one face, colour, weight and size */}
+        <span
+          className={`font-display text-[15px] font-medium ${dark ? "text-white" : "text-ink"}`}
         >
-          <dt
-            className={`whitespace-nowrap text-[9.5px] font-semibold tracking-[0.12em] ${dark ? "text-white/60" : "text-muted"} lg:text-[10.5px] lg:tracking-[0.14em]`}
+          {exam.value} ({exam.note})
+        </span>
+      </p>
+      <dl
+        className={`flex items-stretch gap-x-8 text-left max-sm:hidden sm:gap-x-10 ${className}`}
+      >
+        {FACTS.map((fact, i) => (
+          <div
+            key={fact.label}
+            /* the two cells sit side by side at every width, with a rule
+             between them */
+            className={
+              i > 0
+                ? `border-l pl-8 sm:pl-10 ${dark ? "border-white/10" : "border-black/[0.08]"}`
+                : undefined
+            }
           >
-            {fact.label}
-          </dt>
-          <dd
-            className={`mt-1 whitespace-nowrap font-display text-[15px] font-medium leading-none ${dark ? "text-white" : "text-ink"} lg:mt-1 lg:text-[16px]`}
-          >
-            {fact.value}
-          </dd>
-          <p
-            className={`mt-1 text-[11.5px] ${dark ? "text-white/60" : "text-muted"} lg:mt-1 lg:text-[11.5px]`}
-          >
-            {fact.note}
-          </p>
-        </div>
-      ))}
-    </dl>
+            <dt
+              className={`whitespace-nowrap text-[9.5px] font-semibold tracking-[0.12em] ${dark ? "text-white/60" : "text-muted"} lg:text-[10.5px] lg:tracking-[0.14em]`}
+            >
+              {fact.label}
+            </dt>
+            <dd
+              className={`mt-1 whitespace-nowrap font-display text-[15px] font-medium leading-none ${dark ? "text-white" : "text-ink"} lg:mt-1 lg:text-[16px]`}
+            >
+              {fact.value}
+            </dd>
+            <p
+              className={`mt-1 text-[11.5px] ${dark ? "text-white/60" : "text-muted"} lg:mt-1 lg:text-[11.5px]`}
+            >
+              {fact.note}
+            </p>
+          </div>
+        ))}
+      </dl>
+    </>
   );
 }

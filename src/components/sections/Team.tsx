@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
 
 /**
- * "Industry Bigwigs" (right after the faculty wall): the people behind the
+ * "Mentored by Industry Bigwigs" (right after the faculty wall): the people behind the
  * school, as a deck of tall portrait
  * cards. Five show at once, flat and overlapping: the front card in the
  * middle, the ones either side smaller, dimmer and turned slightly inward.
@@ -264,6 +264,18 @@ export function LinkedInIcon() {
 
 const isLogo = (c: string): c is LogoKey => c in LOGOS;
 
+/** a Bigwig's companies that have a logo, current first, with each one's
+ *  file, size and name (the Founder popup's mentor cards use these too) */
+export function companyLogos(name: string) {
+  const m = TEAM.find((t) => t.name === name);
+  return (m?.companies ?? []).filter(isLogo).map((c) => ({
+    src: `/images/team/logos/${c}.webp`,
+    w: LOGOS[c][0],
+    h: LOGOS[c][1],
+    alt: NAMES[c],
+  }));
+}
+
 /** one company in the top row: its white logo, square marks a touch taller
  *  so they weigh the same as wordmarks; or its name in small capitals */
 function Company({ c, many }: { c: string; many: boolean }) {
@@ -383,7 +395,8 @@ export function Team() {
           {/* same voice as the faculty heading above it */}
           <div className="mx-auto max-w-[820px] text-center">
             <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-normal leading-[1.25] tracking-[-0.02em] text-white">
-              Industry <span className="font-accent text-accent">Bigwigs</span>
+              Mentored by Industry{" "}
+              <span className="font-accent text-accent">Bigwigs</span>
             </h2>
             <p
               data-intro
@@ -418,7 +431,7 @@ export function Team() {
             }}
             role="region"
             aria-roledescription="carousel"
-            aria-label="Industry Bigwigs"
+            aria-label="Mentored by Industry Bigwigs"
           >
             {TEAM.map((m, i) => {
               // the shortest way round to the front card
