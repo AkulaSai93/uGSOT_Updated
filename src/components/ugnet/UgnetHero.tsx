@@ -8,7 +8,7 @@ import { heroIntro } from "@/lib/motion";
 import { ArrowRight, Phone } from "lucide-react";
 import { GlowButton } from "@/components/site/GlowButton";
 import { PHONE } from "@/components/site/contact";
-import { ExamConsole } from "./ExamConsole";
+import { PortalShowcase } from "./PortalShowcase";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -16,8 +16,8 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  * The uGNET page's hero, set like the test it introduces: beams of red
  * light falling from above onto a centred headline (the site's sans, then
  * its red italic accent), the line under it, the two calls and the
- * eligibility, and under them the exam portal itself (ExamConsole): the
- * computer-based test screen a candidate sits in front of, tilted back
+ * eligibility, and under them the exam portal itself (PortalShowcase): the
+ * real portal's screens in a browser window, tilted back
  * as if on a desk and straightening up as the page scrolls, its foot
  * fading into the page.
  *
@@ -160,7 +160,7 @@ export function UgnetHero() {
           className="relative origin-bottom [transform-style:preserve-3d]"
         >
           <div className="@container [mask-image:linear-gradient(180deg,#000_82%,transparent_100%)] max-sm:w-[720px]">
-            <ExamConsole />
+            <PortalShowcase />
           </div>
         </div>
 

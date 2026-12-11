@@ -312,7 +312,8 @@ const ADYPU: Achievement[] = [
 const SECONDS_PER_CARD = 2;
 
 /**
- * Proof images from the sheet's links (Drive files and LinkedIn posts), in
+ * Proof images from the sheet's links (Drive files and LinkedIn posts, or the
+ * student's LinkedIn profile photo when the proof has none), in
  * /images/achievements. Team wins share one photo. Certificates are shown
  * whole (contain) on a paper ground; photos fill the frame. Students with no
  * usable image keep the red result panel.
@@ -349,6 +350,12 @@ const PHOTOS: Record<string, string> = {
   "Aditya Chaudhari": "ideathon",
   "Nainsy Mishra": "nainsy-mishra",
   "Adhyansh Bhandari": "adhyansh-bhandari",
+  // LinkedIn profile photos, for students whose proof link has no photo
+  "Ayush Kumar": "ayush-kumar",
+  "Bhupendra Saini": "bhupendra-saini",
+  "Shubham Ashok Gaike": "shubham-gaike",
+  // from the Instagram post in the sheet
+  "Devraj Singh": "devraj-singh",
 };
 
 const CERTS: Record<string, string> = {

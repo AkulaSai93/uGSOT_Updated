@@ -232,7 +232,7 @@ const TEAM: Member[] = [
   },
 ];
 
-const AUTO_MS = 3000;
+const AUTO_MS = 2000;
 
 /** where a card sits for its offset from the front one (-2 … 2): sideways
  *  as a share of its own width, turned inward, its size and its dimming */
@@ -432,7 +432,7 @@ export function Team() {
                     setPaused(true);
                     go(i);
                   }}
-                  className={`absolute inset-0 transition-[transform,opacity,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${front ? "" : "cursor-pointer"}`}
+                  className={`absolute inset-0 transition-[transform,opacity,filter] duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${front ? "" : "cursor-pointer"}`}
                   style={{
                     transform: p.transform,
                     opacity: p.opacity,

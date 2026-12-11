@@ -189,7 +189,7 @@ export function CampusHero({ campus }: { campus: Campus }) {
                           <span key={i}>
                             {i > 0 && " "}
                             {on ? (
-                              <span className="font-accent text-[#ff5a3c]">{w}</span>
+                              <span className="font-accent text-accent">{w}</span>
                             ) : (
                               w
                             )}

@@ -22,8 +22,8 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  * One dark screen tall on desktop: a huge stacked headline on the left
  * ("ADMISSIONS / OPEN / 2026", the year in upGrad red), the welcome line and
  * the two calls at its foot; on the right, a tilted wall of portrait photo
- * cards (the photos from the home page's cards) in five columns that
- * drift up and down at their own pace, alternating direction. The photos are
+ * cards (the home page's card photos and students' event photos) in five
+ * columns that drift up and down at their own pace, alternating direction. The photos are
  * shuffled on every visit, so the wall is different each time. The eligibility
  * sits bottom right as a short list of checks.
  *
@@ -42,8 +42,10 @@ const ELIGIBILITY = [
 
 type Photo = string;
 
-/** the card photos: only the photos the home page's own cards use (pathways,
- *  specialisations, legacy, ICPC), no testimonial or campus photos */
+/** the card photos: the home page's own card photos (pathways,
+ *  specialisations, legacy, ICPC) and the students' event photos from the
+ *  Student Achievements strip (no certificates, profile photos, testimonial
+ *  or campus photos). 30 photos for the wall's 25 cards, so none repeats. */
 const PHOTOS: Photo[] = [
   "/images/pathways/career.jpg",
   "/images/pathways/research.jpg",
@@ -58,6 +60,23 @@ const PHOTOS: Photo[] = [
   "/images/legacy/learners-clean.webp",
   "/images/legacy/placements-clean.webp",
   "/images/icpc/team.webp",
+  "/images/achievements/hacktoberfest-team.webp",
+  "/images/achievements/utkarsh-tuwani.webp",
+  "/images/achievements/sakcham-goyal.webp",
+  "/images/achievements/rishabh-raj.webp",
+  "/images/achievements/krishna-gupta.webp",
+  "/images/achievements/uselessathon.webp",
+  "/images/achievements/chess-jivhesh.webp",
+  "/images/achievements/chess-radha.webp",
+  "/images/achievements/chess-saksham.webp",
+  "/images/achievements/chess-deepesh.webp",
+  "/images/achievements/startup-track-1.webp",
+  "/images/achievements/startup-track-2.webp",
+  "/images/achievements/verve-vortex.webp",
+  "/images/achievements/techverse.webp",
+  "/images/achievements/ideathon.webp",
+  "/images/achievements/nainsy-mishra.webp",
+  "/images/achievements/adhyansh-bhandari.webp",
 ];
 
 const COLUMNS = 5;
