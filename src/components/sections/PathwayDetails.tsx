@@ -115,15 +115,17 @@ function Block({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-/** the eight semesters, two to a year, as a four-year journey */
+/** the eight semesters, two to a year, as a four-year journey: on phones a
+ *  row of year cards that scrolls sideways (the next one peeking in), from
+ *  sm a grid */
 function Journey({ themes, note }: { themes: string[]; note?: string }) {
   return (
     <>
-      <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <ol className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto overscroll-x-contain px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
         {[0, 1, 2, 3].map((y) => (
           <li
             key={y}
-            className="rounded-[4px] border border-white/10 bg-white/[0.02] p-4"
+            className="w-[82%] shrink-0 snap-start rounded-[4px] border border-white/10 bg-white/[0.02] p-4 sm:w-auto"
           >
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-accent">
               Year {y + 1}
