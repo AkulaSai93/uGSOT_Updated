@@ -63,6 +63,7 @@ const LOGOS = {
   meta: [596, 120],
   microsoft: [554, 120],
   netflix: [446, 120],
+  netskope: [779, 120],
   nokia: [508, 120],
   oracle: [267, 36],
   salesforce: [171, 120],
@@ -110,6 +111,7 @@ const NAMES: Record<LogoKey, string> = {
   meta: "Meta",
   microsoft: "Microsoft",
   netflix: "Netflix",
+  netskope: "Netskope",
   nokia: "Nokia",
   oracle: "Oracle",
   salesforce: "Salesforce",
@@ -229,6 +231,15 @@ const TEAM: Member[] = [
     img: "manan-puri",
     companies: ["s4g", "ubs", "mercer", "spglobal"],
     linkedin: li("mananpuri"),
+  },
+  {
+    name: "Max Li",
+    role: "Software Engineer II at Amazon",
+    // the portrait from the SOT Website Figma file (node 668:2)
+    img: "max-li",
+    companies: ["amazon", "netskope"],
+    // TODO: the link given was linkedin.com's home page; swap in his profile
+    linkedin: "https://www.linkedin.com/",
   },
 ];
 
