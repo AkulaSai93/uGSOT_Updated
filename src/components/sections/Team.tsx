@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
 
 /**
- * "Mentored by Industry Bigwigs" (right after the faculty wall): the people behind the
+ * "Mentored by MAANG Leaders" (right after the faculty wall): the people behind the
  * school, as a deck of tall portrait
  * cards. Five show at once, flat and overlapping: the front card in the
  * middle, the ones either side smaller, dimmer and turned slightly inward.
@@ -406,8 +406,8 @@ export function Team() {
           {/* same voice as the faculty heading above it */}
           <div className="mx-auto max-w-[820px] text-center">
             <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-normal leading-[1.25] tracking-[-0.02em] text-white">
-              Mentored by Industry{" "}
-              <span className="font-accent text-accent">Bigwigs</span>
+              Mentored by{" "}
+              <span className="font-accent text-accent">MAANG Leaders</span>
             </h2>
             <p
               data-intro
@@ -442,7 +442,7 @@ export function Team() {
             }}
             role="region"
             aria-roledescription="carousel"
-            aria-label="Mentored by Industry Bigwigs"
+            aria-label="Mentored by MAANG Leaders"
           >
             {TEAM.map((m, i) => {
               // the shortest way round to the front card
