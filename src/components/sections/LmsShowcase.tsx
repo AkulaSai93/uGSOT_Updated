@@ -286,15 +286,20 @@ export function LmsShowcase() {
               ref={words}
               className="mx-auto max-w-[440px] text-center lg:mx-0 lg:max-w-[min(600px,46vw)] lg:text-left"
             >
-              {/* the word, giant and fading out at its foot */}
-              <h2
-                data-no-split
-                className="font-display text-[clamp(110px,min(19vw,30vh),300px)] font-semibold leading-[0.9] tracking-[-0.06em]"
-              >
-                <span className="bg-[linear-gradient(180deg,#ffd2d4,#ff2a33_45%,rgb(255_42_51/0.12)_100%)] bg-clip-text pb-[0.08em] text-transparent">
-                  LMS
+              {/* the heading, then the word, giant and fading out at its foot */}
+              <h2 data-no-split className="font-display">
+                <span className="block text-[clamp(1.5rem,2.6vw,2.5rem)] font-medium leading-[1.15] tracking-[-0.03em] text-white">
+                  Super personalised{" "}
+                  <span className="font-accent text-[#ffd2d4]">AI-first</span> LMS
                 </span>
-                <span className="sr-only">: the {LMS_NAME}</span>
+                <span
+                  aria-hidden
+                  className="mt-1 block text-[clamp(110px,min(19vw,30vh),300px)] font-semibold leading-[0.9] tracking-[-0.06em] lg:mt-2"
+                >
+                  <span className="bg-[linear-gradient(180deg,#ffd2d4,#ff2a33_45%,rgb(255_42_51/0.12)_100%)] bg-clip-text pb-[0.08em] text-transparent">
+                    LMS
+                  </span>
+                </span>
               </h2>
               {/* two lines from xl, where there is room */}
               <p className="mx-auto mt-3 max-w-[400px] text-[clamp(15px,1.2vw,18px)] leading-[1.55] text-white/60 lg:mx-0 lg:mt-6 lg:max-w-[400px] xl:max-w-none">

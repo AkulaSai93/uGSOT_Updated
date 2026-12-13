@@ -1,5 +1,4 @@
 import { BestOfBoth } from "@/components/sections/BestOfBoth";
-import { CampusFestivals } from "@/components/sections/CampusFestivals";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { Hero } from "@/components/sections/Hero";
@@ -11,7 +10,6 @@ import { Mentors } from "@/components/sections/Mentors";
 import { Pathways } from "@/components/sections/Pathways";
 import { Curriculum } from "@/components/sections/Curriculum";
 import { LmsShowcase } from "@/components/sections/LmsShowcase";
-import { ICPC } from "@/components/sections/ICPC";
 import { Legacy } from "@/components/sections/Legacy";
 import { Campuses } from "@/components/sections/Campuses";
 import { StatesMap } from "@/components/sections/StatesMap";
@@ -40,24 +38,22 @@ export default function Home() {
           <CampusFilm />
           <AlumniCompanies />
           <MongoPartner />
+          <Pathways />
           <BestOfBoth />
           <Specializations />
           <Mentors />
           <Team />
           <Achievements />
-          <Pathways />
           <Curriculum />
           <LmsShowcase />
-          <ICPC />
+          <Admission />
           <Legacy />
           <Campuses />
           <StatesMap />
-          <Admission />
           <Leaders />
         </div>
         <Scholarships />
         <Spotlight />
-        <CampusFestivals />
         <News />
         <BrochureBook />
         <Testimonials />
