@@ -133,7 +133,7 @@ type Member = {
 
 const li = (id: string) => `https://www.linkedin.com/in/${id}/`;
 
-const TEAM: Member[] = [
+const MEMBERS: Member[] = [
   {
     name: "Harsh Agarwal",
     role: "Director of Product Management",
@@ -242,6 +242,22 @@ const TEAM: Member[] = [
     linkedin: "https://www.linkedin.com/",
   },
 ];
+
+/** MAANG order: Meta, Apple, Amazon, Netflix, Google */
+const MAANG = ["meta", "apple", "amazon", "netflix", "google"];
+
+/** each person's rank: the first MAANG company they have worked at, in
+ *  MAANG order; everyone else after them */
+const maangRank = (m: Member) =>
+  Math.min(
+    ...m.companies.map((c) => {
+      const i = MAANG.indexOf(c);
+      return i < 0 ? MAANG.length : i;
+    }),
+  );
+
+/** the mentors in MAANG order (a stable sort, so ties keep their order) */
+const TEAM = [...MEMBERS].sort((a, b) => maangRank(a) - maangRank(b));
 
 const AUTO_MS = 2000;
 

@@ -2,13 +2,13 @@ import Image from "next/image";
 
 /**
  * Company marks lifted from the uGSOT Catalyst page
- * (public/images/logos/*.png — intrinsic height 177px for all six).
+ * (public/images/logos/*.png — intrinsic height 177px for all).
  *
  * Colour handling is per-logo, decided by how much of each mark is dark enough
  * to vanish against the darkened video (share of opaque pixels below luma 90):
  *
  *   Google 0.3%, Flipkart 0.9%    -> keep brand colour as-is
- *   Accenture 99.5%, Goldman 100% -> `invert` to a white silhouette
+ *   Goldman 100% -> `invert` to a white silhouette
  *
  * Groww and Haptik are mixed: a bright coloured icon next to a dark wordmark.
  * Inverting the whole mark turned Groww's teal circle into a white blob, so
@@ -45,13 +45,6 @@ const LOGOS = [
     invert: false,
   },
   {
-    name: "Accenture",
-    file: "Accenture.png",
-    lightFile: "Accenture.png",
-    w: 623,
-    invert: true,
-  },
-  {
     name: "Groww",
     file: "Groww-onDark.png",
     lightFile: "Groww.png",
@@ -84,8 +77,6 @@ const MENTOR_LOGOS = [
   { name: "Cisco", file: "cisco", w: 165, h: 87, scale: 0.95 },
   { name: "Barclays", file: "barclays", w: 488, h: 84, scale: 0.7 },
   { name: "Hotstar", file: "hotstar", w: 299, h: 100, scale: 0.95 },
-  { name: "PhysicsWallah", file: "pw", w: 99, h: 100, scale: 1.1 },
-  { name: "iNeuron", file: "ineuron", w: 354, h: 90, scale: 0.85 },
 ] as const;
 
 /** "dark" = marks recoloured for a dark backdrop; "light" = original artwork. */

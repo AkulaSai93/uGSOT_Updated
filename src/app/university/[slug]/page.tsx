@@ -11,6 +11,7 @@ import { CampusRecognitions } from "@/components/campus/CampusRecognitions";
 // shared with the home page, as sot.upgrad.com's university pages repeat them
 import { AlumniCompanies } from "@/components/sections/AlumniCompanies";
 import { Mentors } from "@/components/sections/Mentors";
+import { Team } from "@/components/sections/Team";
 import { Scholarships } from "@/components/sections/Scholarships";
 import { Admission } from "@/components/sections/Admission";
 import { Faqs } from "@/components/sections/Faqs";
@@ -42,7 +43,9 @@ export default function CampusPage(props: PageProps<"/university/[slug]">) {
     <>
       <Navbar links={false} />
       {/* the page sits above the footer and slides up off it, as on the home page */}
-      <main className="relative z-10 min-h-svh flex-1 bg-canvas">
+      {/* phones: section headings only, as on the home page; descriptions
+          under them (marked data-intro) are hidden below md */}
+      <main className="relative z-10 min-h-svh flex-1 bg-canvas max-md:[&_[data-intro]]:hidden">
         {/* the campus is read from the URL inside Suspense, so the page's
             shell renders at once; the listed campuses are prerendered whole */}
         <Suspense fallback={null}>
@@ -70,6 +73,7 @@ async function Campus({
       <CampusRecognitions campus={campus} />
       <CampusAbout campus={campus} />
       <Mentors />
+      <Team />
       <CampusFees campus={campus} />
       <CampusLoans />
       <Scholarships />

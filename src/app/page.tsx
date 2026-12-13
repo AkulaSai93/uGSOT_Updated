@@ -10,6 +10,7 @@ import { Mentors } from "@/components/sections/Mentors";
 import { Pathways } from "@/components/sections/Pathways";
 import { Curriculum } from "@/components/sections/Curriculum";
 import { LmsShowcase } from "@/components/sections/LmsShowcase";
+import { ICPC } from "@/components/sections/ICPC";
 import { Legacy } from "@/components/sections/Legacy";
 import { Campuses } from "@/components/sections/Campuses";
 import { StatesMap } from "@/components/sections/StatesMap";
@@ -47,6 +48,7 @@ export default function Home() {
           <Curriculum />
           <LmsShowcase />
           <Admission />
+          <ICPC />
           <Legacy />
           <Campuses />
           <StatesMap />

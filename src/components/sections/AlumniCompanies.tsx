@@ -151,13 +151,6 @@ export const LOGOS: Logo[] = [
     crop: { w: 116.03, h: 119.98, l: -8.01, t: -10.31 },
   },
   {
-    name: "Accenture",
-    file: "accenture.png",
-    w: 168.195,
-    dark: true,
-    crop: { w: 100.12, h: 100.46, l: -0.06, t: -0.23 },
-  },
-  {
     name: "Infosys",
     file: "infosys.png",
     w: 110.459,

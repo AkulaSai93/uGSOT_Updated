@@ -13,6 +13,7 @@ import {
   ClipboardCheck,
   FilePen,
   House,
+  MapPin,
   MessageCircle,
   Newspaper,
   Phone,
@@ -152,6 +153,10 @@ export function Navbar({ links = true }: { links?: boolean } = {}) {
   const tl = useRef<gsap.core.Timeline | null>(null);
 
   const [open, setOpen] = useState(false);
+  // the menu is on screen: from opening until its closing animation ends,
+  // so the bar stays hidden while the panel slides away (it used to fade
+  // back in over the panel as soon as Close was pressed)
+  const [menuOut, setMenuOut] = useState(false);
   const [solid, setSolid] = useState(false);
   // past the hero, the red strip slides away (globals.css: --strip-off)
   useEffect(() => {
@@ -248,7 +253,11 @@ export function Navbar({ links = true }: { links?: boolean } = {}) {
     () => {
       const q = gsap.utils.selector(root);
       tl.current = gsap
-        .timeline({ paused: true, defaults: { ease: "expo.out" } })
+        .timeline({
+          paused: true,
+          defaults: { ease: "expo.out" },
+          onReverseComplete: () => setMenuOut(false),
+        })
         .set(q(".menu-root"), { autoAlpha: 1 })
         .fromTo(
           q(".menu-backdrop"),
@@ -289,6 +298,7 @@ export function Navbar({ links = true }: { links?: boolean } = {}) {
     } else {
       lenis?.start();
       document.documentElement.style.overflow = "";
+      // the bar comes back when this ends (onReverseComplete)
       t?.timeScale(1.6).reverse();
     }
     const onKey = (e: KeyboardEvent) => {
@@ -325,11 +335,13 @@ export function Navbar({ links = true }: { links?: boolean } = {}) {
         className={`fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${heroTop ? "translate-y-full" : "translate-y-0"} border-t border-white/[0.1] bg-[#000000]/90 px-4 pb-[calc(8px+env(safe-area-inset-bottom))] pt-2 backdrop-blur-xl sm:hidden`}
       >
         <div className="min-w-0">
-          <p className="truncate text-[13.5px] font-semibold leading-tight text-white">
+          <p className="truncate text-[11.5px] leading-tight text-white/55">
             Applications open · 2027
           </p>
-          <p className="truncate text-[11.5px] leading-tight text-white/55">
-            Deadline 9th Jan · via uGNET
+          <p className="truncate text-[13.5px] font-semibold leading-tight text-white">
+            Deadline{" "}
+            <span className="font-semibold text-[#ff5a3c]">9th Jan</span> · via
+            uGNET
           </p>
         </div>
         <ApplyButton labelled streak="#ffffff" className="shrink-0" />
@@ -338,9 +350,9 @@ export function Navbar({ links = true }: { links?: boolean } = {}) {
       {/* ------------------------------------------------------------ bar */}
       <div
         className={`fixed inset-x-0 top-[calc(var(--top-h)-var(--strip-off))] z-50 border-b transition-[top,background-color,border-color,backdrop-filter,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          open ? "pointer-events-none opacity-0" : ""
+          menuOut ? "pointer-events-none opacity-0" : ""
         } ${
-          !solid || open
+          !solid || menuOut
             ? "border-transparent bg-transparent"
             : dark
               ? "border-white/10 bg-black/85 backdrop-blur-xl"
@@ -360,7 +372,7 @@ export function Navbar({ links = true }: { links?: boolean } = {}) {
                   : dark
                     ? "border-white/10 bg-white/[0.06]" // over the dark home hero
                     : "border-white/70 bg-white/70 shadow-[var(--shadow-sm)]"
-              } ${open ? "pointer-events-none opacity-0" : "opacity-100"}`}
+              } ${menuOut ? "pointer-events-none opacity-0" : "opacity-100"}`}
             >
               {NAV_LINKS.map((link, i) => (
                 <li
@@ -399,12 +411,15 @@ export function Navbar({ links = true }: { links?: boolean } = {}) {
             <ApplyButton
               streak={dark ? "#fff" : "#0b0d12"}
               onDark={dark}
-              className={`transition-opacity duration-300 max-sm:hidden ${open ? "pointer-events-none opacity-0" : ""}`}
+              className={`transition-opacity duration-300 max-sm:hidden ${menuOut ? "pointer-events-none opacity-0" : ""}`}
             />
 
             <button
               type="button"
-              onClick={() => setOpen((v) => !v)}
+              onClick={() => {
+                if (!open) setMenuOut(true);
+                setOpen((v) => !v);
+              }}
               aria-expanded={open}
               aria-controls="site-menu"
               className={`group inline-flex h-[34px] items-center gap-3 rounded-[6px] pl-3.5 pr-3 lg:h-[38px] lg:pl-4 lg:pr-3.5 text-[13.5px] font-semibold transition-colors ${
@@ -494,7 +509,7 @@ export function Navbar({ links = true }: { links?: boolean } = {}) {
                       <Icon size={17} aria-hidden />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block font-display text-[17px] font-medium leading-tight tracking-[-0.02em] text-ink">
+                      <span className="block truncate font-display text-[17px] font-medium leading-tight tracking-[-0.02em] text-ink">
                         {label}
                       </span>
                       <span className="mt-0.5 block truncate text-[12.5px] text-body">
@@ -524,8 +539,11 @@ export function Navbar({ links = true }: { links?: boolean } = {}) {
                         className="flex cursor-default items-center gap-3.5 rounded-[6px] px-2.5 py-2.5"
                       >
                         {body}
+                        {/* "Soon" on phones, so the name and its line
+                            keep their room */}
                         <span className="shrink-0 rounded-full border border-white/10 bg-white/[0.06] px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-muted">
-                          Coming soon
+                          <span className="sm:hidden">Soon</span>
+                          <span className="max-sm:hidden">Coming soon</span>
                         </span>
                       </div>
                     )}
@@ -541,19 +559,19 @@ export function Navbar({ links = true }: { links?: boolean } = {}) {
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
                   Campuses
                 </p>
-                <ul className="mt-3 grid grid-cols-2 gap-3">
+                <ul className="mt-3 grid gap-2.5 sm:grid-cols-3">
                   {CAMPUSES.map((c) => (
                     <li key={c.name}>
                       <Link
                         href={c.href}
                         onClick={close}
-                        className="group/c relative block aspect-[4/3] overflow-hidden rounded-[6px] bg-ink"
+                        className="group/c relative block aspect-[5/2] overflow-hidden rounded-[6px] bg-ink sm:aspect-[4/5]"
                       >
                         <Image
                           src={c.img}
                           alt=""
                           fill
-                          sizes="(min-width: 768px) 220px, 40vw"
+                          sizes="(min-width: 640px) 160px, 90vw"
                           className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/c:scale-[1.06]"
                         />
                         <span
@@ -564,7 +582,7 @@ export function Navbar({ links = true }: { links?: boolean } = {}) {
                           {c.tag}
                         </span>
                         <span className="absolute inset-x-2.5 bottom-2.5 text-white">
-                          <span className="block text-[13px] font-semibold leading-tight sm:text-[14px]">
+                          <span className="block text-[12.5px] font-semibold leading-tight sm:text-[13.5px]">
                             {c.name}
                           </span>
                           <span className="mt-0.5 block text-[11.5px] text-white/75">
@@ -574,6 +592,32 @@ export function Navbar({ links = true }: { links?: boolean } = {}) {
                       </Link>
                     </li>
                   ))}
+                  {/* the third campus, not announced yet: a blurred dark
+                      tile with a pin and "Coming soon", as on the page */}
+                  <li>
+                    <div
+                      aria-label="New campus, coming soon"
+                      className="relative grid place-items-center overflow-hidden rounded-[6px] border border-dashed border-white/15 bg-[#0a0a0a] aspect-[5/2] sm:aspect-[4/5]"
+                    >
+                      <span
+                        aria-hidden
+                        className="absolute inset-0 bg-[radial-gradient(60%_55%_at_50%_45%,rgba(231,0,11,0.35),transparent_75%)] blur-[6px]"
+                      />
+                      <span className="relative flex items-center gap-3 px-2 text-left sm:flex-col sm:gap-2 sm:text-center">
+                        <span className="grid size-9 place-items-center rounded-full bg-accent text-white shadow-[0_0_28px_rgba(231,0,11,0.55)]">
+                          <MapPin size={16} aria-hidden />
+                        </span>
+                        <span className="flex flex-col gap-1 sm:items-center">
+                          <span className="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-white">
+                            Coming soon
+                          </span>
+                          <span className="text-[11px] leading-tight text-white/60">
+                            Our next campus
+                          </span>
+                        </span>
+                      </span>
+                    </div>
+                  </li>
                 </ul>
               </div>
 
