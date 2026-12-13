@@ -334,11 +334,13 @@ export function Navbar({ links = true }: { links?: boolean } = {}) {
         id="apply-bar"
         className={`fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${heroTop ? "translate-y-full" : "translate-y-0"} border-t border-white/[0.1] bg-[#000000]/90 px-4 pb-[calc(8px+env(safe-area-inset-bottom))] pt-2 backdrop-blur-xl sm:hidden`}
       >
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <p className="truncate text-[11.5px] leading-tight text-white/55">
             Applications open · 2027
           </p>
-          <p className="truncate text-[13.5px] font-semibold leading-tight text-white">
+          {/* sized to the screen so the whole line fits beside Apply Now
+              on narrow phones (it was cut off at "via uG…") */}
+          <p className="whitespace-nowrap text-[clamp(11px,3.5vw,13.5px)] font-semibold leading-tight text-white">
             Deadline{" "}
             <span className="font-semibold text-[#ff5a3c]">9th Jan</span> · via
             uGNET
