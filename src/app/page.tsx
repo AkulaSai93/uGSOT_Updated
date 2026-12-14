@@ -44,8 +44,8 @@ export default function Home() {
           <Specializations />
           <Mentors />
           <Team />
-          <Achievements />
           <Curriculum />
+          <Achievements />
           <LmsShowcase />
           <Admission />
           <ICPC />

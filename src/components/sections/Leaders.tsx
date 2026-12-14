@@ -18,7 +18,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  * black throughout (no light-to-dark fade); the nav is dark over it. A dark
  * section
  * with one enormous word running edge to edge, a single group photo, the
- * title set beside it overlapping the photo's edge (a hand-drawn ring around
+ * title set beside it (a hand-drawn ring around
  * "Leaders", the rest of the heading in red beneath), and the leaders below
  * as three quiet text columns split by hairlines — index, name, role in red,
  * bio.
@@ -27,8 +27,9 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  * (scrubbed); the photo opens upward with a clip reveal; the ring draws
  * itself round "Leaders"; the columns rise in one after another.
  *
- * Photo: public/images/leaders/leaders-group.jpg, the leaders' group photo
- * (3:2, from the shoot's CR3 original).
+ * Photo: public/images/leaders/leaders-group.jpg, the leaders' studio group
+ * photo from the Figma file (node 694:45088): framed at 1485:1024 with the
+ * photo's left 3.4% cropped, as there. The heading sits beside it, not over it.
  */
 const LEADERS = [
   {
@@ -164,11 +165,11 @@ export function Leaders() {
       </div>
 
       <div className="container-page mt-12 lg:mt-16">
-        {/* photo + title beside it, overlapping the photo's right edge */}
+        {/* photo + title beside it */}
         <div className="relative grid gap-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:items-center">
           <div
             data-photo
-            className="relative aspect-[3/2] overflow-hidden rounded-[6px] bg-[#1b1b1e]"
+            className="relative aspect-[1485/1024] overflow-hidden rounded-[6px] bg-[#1b1b1e]"
           >
             <div data-photo-img className="absolute inset-0">
               <Image
@@ -176,18 +177,12 @@ export function Leaders() {
                 alt="The leaders of upGrad School of Technology together"
                 fill
                 sizes="(min-width: 1024px) 60vw, 100vw"
-                className="object-cover"
-              />
-              {/* desktop: the right edge fades to black under the overlapping
-                  heading, so it reads over the photo's white wall */}
-              <span
-                aria-hidden
-                className="absolute inset-y-0 right-0 hidden w-[38%] bg-gradient-to-l from-black/85 via-black/45 to-transparent lg:block"
+                className="object-cover object-right"
               />
             </div>
           </div>
 
-          <div className="relative z-10 lg:-ml-[22%]">
+          <div className="relative z-10">
             <h2
               id="leaders-heading"
               className="font-display text-[clamp(2rem,4vw,3.5rem)] font-normal leading-[1.05] tracking-[-0.03em]"

@@ -7,14 +7,14 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-/** the campus reel (2:1, 41s): the stage, CXO masterclasses, mentors and
+/** the campus reel (2:1, 25s): the stage, talks, mentors and
  *  students. public/videos/film holds a 1280px cut, a 854px cut for phones
  *  and a poster from its first second */
 const FILM = {
   name: "Life at upGrad School of Technology",
-  src: "/videos/film/campus-film-720.mp4",
-  srcPhone: "/videos/film/campus-film-480.mp4",
-  poster: "/videos/film/campus-film-poster.jpg",
+  src: "/videos/film/campus-reel-720.mp4",
+  srcPhone: "/videos/film/campus-reel-480.mp4",
+  poster: "/videos/film/campus-reel-poster.jpg",
 };
 
 /**
