@@ -8,6 +8,7 @@ import { CampusAbout } from "@/components/campus/CampusAbout";
 import { CampusFees } from "@/components/campus/CampusFees";
 import { CampusLoans } from "@/components/campus/CampusLoans";
 import { CampusRecognitions } from "@/components/campus/CampusRecognitions";
+import { CampusEvents } from "@/components/campus/CampusEvents";
 // shared with the home page, as sot.upgrad.com's university pages repeat them
 import { AlumniCompanies } from "@/components/sections/AlumniCompanies";
 import { Mentors } from "@/components/sections/Mentors";
@@ -72,6 +73,7 @@ async function Campus({
       <AlumniCompanies />
       <CampusRecognitions campus={campus} />
       <CampusAbout campus={campus} />
+      <CampusEvents campus={campus} />
       <Mentors />
       <Team />
       <CampusFees campus={campus} />
