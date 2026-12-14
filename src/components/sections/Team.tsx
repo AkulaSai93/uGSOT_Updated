@@ -241,21 +241,32 @@ const MEMBERS: Member[] = [
   },
 ];
 
-/** MAANG order: Meta, Apple, Amazon, Netflix, Google */
-const MAANG = ["meta", "apple", "amazon", "netflix", "google"];
+/** the carousel's order, as given: the MAANG mentors first (Meta, Amazon,
+ *  Apple, Netflix, Google), then everyone else */
+const ORDER = [
+  "Sunil T",
+  "Ashank Bhandari",
+  "Max Li",
+  "Abhishek Srivastava",
+  "Himanshu Singh",
+  "Maaheen Jaiswal",
+  "Divyansh Dubey",
+  "Harsh Agarwal",
+  "Puneet Kala",
+  "Vivek Sridhar",
+  "Suresh Kumar Khemka",
+  "Rishi Saraf",
+  "Shubham Lal",
+  "Shailendra Nath Jha",
+  "Manan Puri",
+];
 
-/** each person's rank: the first MAANG company they have worked at, in
- *  MAANG order; everyone else after them */
-const maangRank = (m: Member) =>
-  Math.min(
-    ...m.companies.map((c) => {
-      const i = MAANG.indexOf(c);
-      return i < 0 ? MAANG.length : i;
-    }),
-  );
-
-/** the mentors in MAANG order (a stable sort, so ties keep their order) */
-const TEAM = [...MEMBERS].sort((a, b) => maangRank(a) - maangRank(b));
+/** the mentors in that order (anyone not listed goes last) */
+const rank = (m: Member) => {
+  const i = ORDER.indexOf(m.name);
+  return i < 0 ? ORDER.length : i;
+};
+const TEAM = [...MEMBERS].sort((a, b) => rank(a) - rank(b));
 
 const AUTO_MS = 2000;
 
