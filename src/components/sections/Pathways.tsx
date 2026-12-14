@@ -90,16 +90,7 @@ const PATHS: {
     id: "research",
     image: "/images/pathways/research.jpg",
     title: "Study Abroad & Research",
-    body: "Build research skills and go on to higher studies with depth in AI, quantum or systems.",
-    more: "research",
-    brand: {
-      src: "/images/legacy/logo-abroad.png",
-      alt: "upGrad Abroad",
-      w: 569,
-      h: 155,
-      value: "300+",
-      label: "across 70+ countries",
-    },
+    body: "Master research, publishing, and academic writing skills while preparing for GRE, TOEFL, IELTS, SOPs, and scholarships. Build your pathway to top global universities and research careers.",
     stats: [
       {
         value: "300+",
