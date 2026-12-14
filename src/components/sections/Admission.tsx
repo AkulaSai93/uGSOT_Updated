@@ -14,7 +14,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  *
  * Copy is sot.upgrad.com's, verbatim: the heading and line, the five steps,
  * the "Check Eligibility" link (to the uGNET page) and the
- * scholarship note with "Resume Application".
+ * scholarship note with "Apply Now".
  *
  * Layout after a reference the client supplied: the centred heading, then on
  * the left the five steps down a timeline (a dot with a soft halo, the step,
@@ -29,8 +29,8 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  * glow sweeps round the button all the time, as on the hero's.
  */
 const UGNET = "/ugnet";
-/** where "Resume Application" goes; the uGNET page until a direct link is supplied */
-const RESUME_HREF = UGNET;
+/** where "Apply Now" goes: the application form, as the site's other Apply Now buttons */
+const APPLY_HREF = "/apply";
 
 type Step = {
   title: string;
@@ -246,9 +246,7 @@ export function Admission({
                 registration, complete payment, and book your exam slot.
               </p>
               <a
-                href={RESUME_HREF}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={APPLY_HREF}
                 className="group/cta relative mt-10 flex w-full overflow-hidden rounded-[6px] p-[2px]"
               >
                 {/* the hero CTA's glow: a dark sliver sweeping round the edge */}
@@ -261,7 +259,7 @@ export function Admission({
                   className="cta-glow absolute left-1/2 top-1/2 aspect-square w-[160%]"
                 />
                 <span className="relative z-[2] flex w-full items-center justify-center gap-2 rounded-[4px] bg-white px-6 py-4 text-[16px] font-semibold text-[#0b0d12] transition-colors duration-200 group-hover/cta:bg-white/90">
-                  Resume Application
+                  Apply Now
                   <ArrowUpRight
                     size={18}
                     strokeWidth={2}
