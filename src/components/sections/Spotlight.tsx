@@ -5,7 +5,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { ArrowLeft, ArrowRight, Play, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, X } from "lucide-react";
+import { YouTubeIcon } from "@/components/site/YouTubeIcon";
 import { VideoPlayer } from "@/components/site/VideoPlayer";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -212,14 +213,10 @@ export function Spotlight() {
                     aria-hidden
                     className="absolute inset-0 grid place-items-center"
                   >
-                    <span className="grid size-12 place-items-center rounded-[4px] bg-accent text-white shadow-[0_8px_24px_-8px_rgba(0,0,0,0.6)] transition-transform duration-500 group-hover:scale-110 sm:size-14">
-                      <Play
-                        size={20}
-                        fill="currentColor"
-                        strokeWidth={0}
-                        className="translate-x-[2px]"
-                      />
-                    </span>
+                    <YouTubeIcon
+                      width="clamp(60px, 5vw, 76px)"
+                      className="drop-shadow-[0_8px_20px_rgba(0,0,0,0.5)] transition-transform duration-500 group-hover:scale-110"
+                    />
                   </span>
                 </button>
               )}
@@ -285,17 +282,10 @@ export function Spotlight() {
                           sizes="(min-width: 640px) 520px, 82vw"
                           className="object-cover"
                         />
-                        <span
-                          aria-hidden
-                          className="absolute left-1/2 top-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[4px] bg-accent text-white shadow-[0_8px_20px_-8px_rgba(0,0,0,0.6)]"
-                        >
-                          <Play
-                            size={20}
-                            fill="currentColor"
-                            strokeWidth={0}
-                            className="translate-x-[1px]"
-                          />
-                        </span>
+                        <YouTubeIcon
+                          width={60}
+                          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_8px_20px_rgba(0,0,0,0.5)]"
+                        />
                       </span>
                       <span className="mt-3 flex items-baseline justify-between gap-3">
                         <span className="truncate text-[16px] font-medium text-white">
@@ -335,14 +325,10 @@ export function Spotlight() {
                           aria-hidden
                           className="absolute inset-0 grid place-items-center bg-black/0 transition-colors group-hover:bg-black/30"
                         >
-                          <span className="grid size-8 place-items-center rounded-[4px] bg-accent text-white opacity-0 transition-opacity group-hover:opacity-100">
-                            <Play
-                              size={13}
-                              fill="currentColor"
-                              strokeWidth={0}
-                              className="translate-x-[1px]"
-                            />
-                          </span>
+                          <YouTubeIcon
+                            width={38}
+                            className="opacity-0 transition-opacity group-hover:opacity-100"
+                          />
                         </span>
                       </span>
                       <span className="min-w-0">

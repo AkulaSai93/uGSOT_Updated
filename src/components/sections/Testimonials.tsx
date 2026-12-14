@@ -5,7 +5,8 @@ import { useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { Play, Quote } from "lucide-react";
+import { Quote } from "lucide-react";
+import { YouTubeIcon } from "@/components/site/YouTubeIcon";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { VideoPlayer, type Video } from "@/components/site/VideoPlayer";
 
@@ -137,12 +138,10 @@ function VideoTile({
             {v.name}
           </span>
         </span>
-        <span
-          aria-hidden
-          className="grid size-8 shrink-0 place-items-center rounded-[4px] bg-accent sm:size-10 text-white transition-transform duration-300 group-hover:scale-110"
-        >
-          <Play size={15} fill="currentColor" strokeWidth={0} className="translate-x-[1px]" />
-        </span>
+        <YouTubeIcon
+          width="clamp(36px, 3vw, 44px)"
+          className="shrink-0 drop-shadow-[0_4px_10px_rgba(0,0,0,0.45)] transition-transform duration-300 group-hover:scale-110"
+        />
       </span>
       <TileFrame />
     </button>
