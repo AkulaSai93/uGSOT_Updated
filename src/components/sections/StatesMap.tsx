@@ -120,6 +120,12 @@ const LON0 = 67.5;
 const LAT0 = 37.5;
 const SCALE = 20; // px per degree of longitude
 const LAT_STRETCH = 1.06; // a degree of latitude reads a touch taller here
+/** shorter names for the map's tag, where the full one is too long */
+const TAG_NAME: Record<string, string> = {
+  AN: "Andaman & Nicobar",
+  JK: "Jammu & Kashmir",
+};
+
 const W = MAP_W;
 const H = MAP_H;
 
@@ -249,6 +255,14 @@ export function StatesMap() {
   const top = RANKED[0];
   const s = STATES[active];
   const pin = PINS[active];
+  // the tag over the pin: a short name for the long ones, and held inside
+  // the map's edges, so it never pushes past them
+  const tag = (() => {
+    const name = TAG_NAME[s.code] ?? s.name;
+    const w = (name.length * 7.6 + 20) * k;
+    const x = Math.min(Math.max(pin.x - w / 2, 4), W - w - 4);
+    return { name, w, x };
+  })();
   const share = Math.round((s.students / total) * 100);
   const rank = RANKED.indexOf(s) + 1;
 
@@ -398,7 +412,7 @@ export function StatesMap() {
         {/* stage */}
         <div
           ref={stage}
-          className="relative mt-8 grid items-center gap-5 lg:mt-12 lg:grid-cols-[340px_1fr_260px] lg:gap-6"
+          className="relative mt-8 grid grid-cols-[minmax(0,1fr)] items-center gap-5 lg:mt-12 lg:grid-cols-[340px_1fr_260px] lg:gap-6"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
@@ -509,9 +523,9 @@ export function StatesMap() {
               <div className="min-w-0 flex-1">
                 <p
                   key={`m-name-${s.code}`}
-                  className="states-in truncate font-display text-[20px] font-medium leading-tight tracking-[-0.02em] text-ink"
+                  className="states-in line-clamp-2 font-display text-[20px] font-medium leading-tight tracking-[-0.02em] text-ink"
                 >
-                  {s.name}
+                  {tag.name}
                 </p>
                 <p className="mt-0.5 truncate text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
                   {s.region}
@@ -765,24 +779,24 @@ export function StatesMap() {
                 );
               })}
 
-              {/* the selected state's name tag */}
+              {/* the selected state's name tag, kept inside the map */}
               <g className="pointer-events-none">
                 <rect
-                  x={pin.x - ((s.name.length * 7.6 + 20) * k) / 2}
+                  x={tag.x}
                   y={pin.y - 34 * k}
-                  width={(s.name.length * 7.6 + 20) * k}
+                  width={tag.w}
                   height={22 * k}
                   rx={11 * k}
                   fill="#e7000b"
                 />
                 <text
-                  x={pin.x}
+                  x={tag.x + tag.w / 2}
                   y={pin.y - 19 * k}
                   textAnchor="middle"
                   fontSize={11.5 * k}
                   className="fill-white font-bold uppercase tracking-[0.08em]"
                 >
-                  {s.name}
+                  {tag.name}
                 </text>
               </g>
             </svg>
