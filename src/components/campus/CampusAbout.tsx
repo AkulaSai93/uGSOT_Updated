@@ -402,13 +402,14 @@ function MainFilm({
       />
       <span
         aria-hidden
-        className="absolute left-1/2 top-1/2 grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[4px] bg-accent text-white transition-all duration-300 group-hover:scale-110 lg:size-14"
+        // a plain play button: a frosted white circle, the arrow in white
+        className="absolute left-1/2 top-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/40 bg-white/15 text-white backdrop-blur-sm transition-all duration-300 group-hover:scale-110 group-hover:bg-white/25 lg:size-16"
       >
         <Play
-          size={20}
+          size={22}
           fill="currentColor"
           strokeWidth={0}
-          className="translate-x-[1px]"
+          className="translate-x-[2px]"
         />
       </span>
       <span className="absolute bottom-4 left-5 text-left text-[15px] font-semibold text-white lg:bottom-5 lg:left-6">
