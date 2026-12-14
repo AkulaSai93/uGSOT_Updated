@@ -6,7 +6,6 @@ import { useEffect, useState, type FormEvent } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Logo } from "@/components/site/Logo";
 import { CompanyLogos } from "@/components/site/CompanyLogos";
-import { SOT_URL } from "@/components/site/contact";
 import { signIn } from "./applicant";
 import { ShowcaseBackdrop, ShowcaseSlides, useShowcase } from "./ApplyShowcase";
 import { OtpInput, OTP_LENGTH } from "./OtpInput";
@@ -133,7 +132,7 @@ function ApplyForm() {
         <p className="text-center text-[12px] leading-[1.5] text-muted">
           By submitting this form, you agree to our{" "}
           <a
-            href={`${SOT_URL}/terms-and-conditions`}
+            href="/terms-and-conditions"
             target="_blank"
             rel="noopener noreferrer"
             className="text-ink underline"
@@ -142,7 +141,7 @@ function ApplyForm() {
           </a>{" "}
           and{" "}
           <a
-            href={`${SOT_URL}/privacy-policy`}
+            href="/privacy-policy"
             target="_blank"
             rel="noopener noreferrer"
             className="text-ink underline"

@@ -220,11 +220,11 @@ export function AdmissionHero() {
             data-hero-line
             className="font-display text-[clamp(2.25rem,10vw,3.75rem)] font-medium leading-[0.95] tracking-[-0.045em] text-white lg:text-[min(6vw,11.5vh)]"
           >
-            {/* two lines at every size: "Admissions", then "Open for 2026" */}
+            {/* two lines at every size: "Admissions", then "Open for 2027" */}
             Admissions
             <br />
             <span className="whitespace-nowrap">
-              Open <span className="font-accent text-accent">for 2026</span>
+              Open <span className="font-accent text-accent">for 2027</span>
             </span>
           </h1>
 

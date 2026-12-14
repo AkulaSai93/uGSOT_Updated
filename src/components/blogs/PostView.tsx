@@ -239,7 +239,7 @@ export function PostView({
                   sweeping glow round its edge */}
               <div className="relative rounded-[8px] border border-white/[0.1] bg-accent p-6 text-white">
                 <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/75">
-                  Admissions Open 2026
+                  Admissions Open 2027
                 </p>
                 <h2 className="mt-3 font-display text-[22px] font-medium leading-[1.2] tracking-[-0.02em]">
                   Build what&rsquo;s next at upGrad School of Technology

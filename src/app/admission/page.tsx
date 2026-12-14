@@ -13,9 +13,9 @@ import { campusBySlug } from "@/components/campus/campuses";
 
 export const metadata: Metadata = {
   title:
-    "Admissions 2026: AI-First B.Tech in CSE | upGrad School of Technology",
+    "Admissions 2027: AI-First B.Tech in CSE | upGrad School of Technology",
   description:
-    "Admissions are open for 2026 at upGrad School of Technology: eligibility, the six-step admission process, fees, education loans and scholarships.",
+    "Admissions are open for 2027 at upGrad School of Technology: eligibility, the six-step admission process, fees, education loans and scholarships.",
 };
 
 /** the admissions page: the hero and the process are its own; the fees
