@@ -27,10 +27,8 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  * (scrubbed); the photo opens upward with a clip reveal; the ring draws
  * itself round "Leaders"; the columns rise in one after another.
  *
- * PHOTO IS A PLACEHOLDER: public/images/leaders/group-placeholder.jpg was
- * generated with Figma AI — three backlit figures, faces deliberately not
- * visible, so it can't be mistaken for the named leaders. Replace it with the
- * real group photo (3:2 works best) when it arrives.
+ * Photo: public/images/leaders/leaders-group.jpg, the leaders' group photo
+ * (3:2, from the shoot's CR3 original).
  */
 const LEADERS = [
   {
@@ -174,11 +172,17 @@ export function Leaders() {
           >
             <div data-photo-img className="absolute inset-0">
               <Image
-                src="/images/leaders/group-placeholder.jpg"
-                alt=""
+                src="/images/leaders/leaders-group.jpg"
+                alt="The leaders of upGrad School of Technology together"
                 fill
                 sizes="(min-width: 1024px) 60vw, 100vw"
                 className="object-cover"
+              />
+              {/* desktop: the right edge fades to black under the overlapping
+                  heading, so it reads over the photo's white wall */}
+              <span
+                aria-hidden
+                className="absolute inset-y-0 right-0 hidden w-[38%] bg-gradient-to-l from-black/85 via-black/45 to-transparent lg:block"
               />
             </div>
           </div>
