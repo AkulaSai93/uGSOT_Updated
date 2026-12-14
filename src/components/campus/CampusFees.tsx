@@ -10,6 +10,10 @@ import type { Campus } from "./campuses";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
+/** hostel fees not yet published: the hostel row shows "Coming soon" and
+ *  doesn't open. Set to false to bring back the fee tables. */
+const HOSTEL_SOON = true;
+
 /**
  * Program Fee Structure — the university page's fee table and its hostel
  * tables, every figure and line as published there, laid out with less
@@ -205,184 +209,212 @@ export function CampusFees({ campus }: { campus: Campus }) {
           })}
         </ul>
 
-        {/* hostel & accommodation, folded away */}
+        {/* hostel & accommodation: fees coming soon (HOSTEL_SOON); once
+            published, the row opens to the tables below */}
         <div
           data-fee-rise
           className="mt-4 rounded-[6px] bg-accent text-white lg:mt-5"
         >
-          <h3>
-            <button
-              type="button"
-              aria-expanded={hostelOpen}
-              aria-controls="hostel-body"
-              onClick={() => setHostelOpen((o) => !o)}
-              className="flex w-full items-center justify-between gap-4 px-5 py-3.5 text-left sm:px-6 sm:py-4"
-            >
-              <span>
-                <span className="block font-display text-[clamp(1rem,1.3vw,1.125rem)] font-medium tracking-[-0.02em] text-white">
+          {HOSTEL_SOON ? (
+            <div className="flex w-full flex-col items-start gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6">
+              <div>
+                <h3 className="font-display text-[clamp(1rem,1.3vw,1.125rem)] font-medium tracking-[-0.02em] text-white">
                   {hostel.title}
-                </span>
-                <span className="mt-0.5 block text-[12px] text-white/80 sm:text-[13px]">
-                  {hostel.lead}
-                </span>
-              </span>
-              <span
-                aria-hidden
-                className={`grid size-8 shrink-0 place-items-center rounded-[6px] transition-[transform,background-color,color] duration-300 ${
-                  hostelOpen
-                    ? "rotate-180 bg-white text-[#0b0d12]"
-                    : "bg-surface text-ink"
-                }`}
-              >
-                <ChevronDown size={18} />
-              </span>
-            </button>
-          </h3>
-
-          <div
-            id="hostel-body"
-            data-hostel-body
-            className="h-0 overflow-hidden"
-          >
-            <div className="border-t border-white/20 p-5 sm:p-6">
-              {/* boys / girls */}
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div
-                  role="tablist"
-                  aria-label="Hostel"
-                  className="flex max-w-full gap-1 overflow-x-auto rounded-[6px] bg-surface p-1 [scrollbar-width:none] max-sm:w-full [&::-webkit-scrollbar]:hidden"
-                >
-                  {hostel.groups.map((h, i) => (
-                    <button
-                      key={h.name}
-                      type="button"
-                      role="tab"
-                      aria-selected={i === group}
-                      onClick={() => setGroup(i)}
-                      className={`shrink-0 whitespace-nowrap rounded-[6px] px-4 py-2 text-[14px] font-semibold transition-colors duration-300 max-sm:flex-1 ${
-                        i === group
-                          ? "bg-white text-[#0b0d12]"
-                          : "text-body hover:text-ink"
-                      }`}
-                    >
-                      {/* on phones just the name, so both fit on one line;
-                          named hostels (more than two) are just named */}
-                      {hostel.groups.length <= 2 && (
-                        <span className="max-sm:hidden">Accommodation for </span>
-                      )}
-                      {h.name}
-                    </button>
-                  ))}
-                </div>
-                <span className="text-[13px] text-white/75">{g.basis}</span>
+                </h3>
+                <p className="mt-0.5 text-[12px] text-white/80 sm:text-[13px]">
+                  Hostel fees will be announced soon
+                </p>
               </div>
-
-              {/* how a unit is laid out, when the hostel gives it */}
-              {g.layout && (
-                <div className="mt-5">
-                  <Facts title="Layout" items={g.layout} />
-                </div>
-              )}
-
-              {/* a card per room */}
-              <ul
-                role="tabpanel"
-                className={`mt-5 grid gap-3 sm:grid-cols-2 ${g.rooms.length > 2 ? "lg:grid-cols-3" : ""}`}
+              <span className="shrink-0 whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-accent sm:text-[12px]">
+                Coming soon
+              </span>
+            </div>
+          ) : (
+            <h3>
+              <button
+                type="button"
+                aria-expanded={hostelOpen}
+                aria-controls="hostel-body"
+                onClick={() => setHostelOpen((o) => !o)}
+                className="flex w-full items-center justify-between gap-4 px-5 py-3.5 text-left sm:px-6 sm:py-4"
               >
-                {g.rooms.map((r) => (
-                  <li
-                    key={r.occupancy}
-                    className="rounded-[6px] border border-white/[0.1] bg-surface p-5"
-                  >
-                    <p className="font-display text-[17px] font-medium tracking-[-0.02em] text-ink">
-                      {r.occupancy}
-                    </p>
-                    <dl className="mt-4 grid grid-cols-2 gap-3">
-                      {r.fee ? (
-                        <div className="col-span-2">
-                          <dt className="text-[12px] text-muted">
-                            Fee / year (inclusive)
-                          </dt>
-                          <dd className="mt-0.5 font-display text-[18px] font-medium text-accent">
-                            {r.fee}
-                          </dd>
-                        </div>
-                      ) : (
-                        <>
-                          <div>
-                            <dt className="text-[12px] text-muted">
-                              Non-AC / year
-                            </dt>
-                            <dd className="mt-0.5 font-display text-[18px] font-medium text-ink">
-                              {r.nonAc}
-                            </dd>
-                          </div>
-                          <div>
-                            <dt className="text-[12px] text-muted">
-                              AC / year
-                            </dt>
-                            <dd className="mt-0.5 font-display text-[18px] font-medium text-accent">
-                              {r.ac}
-                            </dd>
-                          </div>
-                        </>
-                      )}
-                    </dl>
-                    {r.acNote && (
-                      <p className="mt-2 text-[12px] text-body">{r.acNote}</p>
-                    )}
-                    <dl className="mt-4 space-y-2 border-t border-white/[0.1] pt-4 text-[13px]">
-                      {r.location && (
-                        <div className="flex justify-between gap-3">
-                          <dt className="text-muted">Location</dt>
-                          <dd className="text-right text-ink">{r.location}</dd>
-                        </div>
-                      )}
-                      {r.washroom && (
-                        <div className="flex justify-between gap-3">
-                          <dt className="text-muted">Washroom</dt>
-                          <dd className="text-right text-ink">{r.washroom}</dd>
-                        </div>
-                      )}
-                    </dl>
-                  </li>
-                ))}
-              </ul>
+                <span>
+                  <span className="block font-display text-[clamp(1rem,1.3vw,1.125rem)] font-medium tracking-[-0.02em] text-white">
+                    {hostel.title}
+                  </span>
+                  <span className="mt-0.5 block text-[12px] text-white/80 sm:text-[13px]">
+                    {hostel.lead}
+                  </span>
+                </span>
+                <span
+                  aria-hidden
+                  className={`grid size-8 shrink-0 place-items-center rounded-[6px] transition-[transform,background-color,color] duration-300 ${
+                    hostelOpen
+                      ? "rotate-180 bg-white text-[#0b0d12]"
+                      : "bg-surface text-ink"
+                  }`}
+                >
+                  <ChevronDown size={18} />
+                </span>
+              </button>
+            </h3>
+          )}
 
-              <div className="mt-6 grid gap-6 lg:grid-cols-3">
-                <Facts title="Included in the annual fee" items={g.included} />
-                {hostel.laundry && (
-                  <div>
-                    <h4 className="text-[14px] font-medium text-white">
-                      {hostel.laundry.title}
-                    </h4>
-                    <p className="mt-2 text-[13px] leading-relaxed text-white/85">
-                      {hostel.laundry.free}
-                    </p>
-                    <p className="mt-2 text-[13px] leading-relaxed text-white/85">
-                      {hostel.laundry.paid}
-                    </p>
+          {!HOSTEL_SOON && (
+            <div
+              id="hostel-body"
+              data-hostel-body
+              className="h-0 overflow-hidden"
+            >
+              <div className="border-t border-white/20 p-5 sm:p-6">
+                {/* boys / girls */}
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div
+                    role="tablist"
+                    aria-label="Hostel"
+                    className="flex max-w-full gap-1 overflow-x-auto rounded-[6px] bg-surface p-1 [scrollbar-width:none] max-sm:w-full [&::-webkit-scrollbar]:hidden"
+                  >
+                    {hostel.groups.map((h, i) => (
+                      <button
+                        key={h.name}
+                        type="button"
+                        role="tab"
+                        aria-selected={i === group}
+                        onClick={() => setGroup(i)}
+                        className={`shrink-0 whitespace-nowrap rounded-[6px] px-4 py-2 text-[14px] font-semibold transition-colors duration-300 max-sm:flex-1 ${
+                          i === group
+                            ? "bg-white text-[#0b0d12]"
+                            : "text-body hover:text-ink"
+                        }`}
+                      >
+                        {/* on phones just the name, so both fit on one line;
+                          named hostels (more than two) are just named */}
+                        {hostel.groups.length <= 2 && (
+                          <span className="max-sm:hidden">
+                            Accommodation for{" "}
+                          </span>
+                        )}
+                        {h.name}
+                      </button>
+                    ))}
+                  </div>
+                  <span className="text-[13px] text-white/75">{g.basis}</span>
+                </div>
+
+                {/* how a unit is laid out, when the hostel gives it */}
+                {g.layout && (
+                  <div className="mt-5">
+                    <Facts title="Layout" items={g.layout} />
                   </div>
                 )}
-                {g.extras && (
+
+                {/* a card per room */}
+                <ul
+                  role="tabpanel"
+                  className={`mt-5 grid gap-3 sm:grid-cols-2 ${g.rooms.length > 2 ? "lg:grid-cols-3" : ""}`}
+                >
+                  {g.rooms.map((r) => (
+                    <li
+                      key={r.occupancy}
+                      className="rounded-[6px] border border-white/[0.1] bg-surface p-5"
+                    >
+                      <p className="font-display text-[17px] font-medium tracking-[-0.02em] text-ink">
+                        {r.occupancy}
+                      </p>
+                      <dl className="mt-4 grid grid-cols-2 gap-3">
+                        {r.fee ? (
+                          <div className="col-span-2">
+                            <dt className="text-[12px] text-muted">
+                              Fee / year (inclusive)
+                            </dt>
+                            <dd className="mt-0.5 font-display text-[18px] font-medium text-accent">
+                              {r.fee}
+                            </dd>
+                          </div>
+                        ) : (
+                          <>
+                            <div>
+                              <dt className="text-[12px] text-muted">
+                                Non-AC / year
+                              </dt>
+                              <dd className="mt-0.5 font-display text-[18px] font-medium text-ink">
+                                {r.nonAc}
+                              </dd>
+                            </div>
+                            <div>
+                              <dt className="text-[12px] text-muted">
+                                AC / year
+                              </dt>
+                              <dd className="mt-0.5 font-display text-[18px] font-medium text-accent">
+                                {r.ac}
+                              </dd>
+                            </div>
+                          </>
+                        )}
+                      </dl>
+                      {r.acNote && (
+                        <p className="mt-2 text-[12px] text-body">{r.acNote}</p>
+                      )}
+                      <dl className="mt-4 space-y-2 border-t border-white/[0.1] pt-4 text-[13px]">
+                        {r.location && (
+                          <div className="flex justify-between gap-3">
+                            <dt className="text-muted">Location</dt>
+                            <dd className="text-right text-ink">
+                              {r.location}
+                            </dd>
+                          </div>
+                        )}
+                        {r.washroom && (
+                          <div className="flex justify-between gap-3">
+                            <dt className="text-muted">Washroom</dt>
+                            <dd className="text-right text-ink">
+                              {r.washroom}
+                            </dd>
+                          </div>
+                        )}
+                      </dl>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-6 grid gap-6 lg:grid-cols-3">
+                  <Facts
+                    title="Included in the annual fee"
+                    items={g.included}
+                  />
+                  {hostel.laundry && (
+                    <div>
+                      <h4 className="text-[14px] font-medium text-white">
+                        {hostel.laundry.title}
+                      </h4>
+                      <p className="mt-2 text-[13px] leading-relaxed text-white/85">
+                        {hostel.laundry.free}
+                      </p>
+                      <p className="mt-2 text-[13px] leading-relaxed text-white/85">
+                        {hostel.laundry.paid}
+                      </p>
+                    </div>
+                  )}
+                  {g.extras && (
+                    <div className="space-y-5">
+                      {g.extras.map((c) => (
+                        <Facts key={c.title} title={c.title} items={c.items} />
+                      ))}
+                    </div>
+                  )}
                   <div className="space-y-5">
-                    {g.extras.map((c) => (
+                    {hostel.common.map((c) => (
                       <Facts key={c.title} title={c.title} items={c.items} />
                     ))}
                   </div>
-                )}
-                <div className="space-y-5">
-                  {hostel.common.map((c) => (
-                    <Facts key={c.title} title={c.title} items={c.items} />
-                  ))}
                 </div>
-              </div>
 
-              <p className="mt-6 border-t border-white/20 pt-4 text-[12px] leading-relaxed text-white/75">
-                {hostel.note}
-              </p>
+                <p className="mt-6 border-t border-white/20 pt-4 text-[12px] leading-relaxed text-white/75">
+                  {hostel.note}
+                </p>
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </section>

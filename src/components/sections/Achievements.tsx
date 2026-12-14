@@ -558,9 +558,9 @@ export function Achievements() {
         {/* data-no-split: keep the heading as set (no per-word reveal) */}
         <div data-no-split className="mx-auto max-w-[820px] text-center">
           <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-normal leading-[1.25] tracking-[-0.02em] text-white">
-            Student{" "}
+            Students are{" "}
             <span className="ml-[0.18em] font-accent text-accent">
-              Achievements
+              up to
             </span>
           </h2>
           <p data-intro className="mx-auto mt-3 max-w-[600px] text-[15px] leading-[1.6] text-white/60 sm:text-[16px]">

@@ -12,7 +12,7 @@ import { VideoPlayer, type Video } from "@/components/site/VideoPlayer";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /**
- * "1000+ Students Have Already Attempted uGNET": student videos and the
+ * "What students think of uGNET": student videos and the
  * students' own words in one bento grid (after polariscampus.com's "Hear it
  * from the students").
  *
@@ -228,7 +228,7 @@ export function Testimonials() {
     >
       <div className="container-page">
         <SectionHeading
-          title="1000+ Students Have Already Attempted"
+          title="What students think of"
           accent="uGNET"
           intro={
             // one line from sm up: widened past the intro's cap, evenly, so it stays centred

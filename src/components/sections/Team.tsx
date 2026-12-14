@@ -28,7 +28,6 @@ import { Reveal } from "@/components/motion/Reveal";
  */
 const LOGOS = {
   nutanix: [171, 120],
-  pw: [118, 120],
   swiggy: [412, 120],
   ailinc: [195, 120],
   careertrek: [242, 120],
@@ -76,7 +75,6 @@ type LogoKey = keyof typeof LOGOS;
 
 const NAMES: Record<LogoKey, string> = {
   nutanix: "Nutanix",
-  pw: "PhysicsWallah",
   swiggy: "Swiggy",
   ailinc: "AI Linc",
   careertrek: "The CareerTrek Company",
@@ -159,7 +157,7 @@ const MEMBERS: Member[] = [
     name: "Puneet Kala",
     role: "Chief Technology Officer",
     img: "puneet-kala",
-    companies: ["pw", "atlassian", "nutanix", "swiggy", "walmart"],
+    companies: ["atlassian", "nutanix", "swiggy", "walmart"],
     linkedin: li("puneet-kala-bba8607"),
   },
   {
@@ -395,6 +393,9 @@ function Card({ m, front }: { m: Member; front: boolean }) {
 export function Team() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  // the carousel waits on its first card (MAANG order) until it is on screen
+  const [inView, setInView] = useState(false);
+  const root = useRef<HTMLElement>(null);
   const drag = useRef<number | null>(null);
   const n = TEAM.length;
 
@@ -404,16 +405,28 @@ export function Team() {
     go(active + by);
   };
 
-  // moves on by itself until the visitor takes over; never under reduced motion
   useEffect(() => {
-    if (paused || n < 2) return;
+    const el = root.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), {
+      threshold: 0.35,
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // moves on by itself, only while on screen, until the visitor takes over;
+  // never under reduced motion
+  useEffect(() => {
+    if (paused || !inView || n < 2) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setTimeout(() => go(active + 1), AUTO_MS);
     return () => clearTimeout(t);
-  }, [active, paused, go, n]);
+  }, [active, paused, inView, go, n]);
 
   return (
     <section
+      ref={root}
       id="team"
       className="relative overflow-clip bg-canvas pb-8 pt-8 lg:pb-8 lg:pt-24"
     >

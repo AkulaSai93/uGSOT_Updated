@@ -119,16 +119,30 @@ const LOGOS = {
     w: 681,
     h: 177,
   },
-  paypal: { src: "/images/mentors/logos/paypal.webp", alt: "PayPal", w: 638, h: 177 },
-  oracle: { src: "/images/mentors/logos/oracle.webp", alt: "Oracle", w: 1033, h: 177 },
-  pw: { src: "/images/mentors/logos/pw.webp", alt: "PhysicsWallah", w: 100, h: 100 },
+  paypal: {
+    src: "/images/mentors/logos/paypal.webp",
+    alt: "PayPal",
+    w: 638,
+    h: 177,
+  },
+  oracle: {
+    src: "/images/mentors/logos/oracle.webp",
+    alt: "Oracle",
+    w: 1033,
+    h: 177,
+  },
   hotstar: {
     src: "/images/mentors/logos/hotstar.webp",
     alt: "Hotstar",
     w: 300,
     h: 100,
   },
-  vmware: { src: "/images/mentors/logos/vmware.webp", alt: "VMware", w: 511, h: 100 },
+  vmware: {
+    src: "/images/mentors/logos/vmware.webp",
+    alt: "VMware",
+    w: 511,
+    h: 100,
+  },
   salesforce: {
     src: "/images/mentors/logos/salesforce.webp",
     alt: "Salesforce",
@@ -174,14 +188,7 @@ const LOGOS = {
 } as const;
 type LogoKey = keyof typeof LOGOS;
 const COMPANIES: Record<string, LogoKey[]> = {
-  "vishwa-mohan": [
-    "upgradsot",
-    "linkedin",
-    "walmart",
-    "paypal",
-    "oracle",
-    "pw",
-  ],
+  "vishwa-mohan": ["upgradsot", "linkedin", "walmart", "paypal", "oracle"],
   "rishi-saraf": ["upgradsot", "hotstar", "vmware", "walmart"],
   "gaurav-kaushik": ["salesforce", "microsoft", "paypal"],
   "gladden-rumao": ["upgradsot", "barclays"],
@@ -369,7 +376,6 @@ export function Mentors() {
       className="relative overflow-hidden bg-[var(--mt-bg)] py-8 lg:py-16"
       style={DARK as React.CSSProperties}
     >
-
       {/* the faculty section's heading: light, the key phrases heavier */}
       <div className="container-page relative">
         <Reveal className="flex flex-col items-center text-center">
@@ -380,7 +386,10 @@ export function Mentors() {
                 experienced practitioners
               </span>
             </h2>
-            <p data-intro className="mt-3 text-[15px] leading-[1.6] text-[color:var(--mt-muted)] sm:text-[16px]">
+            <p
+              data-intro
+              className="mt-3 text-[15px] leading-[1.6] text-[color:var(--mt-muted)] sm:text-[16px]"
+            >
               Industry experts and innovators who turn real-world experience
               into transformative learning.
             </p>

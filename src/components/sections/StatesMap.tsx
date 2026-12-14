@@ -364,11 +364,11 @@ export function StatesMap() {
           >
             {/* two lines at every size: each line kept whole */}
             <span className="whitespace-nowrap">
-              {heading("Our first-years come from")}
+              {heading("Our students come from")}
             </span>{" "}
             <br />
             <span className="whitespace-nowrap">
-              {heading("every corner of India.", true)}
+              {heading("across India", true)}
             </span>
           </h2>
 
