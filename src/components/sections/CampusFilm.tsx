@@ -7,7 +7,7 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-/** the campus reel (2:1, 25s): the stage, talks, mentors and
+/** the campus reel (2:1, 18s): the stage, talks, mentors and
  *  students. public/videos/film holds a 1280px cut, a 854px cut for phones
  *  and a poster from its first second */
 const FILM = {
