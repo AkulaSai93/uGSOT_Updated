@@ -24,11 +24,11 @@ import { INPUT, PRIMARY_BUTTON, SECONDARY_BUTTON } from "./fields";
  * date and time, a countdown to the start, the assessment link (live from
  * the slot's start) and the common questions.
  *
- * The date is the uGNET date the site shows (12 Jan 2027); the slot times
+ * The date is the uGNET date the site shows (9 Jan 2027); the slot times
  * are the Figma's.
  */
 
-const TEST_DATE = "2027-01-12";
+const TEST_DATE = "2027-01-09";
 
 const SLOTS = [
   { id: "slot-1", label: "Slot 1", start: "12:00", end: "14:00" },

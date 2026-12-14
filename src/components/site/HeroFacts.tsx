@@ -13,7 +13,7 @@
  */
 const FACTS = [
   { label: "COURSE DURATION", value: "4 Years", note: "8 semesters" },
-  { label: "uGNET EXAM", value: "12 Jan, 2027", note: "Online test" },
+  { label: "uGNET EXAM", value: "9 Jan, 2027", note: "Online test" },
 ] as const;
 
 /** "light" = ink on a light page; "dark" = white on a dark hero. */
