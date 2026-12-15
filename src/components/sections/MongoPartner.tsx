@@ -108,7 +108,7 @@ export function MongoPartner() {
             </div>
             <figcaption className="flex items-center justify-between gap-3 px-1 py-[clamp(10px,1.4vw,16px)] text-[#2a2522]">
               <span className="whitespace-nowrap font-display text-[clamp(14px,1.5vw,1.25rem)] font-bold leading-none tracking-[-0.02em]">
-                upGrad SoT <span className="text-accent">×</span> MongoDB
+                upGrad SOT <span className="text-accent">×</span> MongoDB
               </span>
               <span className="whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.14em] text-[#2a2522]/55">
                 The signing
