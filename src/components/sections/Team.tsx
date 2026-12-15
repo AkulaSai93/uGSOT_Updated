@@ -236,8 +236,7 @@ const MEMBERS: Member[] = [
     // the portrait from the SOT Website Figma file (node 668:2)
     img: "max-li",
     companies: ["amazon", "netskope"],
-    // TODO: the link given was linkedin.com's home page; swap in his profile
-    linkedin: "https://www.linkedin.com/",
+    linkedin: li("maxyzli"),
   },
 ];
 

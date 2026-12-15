@@ -129,8 +129,9 @@ const HELP: MenuLink[] = [
  *  right   Apply Now (rotating border glow; a user icon to the dashboard
  *          once signed in on /apply) and a Menu button.
  *
- * The bar stays pinned to the top while scrolling. Over the hero it floats
- * with no backing; once the hero has scrolled away it gains a dark bar
+ * The bar stays pinned to the top while scrolling. At the very top of the
+ * page it floats with no backing; as soon as the page scrolls (over the hero
+ * too) it gains a dark bar
  * (blurred, hairline bottom edge) so it never sits on top of section content:
  * white logo and links, white tab and Menu button.
  * Menu opens a side panel, after quadcse.com and lusion.co: a dark panel
@@ -158,6 +159,11 @@ export function Navbar({ links = true }: { links?: boolean } = {}) {
   // back in over the panel as soon as Close was pressed)
   const [menuOut, setMenuOut] = useState(false);
   const [solid, setSolid] = useState(false);
+  /** the page has moved off the very top: the bar takes its dark backing
+   *  from here on, over the hero too, so the logo never sits bare on the
+   *  hero's heading as it scrolls up beneath the bar */
+  const [scrolled, setScrolled] = useState(false);
+  const backed = solid || scrolled;
   // past the hero, the red strip slides away (globals.css: --strip-off)
   useEffect(() => {
     document.documentElement.classList.toggle("strip-off", solid);
@@ -216,6 +222,7 @@ export function Navbar({ links = true }: { links?: boolean } = {}) {
     const check = () => {
       const hero = document.querySelector("main section");
       setSolid(!!hero && hero.getBoundingClientRect().bottom <= 124); // the header's height (--nav-h)
+      setScrolled(window.scrollY > 8);
     };
     check();
     window.addEventListener("scroll", check, { passive: true });
@@ -354,7 +361,7 @@ export function Navbar({ links = true }: { links?: boolean } = {}) {
         className={`fixed inset-x-0 top-[calc(var(--top-h)-var(--strip-off))] z-50 border-b transition-[top,background-color,border-color,backdrop-filter,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           menuOut ? "pointer-events-none opacity-0" : ""
         } ${
-          !solid || menuOut
+          !backed || menuOut
             ? "border-transparent bg-transparent"
             : dark
               ? "border-white/10 bg-black/85 backdrop-blur-xl"
@@ -362,7 +369,7 @@ export function Navbar({ links = true }: { links?: boolean } = {}) {
         }`}
       >
         <nav className="container-page flex h-[52px] items-center justify-between gap-4 lg:h-[60px]">
-          <Logo onDark={solid || !lightHero} />
+          <Logo onDark={backed || !lightHero} />
 
           {links && (
             <ul

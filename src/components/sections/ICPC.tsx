@@ -2,11 +2,12 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Play, Sun, X } from "lucide-react";
+import { ArrowUpRight, Sun, X } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { VideoPlayer, type Video } from "@/components/site/VideoPlayer";
+import { YouTubeIcon } from "@/components/site/YouTubeIcon";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -302,10 +303,12 @@ export function ICPC() {
                   className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                   style={{ objectPosition: sl.pos }}
                 />
+                {/* YouTube's own play logo, as on the Spotlight section */}
                 <span aria-hidden className="absolute inset-0 grid place-items-center bg-black/15">
-                  <span className="grid size-12 place-items-center rounded-[4px] bg-accent text-white shadow-[0_8px_24px_-8px_rgba(0,0,0,0.6)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 sm:size-14">
-                    <Play size={18} fill="currentColor" strokeWidth={0} className="translate-x-[2px]" />
-                  </span>
+                  <YouTubeIcon
+                    width="clamp(60px, 5vw, 76px)"
+                    className="drop-shadow-[0_8px_20px_rgba(0,0,0,0.5)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110"
+                  />
                 </span>
               </button>
             ) : sl.figure ? (
