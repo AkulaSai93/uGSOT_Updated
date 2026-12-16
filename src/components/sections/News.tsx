@@ -24,18 +24,13 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  * of the article page itself; the whole card opens the article in a new tab.
  * Under the row, "As featured in" and the outlets' mastheads drifting past.
  *
- * Copy (headlines, outlets, dates): sot.upgrad.com's six scholarship press
- * cards (May 2026, their pictures carrying the outlet's masthead), plus the
- * press coverage sheet's articles for the MongoDB partnership, the ADYPU
+ * Copy (headlines, outlets, dates): the press coverage sheet's articles for the MongoDB partnership, the ADYPU
  * B.Tech launch and the SSAHE partnership and inauguration — each headline
  * and date as published on the outlet's page, newest first. Links from the
  * sheet that no longer open (Estrade, UNI India) are left out. The article
  * screenshots are in public/images/news/press (the top of each page at
  * 1280px wide, pop-ups and cookie bars removed).
  *
- * LINKS TO ADD: the six scholarship stories' `href` is still a placeholder
- * ("#"), so those cards don't link anywhere yet. Paste the article URL in
- * when you have it (and, ideally, a screenshot of the page as `img`).
  */
 type Story = {
   outlet: string;
@@ -179,55 +174,6 @@ const STORIES: Story[] = [
       "upGrad School of Technology and ADYPU Launch Industry-Integrated B.Tech to Build Job-Ready Engineers",
     img: "press/pninews-adypu",
     href: "https://www.pninews.com/upgrad-school-of-technology-and-adypu-launch-industry-integrated-b-tech-to-build-job-ready-engineers/",
-  },
-  // scholarships (07 May 2026)
-  {
-    outlet: "The Hindu",
-    date: "07 May 2026",
-    headline:
-      "upGrad School of Technology Introduces Scholarships for AI-Focused B.Tech Programmes, to Address India's Engineering Skills Gap",
-    img: "thehindu",
-    href: "#",
-  },
-  {
-    outlet: "News in Pics",
-    date: "07 May 2026",
-    headline:
-      "upGrad School of Technology Introduces Scholarships for AI-Focused B.Tech Programmes, to Address India's Engineering Skills Gap.",
-    img: "newsinpics",
-    href: "#",
-  },
-  {
-    outlet: "Business News for Profit",
-    date: "07 May 2026",
-    headline:
-      "upGrad School of Technology has announced scholarships of up to 100% for students enrolling in its four-year B.Tech Computer Science programmes.",
-    img: "businessnewsforprofit",
-    href: "#",
-  },
-  {
-    outlet: "PNI News",
-    date: "07 May 2026",
-    headline:
-      "Scholarships are awarded based on defined merit and eligibility criteria, and among eligible candidates, allocation may be on a first-come-first-served basis until exhaustion.",
-    img: "pninews",
-    href: "#",
-  },
-  {
-    outlet: "Business News This Week",
-    date: "07 May 2026",
-    headline:
-      "The selection process is governed by the uGNET cycle, which includes a rigorous entrance examination and a personal interview.",
-    img: "businessnewsthisweek",
-    href: "#",
-  },
-  {
-    outlet: "BW Education",
-    date: "07 May 2026",
-    headline:
-      "New Scholarship Scheme Targets AI & Future-tech Engineering Aspirants.",
-    img: "bweducation",
-    href: "#",
   },
   // SSAHE inauguration and partnership (Dec 2025)
   {
