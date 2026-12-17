@@ -19,10 +19,18 @@ import { Reveal } from "@/components/motion/Reveal";
  * The section is black throughout (no light-to-dark change), running on
  * into the black Scholarships band below it.
  */
-type Person = { name: string; role: string; img: string };
+/** `img` names the cut-out portrait in /images/faculty; `photo: false` marks
+ *  someone whose portrait isn't in yet (their card shows their initials):
+ *  drop in /images/faculty/<img>.webp and delete the flag */
+type Person = { name: string; role: string; img: string; photo?: false };
 
 const FACULTY: Person[] = [
   { name: "Vishwa Mohan", role: "CEO of upGrad SOT", img: "vishwa-mohan" },
+  {
+    name: "Anukul Narkhede",
+    role: "Campus Director & Startup Track Lead",
+    img: "anukul-narkhede",
+  },
   {
     name: "Rishi Saraf",
     role: "Cofounder & CEO DevDynamics",
@@ -48,7 +56,11 @@ const FACULTY: Person[] = [
     role: "Senior AI Engineer & Lead Instructor",
     img: "rishabh-bafna",
   },
-  { name: "Mithun S", role: "SDE II at Cisco", img: "mithun-s" },
+  {
+    name: "Mithun S",
+    role: "SDE II at Cisco & Lead Instructor",
+    img: "mithun-s",
+  },
   {
     name: "Piyush Jain",
     role: "Senior Mathematician & Lead Instructor",
@@ -56,48 +68,89 @@ const FACULTY: Person[] = [
   },
   {
     name: "Bhavishya Rao",
-    role: "Mathematics Teaching Assistant",
+    role: "Mathematics Instructor",
     img: "bhavishya-rao",
   },
+  {
+    name: "Gaurangi Jaiswal",
+    role: "Placement Readiness Lead",
+    img: "gaurangi-jaiswal",
+  },
   { name: "Akash Tiwari", role: "SDE + Instructor", img: "akash-tiwari" },
+  {
+    name: "Shreyas Agarwal",
+    role: "Startup Track Lead",
+    img: "shreyas-agarwal",
+  },
   { name: "Rahul Yadav", role: "SDE 2 + Lead Instructor", img: "rahul-yadav" },
   { name: "Deepak Mishra", role: "SDE + Instructor", img: "deepak-mishra" },
   {
-    name: "Drishti Aggarwal",
+    name: "Aditya Raj",
     role: "SDE + Instructor",
+    img: "aditya-raj",
+  },
+  {
+    name: "Drishti Aggarwal",
+    role: "SDE + SMA",
     img: "drishti-aggarwal",
   },
   {
-    name: "Dhanshree",
-    role: "Mathematics Teaching Assistant",
+    name: "Dhanshree Soni",
+    role: "Mathematics Instructor",
     img: "dhanshree",
   },
-  { name: "Simran Pathania", role: "SDE + SME", img: "simran-pathania" },
-  { name: "Jai Prasad B", role: "SDE + Instructor", img: "jai-prasad-b" },
+  {
+    name: "Amit Patel",
+    role: "Mathematics Instructor",
+    img: "amit-patel",
+  },
+  { name: "Simran Pathania", role: "SDE + Instructor", img: "simran-pathania" },
+  { name: "Jayaprasad B", role: "SDE + Instructor", img: "jai-prasad-b" },
   { name: "Avinash Agrawal", role: "SDE + Instructor", img: "avinash-agrawal" },
   {
-    name: "Shivam Shrivastava",
+    name: "Shivam Srivastava",
     role: "SDE + Instructor",
     img: "shivam-shrivastava",
   },
   {
+    name: "SP Acharya",
+    role: "SDE + Instructor",
+    img: "sp-acharya",
+  },
+  {
     name: "Ananya Saini",
-    role: "Mathematics Teaching Assistant",
+    role: "Mathematics Instructor",
     img: "ananya-saini",
   },
   {
     name: "Shivam Pandey",
-    role: "Mathematics Teaching Assistant",
+    role: "Mathematics Instructor",
     img: "shivam-pandey",
+  },
+  {
+    name: "Aakriti Pandey",
+    role: "Mathematics Instructor",
+    img: "aakriti-pandey",
   },
   { name: "Yash Gautam", role: "SDE + Instructor", img: "yash-gautam" },
   { name: "Arpit Jain", role: "SDE + Instructor", img: "arpit-jain" },
-  { name: "Karishma Mandal", role: "SDE + SME", img: "karishma-mandal" },
-  { name: "Souvik Roy", role: "SDE + SME", img: "souvik-roy" },
-  { name: "Mohd Shaikh", role: "SDE + Instructor", img: "mohd-shaikh" },
+  {
+    name: "Aditya Pal",
+    role: "SDE + Instructor",
+    img: "aditya-pal",
+  },
+  { name: "Karishma Mandal", role: "SDE + Instructor", img: "karishma-mandal" },
+  { name: "Souvik Roy", role: "SDE + Instructor", img: "souvik-roy" },
+  {
+    name: "Gautam Munot",
+    role: "Mathematics Instructor",
+    img: "gautam-munot",
+  },
+  { name: "Shaikh Md Zaid", role: "SDE + Instructor", img: "mohd-shaikh" },
 ];
 
-const ROWS = [FACULTY.slice(0, 11), FACULTY.slice(11)];
+const HALF = Math.ceil(FACULTY.length / 2);
+const ROWS = [FACULTY.slice(0, HALF), FACULTY.slice(HALF)];
 
 /** company logos per mentor (as on the previous site); everyone else carries upGrad SOT */
 const LOGOS = {
@@ -284,21 +337,36 @@ function MentorCard({
       <CardGlow />
       <GlassRibs />
 
-      {/* the cut-out portrait */}
-      <Image
-        src={`/images/faculty/${p.img}.webp`}
-        alt={hidden ? "" : `${p.name}, ${p.role}`}
-        width={500}
-        height={500}
-        sizes="230px"
-        // nothing loads until the wall is a screen or so away (so the
-        // portraits never compete with the top of the page); then all at
-        // once, as the wall drifts sideways, where lazy loading card by card
-        // would pop them in late
-        loading={near ? "eager" : "lazy"}
-        fetchPriority="low"
-        className="absolute bottom-0 left-1/2 h-auto w-[110%] max-w-none -translate-x-1/2"
-      />
+      {/* the cut-out portrait, or their initials until it's in */}
+      {p.photo === false ? (
+        <span
+          role={hidden ? undefined : "img"}
+          aria-label={hidden ? undefined : `${p.name}, ${p.role}`}
+          className="absolute inset-x-0 top-[22%] mx-auto grid size-[112px] place-items-center rounded-full border border-white/15 bg-white/[0.06] text-[38px] font-semibold tracking-[-0.02em] text-white/75"
+        >
+          {p.name
+            .split(/\s+/)
+            .map((w) => w[0])
+            .slice(0, 2)
+            .join("")
+            .toUpperCase()}
+        </span>
+      ) : (
+        <Image
+          src={`/images/faculty/${p.img}.webp`}
+          alt={hidden ? "" : `${p.name}, ${p.role}`}
+          width={500}
+          height={500}
+          sizes="230px"
+          // nothing loads until the wall is a screen or so away (so the
+          // portraits never compete with the top of the page); then all at
+          // once, as the wall drifts sideways, where lazy loading card by card
+          // would pop them in late
+          loading={near ? "eager" : "lazy"}
+          fetchPriority="low"
+          className="absolute bottom-0 left-1/2 h-auto w-[110%] max-w-none -translate-x-1/2"
+        />
+      )}
 
       {/* top: company logos, on the glass */}
       <span className="absolute inset-x-0 top-0 flex justify-center px-3 pb-8 pt-4">

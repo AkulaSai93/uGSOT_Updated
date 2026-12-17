@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { ChatWidget } from "@/components/chat/ChatWidget";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="relative flex min-h-full flex-col bg-canvas selection:bg-accent selection:text-white max-sm:has-[#apply-bar]:pb-[56px]">
         <SmoothScroll />
         {children}
+        <ChatWidget />
       </body>
     </html>
   );

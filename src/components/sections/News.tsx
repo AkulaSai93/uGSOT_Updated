@@ -541,7 +541,8 @@ export function News() {
     <section
       ref={root}
       id="news"
-      className="relative bg-canvas py-12 lg:py-20"
+      // clip sideways: the row slides in from the right, and must not widen the page meanwhile
+      className="relative overflow-x-clip bg-canvas py-12 lg:py-20"
     >
       {/* the heading on the left, previous / next on the right */}
       <div className="container-page flex items-end justify-between gap-6">
